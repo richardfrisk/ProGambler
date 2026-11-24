@@ -1,13 +1,15 @@
-package view;
+package io.github.OOprojektG10.view;
 
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
+import javax.smartcardio.Card;
 import java.util.List;
 import java.util.Map;
 
 public class Assets {
     private static final int cardWidth = 4, cardHeight = 5;
+
     //Texture cardTexture;
     Texture sheet;
     List<Texture> textureList;
@@ -19,6 +21,8 @@ public class Assets {
 
 
     }
+
+
 
     private void loadSuit(String suit, String filename){
 
@@ -45,9 +49,10 @@ public class Assets {
 
     }
 
-    public void getCard(String suite, int rank){
+    public TextureRegion getCard(Card card){
 
-        return loadsuit(suite, rank);
+
+
 
     }
 

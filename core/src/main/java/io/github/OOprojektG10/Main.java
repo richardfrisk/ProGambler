@@ -1,6 +1,6 @@
 package io.github.OOprojektG10;
 
-import view.DrawPanel;
+import io.github.OOprojektG10.view.DrawPanel;
 import com.badlogic.gdx.ApplicationAdapter;
 
 

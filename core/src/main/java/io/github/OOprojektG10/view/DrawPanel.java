@@ -1,9 +1,7 @@
-package view;
+package io.github.OOprojektG10.view;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.ScreenUtils;
@@ -22,6 +20,9 @@ public class DrawPanel {
     public void create() {
 
         assets.load();
+
+        //en grön bakgrund ska in, som sen en sprites kan läggas på
+
 
 
         //camera = new OrthographicCamera(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
@@ -72,6 +73,7 @@ public class DrawPanel {
         spritebatch.begin();
 
         //spritebatch.draw(assets.getCard("spades",10), 0.67, 1);
+
 
         spritebatch.end();
     }
