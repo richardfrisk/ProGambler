@@ -7,11 +7,7 @@ public interface IRenderer {
 
     public Texture drawHand(String suite, String filename);
 
-    public Texture drawButtons(String button);
 
-    public Texture drawBots();
-
-    public Texture drawchipcount();
 
 
 
