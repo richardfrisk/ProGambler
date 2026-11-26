@@ -12,7 +12,7 @@ public class Assets {
     //Texture cardTexture;
     Texture sheet;
     List<Texture> textureList;
-    TextureRegion cardBack;
+    //TextureRegion cardBack;
     Map<String, TextureRegion[]> suits;
 
     public void load(){
@@ -21,26 +21,21 @@ public class Assets {
 
     }
 
-    private TextureRegion[] loadSuit(String suit, int rank) {
-        String filename;
+    public TextureRegion loadSuit(String suit, int rank) {
+        String filename = "";
 
-        if (suit == "Spades"){
+        if ("Spades".equals(suit)){
             filename = "Cards-debug-Spades.png";
         }
-        else if (suit == "Clubs") {
+        else if ("Clubs".equals(suit)) {
             filename = "Cards-debug-Clubs.png";
         }
-        else if (suit == "Diamond"){
+        else if ("Diamond".equals(suit)){
             filename = "Cards-debug-Diamonds.png";
         }
-
-        else if (suit == "Hearts"){
+        else if ("Hearts".equals(suit)){
             filename = "Cards-debug-Hearts.png";
         }
-
-
-
-
 
         sheet = new Texture(filename);
         sheet.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
@@ -55,24 +50,23 @@ public class Assets {
                 cardFlat[index++] = cardGrid[i][j];
 
             }
-
-            if (cardBack == null) {
-                cardBack = cardFlat[13];
-            }
+        }
+        if (rank == 0) {
+            return cardFlat[13];
 
 
         }
-        return cardFlat;
+        return cardFlat[rank - 2];
     }
 
 
 
     public TextureRegion getCardSprite(Card card){
 
-        return loadSuit(card.getSuit(), card.translateRankToInt());
+        //return loadSuit(card.getSuit(), card.translateRankToInt());
 
 
-
+        return null;
     }
 
     public void getChip(){

@@ -1,10 +1,11 @@
 package io.github.OOprojektG10;
 
+import io.github.OOprojektG10.model.Card;
 import io.github.OOprojektG10.model.Deck;
 import io.github.OOprojektG10.model.GameModel;
 import io.github.OOprojektG10.model.Player;
-import io.github.OOprojektG10.view.DrawPanel;
 import com.badlogic.gdx.ApplicationAdapter;
+import io.github.OOprojektG10.view.DrawPanel;
 
 import java.util.ArrayList;
 
@@ -15,11 +16,9 @@ public class Main extends ApplicationAdapter {
 
 
 
-    GameModel model = new GameModel(1000,
-        new Deck(),
-        players,
-        200);
+    GameModel model = new GameModel(1000, new Deck(), players, 200);
     DrawPanel draw = new DrawPanel(model);
+
 
     @Override
     public void create() {

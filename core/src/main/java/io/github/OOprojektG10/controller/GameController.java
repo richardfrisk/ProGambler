@@ -1,15 +1,15 @@
-package io.github.OOprojektG10;
+package io.github.OOprojektG10.controller;
 
-import model.gamemodel;
+
 
 public class GameController implements GameObserver {
 
-    private gamemodel model;
+    //private gamemodel model;
 
-    public GameController(gamemodel model) {
-        this.model = model;
-        model.addObserver(this); // Förutsätter att gamemodell implementerar addObserver
-    }
+    //public GameController(gamemodel model) {
+        //this.model = model;
+        //model.addObserver(this); // Förutsätter att gamemodell implementerar addObserver
+   // }
 
     public void playerCalls() {
 

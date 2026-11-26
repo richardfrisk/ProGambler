@@ -63,7 +63,7 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
         }
 
 
-         //return new Score("", 0, 0);
+         return new Score("", 0, 0);
     }
 
     private Score handEval(ArrayList<Card> h) {
