@@ -2,83 +2,70 @@ package io.github.OOprojektG10.view;
 
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
-import io.github.OOprojektG10.model.Card;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 public class Assets {
-    private static final int cardWidth = 4, cardHeight = 5;
-    //Texture cardTexture;
-    Texture sheet;
-    List<Texture> textureList;
-    //TextureRegion cardBack;
-    Map<String, TextureRegion[]> suits;
 
-    public void load(){
+    private static final int cardWidth = 4, cardHeight = 4;
+    private Texture spriteSheet;
+    private Texture background;
+    List<Texture> textureList = new ArrayList<>();
+    private final Map<String, TextureRegion[]> suits = new HashMap<>();
 
 
+    public void load() {
+        background = loadTexture("PokerTableBackground.png");
 
+        loadSpriteSheet("Clubs", "Cards-debug-Clubs.png");
+        loadSpriteSheet("Diamonds", "Cards-debug-Diamonds.png");
+        loadSpriteSheet("Hearts", "Cards-debug-Hearts.png");
+        loadSpriteSheet("Spades", "Cards-debug-Spades.png");
     }
 
-    public TextureRegion loadSuit(String suit, int rank) {
-        String filename = "";
 
-        if ("Spades".equals(suit)){
-            filename = "Cards-debug-Spades.png";
-        }
-        else if ("Clubs".equals(suit)) {
-            filename = "Cards-debug-Clubs.png";
-        }
-        else if ("Diamond".equals(suit)){
-            filename = "Cards-debug-Diamonds.png";
-        }
-        else if ("Hearts".equals(suit)){
-            filename = "Cards-debug-Hearts.png";
-        }
+    public Texture loadTexture(String filename){
+        Texture texture = new Texture(filename);
+        textureList.add(texture);
+        texture.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
 
-        sheet = new Texture(filename);
-        sheet.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
-        textureList.add(sheet);
+        return texture;
+    }
 
-        TextureRegion[][] cardGrid = TextureRegion.split(sheet, sheet.getWidth(), sheet.getHeight());
+    public void loadSpriteSheet(String suit, String filename) {
+        spriteSheet = new Texture(filename);
+        spriteSheet.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
+
+        textureList.add(spriteSheet);
+        TextureRegion[][] cardGrid = TextureRegion.split(spriteSheet,
+            spriteSheet.getWidth() / cardWidth,
+            spriteSheet.getHeight() / cardHeight);
         TextureRegion[] cardFlat = new TextureRegion[cardWidth * cardHeight];
-
         int index = 0;
         for (int i = 0; i < cardHeight; i++) {
             for (int j = 0; j < cardWidth; j++) {
                 cardFlat[index++] = cardGrid[i][j];
-
             }
-        }
-        if (rank == 0) {
-            return cardFlat[13];
 
-
-        }
-        return cardFlat[rank - 2];
+        } suits.put(suit, cardFlat);
     }
 
-
-
-    public TextureRegion getCardSprite(Card card){
-
-        //return loadSuit(card.getSuit(), card.translateRankToInt());
-
-
-        return null;
+    public Texture getBackground(){
+        return background;
     }
 
-    public void getChip(){
-
-    }
-
-    public void getCardBack(){
-
+    public TextureRegion getCard(String suit, int rank){
+        return suits.get(suit)[rank - 2];
     }
 
     public void dispose(){
+        for (Texture texture: textureList){
+            texture.dispose();
+        }
 
     }
-    //public void
+
 }

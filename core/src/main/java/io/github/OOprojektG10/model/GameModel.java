@@ -231,6 +231,15 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
         pot += players.get(blindCoinPos -1).pay_chips(bigBlind/2);
     }
 
+
+    //TEST SEN SKA CONTROLLER GÖRA
+    public void testView(){
+        deck.shuffle();
+        for (int i = 0 ; i < 3; i++){
+           river.add(drawCard(deck));
+        }
+    }
+
     private void NextRound(){
         moveBlindCoin();
         if (river.isEmpty()){
