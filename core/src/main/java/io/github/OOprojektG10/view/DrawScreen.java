@@ -18,7 +18,7 @@ public class DrawScreen {
 
         float startX = 100f;
         float y = 57f;
-        float cardHeight = 48f;
+        float cardHeight = 24f;
         float cardWidth = cardHeight * 32f / 48f;
         float spacing = 0.25f;
 
