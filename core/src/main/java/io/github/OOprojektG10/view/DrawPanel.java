@@ -21,7 +21,7 @@ public class DrawPanel {
     }
     public void create() {
         spritebatch = new SpriteBatch();
-        viewport = new FitViewport(16, 9);
+        viewport = new FitViewport(320f, 180f);
         assets = new Assets();
         assets.load();
 

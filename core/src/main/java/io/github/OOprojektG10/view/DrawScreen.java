@@ -1,21 +1,13 @@
 package io.github.OOprojektG10.view;
 
-import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.graphics.g2d.TextureRegion;
-import com.badlogic.gdx.utils.viewport.FitViewport;
 import io.github.OOprojektG10.model.Card;
-import io.github.OOprojektG10.model.GameModel;
 
 import java.util.ArrayList;
 
 public class DrawScreen {
-    private OrthographicCamera camera;
-    private GameModel dealer;
-    private TextureRegion cardTexture;
 
     private Assets assets;
-
 
     public DrawScreen(Assets assets){
 
@@ -24,9 +16,9 @@ public class DrawScreen {
 
     public void drawRiver(SpriteBatch batch, ArrayList<Card> cards) {
 
-        float startX = 4f;
-        float y = 4f;
-        float cardHeight = 2f;
+        float startX = 100f;
+        float y = 57f;
+        float cardHeight = 48f;
         float cardWidth = cardHeight * 32f / 48f;
         float spacing = 0.25f;
 
@@ -36,7 +28,6 @@ public class DrawScreen {
 
             batch.draw(assets.getCard(card.getSuit(), card.translateRankToInt()), x, y, cardWidth, cardHeight);
         }
-
 }
 
     public void drawHand(){

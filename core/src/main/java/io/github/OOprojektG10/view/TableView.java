@@ -14,8 +14,9 @@ public class TableView {
 
     public void draw(SpriteBatch batch, GameModel model){
 
-            batch.draw(assets.getBackground(), 0, 0, 16f, 9f);
+            batch.draw(assets.getBackground(), 0, 0, 320f, 180f);
     }
+
 
 
 }
