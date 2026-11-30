@@ -2,6 +2,7 @@ package io.github.OOprojektG10.view;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import io.github.OOprojektG10.model.Card;
+import io.github.OOprojektG10.model.GameModel;
 
 import java.util.ArrayList;
 
@@ -17,10 +18,10 @@ public class DrawScreen {
     public void drawRiver(SpriteBatch batch, ArrayList<Card> cards) {
 
         float startX = 100f;
-        float y = 57f;
-        float cardHeight = 24f;
-        float cardWidth = cardHeight * 32f / 48f;
-        float spacing = 0.25f;
+        float y = 77f;
+        float cardHeight = 28f;
+        float cardWidth = cardHeight * 20f / 28f;
+        float spacing = 5f;
 
         for (int i = 0; i < cards.size(); i++) {
             Card card = cards.get(i);
@@ -34,9 +35,9 @@ public class DrawScreen {
 
     }
 
-    public void drawBackground(SpriteBatch batch){
+    public void drawBackground(SpriteBatch batch, GameModel model){
 
-        batch.draw(assets.getBackground(), 0, 0);
+        batch.draw(assets.getBackground(), 0, 0, 320f, 180f);
 
     }
 

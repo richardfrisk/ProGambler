@@ -18,7 +18,7 @@ public class Assets {
 
 
     public void load() {
-        background = loadTexture("PokerTableBackground.png");
+        background = loadTexture("PokerTableBackground2.png");
 
         loadSpriteSheet("Clubs", "Cards-debug-Clubs.png");
         loadSpriteSheet("Diamonds", "Cards-debug-Diamonds.png");
