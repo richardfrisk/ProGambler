@@ -1,3 +1,4 @@
+
 package io.github.OOprojektG10.model;
 
 import io.github.OOprojektG10.model.playerstates.Unplayed;
@@ -7,8 +8,8 @@ import java.util.*;
 public class GameModel {
 
     /* Innehåller pot, kortleken, lyssnar på controller efter knapptryck och botarnas drag
-funktioner: Deala korten, pull card from kortlek
-spellogik: dvs spelets gång, vem som vinner, när man går bust*/
+    funktioner: Deala korten, pull card from kortlek
+    spellogik: dvs spelets gång, vem som vinner, när man går bust*/
     private int pot;
     private int contributions; //den mängd chips som läggs till i poten i slutet av rundan.
     private int currentBet;
@@ -16,6 +17,9 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
     private int bigBlind;
     private int currentPlayer;
     private final int dealerPos;
+
+    // ÄNDRING 1: Håller reda på om mörkarna redan har betalats i den aktuella handen.
+    private boolean blindsPaid = false;
 
     private ArrayList<Card> river = new ArrayList<Card>();
     private Deck deck;
@@ -76,7 +80,6 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
 
     private Score handEval(ArrayList<Card> h) {
         ArrayList<Integer> ranks = new ArrayList<Integer>();
-
 
         HashMap<String, Integer> rankCounts = new HashMap<>(Map.ofEntries());
         ArrayList<Integer> ranksHighToLow = new ArrayList<>();
@@ -203,7 +206,6 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
                 Card c2 = this.deck.drawCard();
 
                 player.set_hand(c1, c2);
-
             }
         }
     }
@@ -222,15 +224,23 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
         deck.shuffle();
         dealCards();
         setChipsOnTableToZero();
+
+        // ÄNDRING 2: En ny hand börjar, så mörkarna får betalas igen.
+        blindsPaid = false;
+
         moveBlindCoin();
         PlayRound();
     }
 
     private void payBlinds() {
+        System.out.println("PAY BLINDS CALLED");    // Print  är för mina tester (Erik)
         int smallBlindCoin = (getBlindCoinPos() -1);
         if (smallBlindCoin < 0){
             smallBlindCoin = getPlayers().size() - 1;
         }
+        System.out.println("Big blind player: " + getBlindCoinPos());
+        System.out.println("Small blind player: " + smallBlindCoin);
+
         contributions = getContributions() + getPlayers().get(getBlindCoinPos()).pay_chips(getBigBlind());
         contributions = getContributions() + getPlayers().get(smallBlindCoin).pay_chips(getBigBlind() /2);
         currentBet = getBigBlind();
@@ -290,8 +300,15 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
             return;
         }
 
-        if  (river.isEmpty()) {
-            payBlinds();
+        if (river.isEmpty()) {
+
+            // ÄNDRING 3: Betala mörkarna bara om de inte redan har betalats
+            // under den aktuella handen.
+            if (!blindsPaid) {
+                payBlinds();
+                blindsPaid = true;
+            }
+
             currentPlayer = getBlindCoinPos() + 1;
             currentPlayer = getCurrentPlayer() % getPlayers().size();
             if (!getPlayerStateString(getCurrentPlayer()).equals("Unplayed")){
@@ -447,14 +464,9 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
 
     /* -- DEPRECATED --
     private static void nextTurn(){
-        // Byter turen till nästa spelarens tur i listan med ospelade turer.
+        // Byter turen till nästa spelares tur i listan med ospelade turer.
         //Player klassen kan ha en state som heter "played" vilket indikerar till GameModel när rundan är över.
-        //När alla spelare har en annan state än "unplayed", gå till nästa runda.
     }
-
-
-
-
 
     private static void aPlayerRaised(){
         //Sätt det nya bettet som måste callas/raisas och lägg till i contributions.
@@ -470,5 +482,5 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
         //sätt dess players state till "folded"
         nextTurn();
     }
-*/
+    */
 }
