@@ -15,6 +15,7 @@ public class Unplayed implements playerState {
     @Override
     public void fold(Player player) {
         player.set_last_move(Move.FOLD);
+        player.set_state(new Folded());
     }
 
     // calls the change_chip_count funktion and changes the state of the player to
@@ -22,12 +23,14 @@ public class Unplayed implements playerState {
     @Override
     public int call(Player player, int bet) {
         player.set_last_move(Move.CALL);
+        player.set_state(new Played());
         return player.pay_chips(bet);
     }
 
     @Override
     public void check(Player player) {
         player.set_last_move(Move.CHECK);
+        player.set_state(new Played());
     }
 
     // calls the change_chip_count funktion and changes the state of the player to
@@ -35,6 +38,7 @@ public class Unplayed implements playerState {
     @Override
     public int raise(Player player, int bet) {
         player.set_last_move(Move.RAISE);
+        player.set_state(new Played());
         return player.pay_chips(bet);
     }
 }

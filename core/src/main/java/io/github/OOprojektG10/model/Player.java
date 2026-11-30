@@ -1,9 +1,11 @@
 package io.github.OOprojektG10.model;
 
+import io.github.OOprojektG10.model.playerstates.Out;
 import io.github.OOprojektG10.model.playerstates.Unplayed;
 
 public class Player {
     private int chip_count;
+    public int contribution = 0;
 
     private Card[] hand = null;
 
@@ -60,7 +62,7 @@ public class Player {
 
     // calls the change_chip_count funktion and changes the state of the player to
     // raise
-    public int raise(int bet) {
+    public int raiseBy(int bet) {
         return state.raise(this, bet);
     }
 
@@ -71,7 +73,6 @@ public class Player {
                 chip_count -= bet;
             } else {
                 chip_count = 0;
-                last_move = Move.OUT;
             }
         } else {
             chip_count += bet;
@@ -101,6 +102,7 @@ public class Player {
         }
         else{
             change_chip_count(chips, false);
+            contribution += chips;
             return chips;
         }
     }
