@@ -10,6 +10,7 @@ public class Player {
 
     //private static String[] moves = { "Fold", "Call", "Check", "Raise", "Out" }; Replaced with ENUM
     private Move last_move = null;
+    private int lastActionAmount = 0;
     private playerState state;
 
     // Create the player with a hand and a starting chip count
@@ -43,6 +44,10 @@ public class Player {
         return chip_count;
     }
 
+    public int getLastActionAmount(){
+        return lastActionAmount;
+    }
+
     // changes the players state to folded so the model knows it isn't playing more
     // of this hand
     public void fold() {
@@ -52,16 +57,19 @@ public class Player {
     // calls the change_chip_count funktion and changes the state of the player to
     // call
     public int call(int bet) {
+        lastActionAmount = bet;
         return state.call(this, bet);
     }
 
     public void check(int bet) {
+        lastActionAmount = bet;
         state.check(this, bet);
     }
 
     // calls the change_chip_count funktion and changes the state of the player to
     // raiseBy
     public int raiseBy(int bet) {
+        lastActionAmount = bet;
         return state.raiseBy(this, bet);
     }
 
