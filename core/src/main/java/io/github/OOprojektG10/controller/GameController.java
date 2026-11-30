@@ -1,15 +1,16 @@
 package io.github.OOprojektG10.controller;
 
-
+import io.github.OOprojektG10.model.GameModel;
+import io.github.OOprojektG10.model.Player;
 
 public class GameController implements GameObserver {
 
-    //private gamemodel model;
+    private GameModel model;
 
-    //public GameController(gamemodel model) {
-        //this.model = model;
-        //model.addObserver(this); // Förutsätter att gamemodell implementerar addObserver
-   // }
+    public GameController(GameModel model) {
+        this.model = model;
+        // model.addObserver(this); // Förutsätter att gamemodell implementerar addObserver
+    }
 
     public void playerCalls() {
 
@@ -20,7 +21,6 @@ public class GameController implements GameObserver {
     }
 
     public void playerFolds() {
-
     }
 
     @Override      // DENNA SWITCH SATSEN SKA UPPDATERA GAMEVIEW SENARE ÄR TANKEN
