@@ -16,8 +16,12 @@ public class Main extends ApplicationAdapter {
     ArrayList<Player> players = new ArrayList<>(List.of(
         new Player(1000),
         new Player(1000),
+        new Player(1000),
+        new Player(1000),
+        new Player(1000),
+        new Player(1000),
         new Player(1000)
-    ));
+        ));
 
     GameModel model = new GameModel(1000, new Deck(), players, 200);
     DrawPanel draw = new DrawPanel(model);
