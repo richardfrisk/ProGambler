@@ -48,6 +48,10 @@ public class Player {
         return lastActionAmount;
     }
 
+    public void resetLastActionAmount(){
+        lastActionAmount = 0;
+    }
+
     // changes the players state to folded so the model knows it isn't playing more
     // of this hand
     public void fold() {

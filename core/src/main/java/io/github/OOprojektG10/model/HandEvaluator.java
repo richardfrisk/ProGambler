@@ -105,12 +105,31 @@ public class HandEvaluator {
         if (counts.containsValue(4))            return new Score("Four of a kind", 8, value);
         if (counts.containsValue(3) && pairs == 1) return new Score("Full house", 7, value);
         if (isFlush)                            return new Score("Flush", 6, value);
-        if (straightHigh != -1)                 return new Score("Straight", 5, value);
+        if (straightHigh != -1)                 return new Score("Straight", 5, straightHigh);
         if (counts.containsValue(3))            return new Score("Three of a kind", 4, value);
         if (pairs == 2)                         return new Score("Two pair", 3, value);
         if (pairs == 1)                         return new Score("Pair", 2, value);
         return new Score("High card", 1, value);
     }
 
+    public ArrayList<Score> determineWiningHand(ArrayList<Score> hands){
+        ArrayList<Score> bestHands = new ArrayList<Score>();
+        bestHands.add(new Score("", 0, 0));
+        for (int i = 0; i < hands.size(); i++) {
+            if (hands.get(i).getWeight()> bestHands.get(0).getWeight()){
+                bestHands.clear();
+                bestHands.add(hands.get(i));
+            } else if (hands.get(i).getWeight() == bestHands.get(0).getWeight()) {
+                    if (bestHands.get(0).getValue()< hands.get(i).getValue()){
+                        bestHands.clear();
+                        bestHands.add(hands.get(i));
+                    }
+                    if (bestHands.get(0).getValue()== hands.get(i).getValue()){
+                        bestHands.add(hands.get(i));
+                    }
+            }
+        }
+        return bestHands;
+    }
 
 }
