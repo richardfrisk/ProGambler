@@ -15,6 +15,7 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
     private int blindCoinPos;
     private int bigBlind;
     private int currentPlayer;
+    private HandEvaluator handEval = new HandEvaluator();
 
     protected ArrayList<Card> river = new ArrayList<Card>();
     private Deck deck;
@@ -45,154 +46,30 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
         return count;
     }
 
+    public ArrayList<Player> getActivePlayers() {
+        ArrayList<Player> activePlayers = new ArrayList<>();
+        for (int i = 0; i < players.size(); i++) {
+            if(players.get(i).isActive()){
+                activePlayers.add(players.get(i));
+            }
+        }
+        return activePlayers;
+    }
+
     private Score getHandValue(Card[] hand){
-        ArrayList<Card> hand7 = new ArrayList<Card>(river);
-        hand7.addAll(Arrays.asList(hand));
-
-        Score bestHandValue = new Score("", 0, 0);
-
-        for (int i = 0; i < hand7.size(); i++) {
-            for (int j = i + 1; j < hand7.size(); j++) {
-                ArrayList<Card> hand5 = new ArrayList<>();
-
-                for (int k = 0; k < hand7.size(); k++) {
-                    if (k != i && k != j) {
-                        hand5.add(hand7.get(k));
-                    }
-                }
-
-                Score handValue = handEval(hand5);
-                if (handValue.getWeight() > bestHandValue.getWeight()){
-                    bestHandValue = handValue;
-                } else if (handValue.getValue() > bestHandValue.getValue()) {
-                    bestHandValue = handValue;
-                }
-            }
-        }
-        return bestHandValue;
+        return(handEval.getHandValue(hand, this.river));
     }
 
-    private Score handEval(ArrayList<Card> h) {
-        ArrayList<Integer> ranks = new ArrayList<Integer>();
-
-
-        HashMap<String, Integer> rankCounts = new HashMap<>(Map.ofEntries());
-        ArrayList<Integer> ranksHighToLow = new ArrayList<>();
-
-        for (Card c : h) {
-            ranks.add(c.translateRankToInt());
-            rankCounts.put(c.getRank(), (rankCounts.getOrDefault(c.getRank(), 0) + 1));
-
-            int rank = c.translateRankToInt();
-
-            if (!ranksHighToLow.contains(rank)) {
-                ranksHighToLow.add(rank);
-            }
-        }
-        Collections.sort(ranksHighToLow, Collections.reverseOrder());
-
-        int handRankSum = 0;
-        for (int i : ranks) {
-            handRankSum += i;
-        }
-
-        boolean isFlush = true;
-        int flushCount;
-        String previousSuit = null;
-        for (Card card : h) {
-            if (previousSuit == null){
-                previousSuit = card.getSuit();
-                continue;
-            }
-            if (!previousSuit.equals(card.getSuit())) {
-                isFlush = false;
-            }
-            previousSuit = card.getSuit();
-        }
-
-        int straightHigh = -1;
-        if (rankCounts.size() == 5){
-            if (ranks.contains(14) &&
-                ranks.contains(2) &&
-                ranks.contains(3) &&
-                ranks.contains(4) &&
-                ranks.contains(5))
-            {
-                straightHigh = 5;
-            } else {
-                int why = 0;
-                for (int i = 0; i < ranksHighToLow.size() - 1; i++){
-                    if (ranksHighToLow.get(i) == ranksHighToLow.get(i+1) + 1){
-                        why++;
-                    }
-                }
-                if (why == 4){
-                    straightHigh = ranksHighToLow.get(0);
-                }
-            }
-        }
-
-        if (isFlush && straightHigh != -1){
-            return new Score("STRAIGHT-FLUSH", 9, handRankSum);
-        }
-
-        if (rankCounts.containsValue(4)){
-            return new Score("Four of a kind", 8, handRankSum);
-        }
-
-        if (rankCounts.containsValue(3) && rankCounts.containsValue(2)){
-            return new Score("Full house", 7, handRankSum);
-        }
-
-        if (isFlush){
-            return new Score("Flush", 6, handRankSum);
-        }
-
-        if (straightHigh != -1){
-            return new Score("Straight", 5, handRankSum);
-        }
-
-        if (rankCounts.containsValue(3)) {
-            return new Score("Three of a kind", 4, handRankSum);
-        }
-
-        ArrayList<Integer> kys = new ArrayList<>(rankCounts.values());
-
-        if (kys.get(0) == 2 && kys.get(1) == 2 || kys.get(1) == 2 && kys.get(2) == 2 || kys.get(0) == 2 && kys.get(2) == 2 ){
-            return new Score("Two pair", 3, handRankSum);
-        }
-
-        if (rankCounts.containsValue(2)){
-            return new Score("Pair", 2, handRankSum);
-        }
-
-        return new Score("High card", 1, handRankSum);
-    }
-
-    public Player getWinner(ArrayList<Player> players){
-        Player winningPlayer = null;
+    public ArrayList<Player> getWinner(ArrayList<Player> players){
+        ArrayList<Integer> winningPlayers = new ArrayList<>();
+        ArrayList<Player> winningPlayer = new ArrayList<>();
+        ArrayList<Score> hands = new ArrayList<Score>();
         for (int i = 0; i < players.size(); i++){
-            for (int j = i + 1; j < players.size(); j++) {
-                Player p1 = players.get(i);
-                Player p2 = players.get(j);
-
-                if (p1.isActive() && p2.isActive()){
-                    winningPlayer = comparePlayerHands(p1, p2);
-                }
-            }
+            hands.add(handEval.getHandValue(players.get(i).get_hand(), this.river));
         }
-        return winningPlayer;
-    }
-
-    private Player comparePlayerHands(Player p1, Player p2) {
-        Player winningPlayer = null;
-        if (getHandValue(p1.get_hand()).getValue() < getHandValue(p2.get_hand()).getValue()) {
-            winningPlayer = p2;
-        } else if (getHandValue(p1.get_hand()).getValue() > getHandValue(p2.get_hand()).getValue()){
-            winningPlayer = p1;
-        } else {
-            p1.add_chips(pot/2);
-            p2.add_chips(pot/2);
+        winningPlayers = handEval.determineWiningHand(hands);
+        for (int i = 0; i < winningPlayer.size(); i++) {
+            winningPlayer.add(players.get(winningPlayers.get(i)));
         }
         return winningPlayer;
     }
@@ -285,9 +162,10 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
     private void EndGame(){
         //give pot the winning player. The only player left without the state "Fold" or "Busted" or with best hand
         if (activePlayersCount(this.players) > 1) {
-            try {
-                getWinner(players).add_chips(pot);
-            } catch (NullPointerException ignored) {}
+            ArrayList<Player> winners = getWinner(getActivePlayers());
+            for (int i = 0; i < winners.size(); i++) {
+                winners.get(i).add_chips(pot/winners.size());
+            }
         }
 
         setChipsOnTableToZero();
@@ -295,6 +173,7 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
         for (Player player : this.players) {
             if (player.get_stateString().equals("OUT")){ continue; }
             player.set_state(new Unplayed());
+            player.resetLastActionAmount();
         }
         StartGame(new Deck());
     }

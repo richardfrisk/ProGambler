@@ -4,9 +4,10 @@ import java.util.*;
 public class HandEvaluator {
 
     public void HandEvaluator(){
+
     }
-    public Score getHandValue(GameModel gm, Card[] hand){
-        ArrayList<Card> hand7 = new ArrayList<>(gm.getRiver());
+    public Score getHandValue( Card[] hand, ArrayList<Card> river){
+        ArrayList<Card> hand7 = new ArrayList<>(river);
         hand7.addAll(Arrays.asList(hand));
         Score bestHand = new Score("", 0, 0);
         ArrayList<Card> hand5 = new ArrayList<>();
@@ -112,24 +113,30 @@ public class HandEvaluator {
         return new Score("High card", 1, value);
     }
 
-    public ArrayList<Score> determineWiningHand(ArrayList<Score> hands){
+    public ArrayList<Integer> determineWiningHand(ArrayList<Score> hands){
         ArrayList<Score> bestHands = new ArrayList<Score>();
+        ArrayList<Integer> winingPlayers = new ArrayList<>();
         bestHands.add(new Score("", 0, 0));
         for (int i = 0; i < hands.size(); i++) {
             if (hands.get(i).getWeight()> bestHands.get(0).getWeight()){
                 bestHands.clear();
                 bestHands.add(hands.get(i));
+                winingPlayers.clear();
+                winingPlayers.add(i);
             } else if (hands.get(i).getWeight() == bestHands.get(0).getWeight()) {
                     if (bestHands.get(0).getValue()< hands.get(i).getValue()){
                         bestHands.clear();
                         bestHands.add(hands.get(i));
+                        winingPlayers.clear();
+                        winingPlayers.add(i);
                     }
                     if (bestHands.get(0).getValue()== hands.get(i).getValue()){
                         bestHands.add(hands.get(i));
+                        winingPlayers.add(i);
                     }
             }
         }
-        return bestHands;
+        return winingPlayers;
     }
 
 }
