@@ -1,5 +1,6 @@
 package io.github.OOprojektG10.view;
 
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.ExtendViewport;
@@ -47,6 +48,9 @@ public class DrawPanel {
 
         screen.drawBackground(spritebatch, dealer);
         screen.drawRiver(spritebatch, dealer.getRiver());
+        BitmapFont font = new BitmapFont();
+
+        screen.drawBalance(spritebatch, dealer);
 
         spritebatch.end();
 

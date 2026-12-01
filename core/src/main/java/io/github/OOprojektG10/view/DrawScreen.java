@@ -1,7 +1,9 @@
 package io.github.OOprojektG10.view;
 
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.DistanceFieldFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import io.github.OOprojektG10.model.Card;
 import io.github.OOprojektG10.model.GameModel;
@@ -71,18 +73,22 @@ public class DrawScreen {
     public void drawCallButton(){
 
     }
-    public void drawBalance(Batch batch, BitmapFont font, GameModel gm){
+    public void drawBalance(Batch batch, GameModel gm){
         ArrayList<float[]> positions = new ArrayList<>();
-        positions.add(new float[]{160f, 170f});
-        positions.add(new float[]{160f, 10f});
-        positions.add(new float[]{80f, 20f});
-        positions.add(new float[]{240f, 20f});
-        positions.add(new float[]{260f, 45f});
-        positions.add(new float[]{60f, 45f});
-        positions.add(new float[]{60f, 90f});
-        positions.add(new float[]{260f, 90f});
+        positions.add(new float[]{125f, 25f});
+        positions.add(new float[]{10f, 85f});
+        positions.add(new float[]{35f, 125f});
+        positions.add(new float[]{85f, 150f});
+        positions.add(new float[]{165f, 150f});
+        positions.add(new float[]{230f, 125f});
+        positions.add(new float[]{250f, 85f});
 
         ArrayList<Player> players = gm.getPlayers();
+
+        BitmapFont font = new BitmapFont();
+
+        font.getRegion().getTexture().setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
+        //font.setScale(10);
 
         for (int i = 0; i < players.size(); i++) {
             String text = "Chips:" + players.get(i).get_chipCount();
