@@ -11,21 +11,27 @@ import java.util.Map;
 
 public class Assets {
 
-    private static final int cardWidth = 4, cardHeight = 4;
-    private Texture spriteSheet;
+    private static final int cardRow = 4, cardColon = 4;
+    private static final int playerRow = 1, playerColon = 6;
+    private Texture cardSheet;
+    private Texture playerSheet;
     private Texture background;
     List<Texture> textureList = new ArrayList<>();
     private final Map<String, TextureRegion[]> suits = new HashMap<>();
+    private TextureRegion[] playerSprites;
     public BitmapFont font = new BitmapFont();
+
+
 
 
     public void load() {
         background = loadTexture("PokerTableBackground2.png");
 
-        loadSpriteSheet("Clubs", "Cards-debug-Clubs.png");
-        loadSpriteSheet("Diamonds", "Cards-debug-Diamonds.png");
-        loadSpriteSheet("Hearts", "Cards-debug-Hearts.png");
-        loadSpriteSheet("Spades", "Cards-debug-Spades.png");
+        loadPLayerSheet("players_sheet.png");
+        loadCardSheet("Clubs", "Cards-debug-Clubs.png");
+        loadCardSheet("Diamonds", "Cards-debug-Diamonds.png");
+        loadCardSheet("Hearts", "Cards-debug-Hearts.png");
+        loadCardSheet("Spades", "Cards-debug-Spades.png");
     }
 
 
@@ -37,22 +43,43 @@ public class Assets {
         return texture;
     }
 
-    public void loadSpriteSheet(String suit, String filename) {
-        spriteSheet = new Texture(filename);
-        spriteSheet.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
+    public void loadCardSheet(String suit, String filename) {
+        cardSheet = new Texture(filename);
+        cardSheet.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
 
-        textureList.add(spriteSheet);
-        TextureRegion[][] cardGrid = TextureRegion.split(spriteSheet,
-            spriteSheet.getWidth() / cardWidth,
-            spriteSheet.getHeight() / cardHeight);
-        TextureRegion[] cardFlat = new TextureRegion[cardWidth * cardHeight];
+        textureList.add(cardSheet);
+        TextureRegion[][] cardGrid = TextureRegion.split(cardSheet,
+            cardSheet.getWidth() / cardRow,
+            cardSheet.getHeight() / cardColon);
+        TextureRegion[] cardFlat = new TextureRegion[cardRow * cardColon];
         int index = 0;
-        for (int i = 0; i < cardHeight; i++) {
-            for (int j = 0; j < cardWidth; j++) {
+        for (int i = 0; i < cardRow; i++) {
+            for (int j = 0; j < cardColon; j++) {
                 cardFlat[index++] = cardGrid[i][j];
             }
-
         } suits.put(suit, cardFlat);
+    }
+
+    public void loadPLayerSheet(String filename) {
+        playerSheet = new Texture(filename);
+        playerSheet.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
+        textureList.add(playerSheet);
+        TextureRegion[][] playerGrid = TextureRegion.split(playerSheet,
+            playerSheet.getWidth() / playerColon,
+            playerSheet.getHeight() / playerRow);
+        TextureRegion[] playerFlat = new TextureRegion[playerRow * playerColon];
+
+        int index = 0;
+        for (int i = 0; i < playerRow; i++) {
+            for (int j = 0; j < playerColon; j++) {
+                playerFlat[index++] = playerGrid[i][j];
+            }
+
+        } playerSprites = playerFlat;
+    }
+
+    public TextureRegion getplayers(int player){
+        return playerSprites[player];
     }
 
     public Texture getBackground(){
@@ -66,6 +93,7 @@ public class Assets {
     public void dispose(){
         for (Texture texture: textureList){
             texture.dispose();
+
         }
         font.dispose();
     }

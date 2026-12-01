@@ -7,7 +7,6 @@ import io.github.OOprojektG10.model.GameModel;
 import io.github.OOprojektG10.model.Player;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 
 public class DrawScreen {
 
@@ -60,17 +59,38 @@ public class DrawScreen {
         batch.draw(c2Texture, 125f - c2Texture.getRegionWidth(), 30f);
     }
 
-    public void drawBackground(SpriteBatch batch, GameModel model){
+    public void drawBackground(SpriteBatch batch, GameModel model) {
 
         batch.draw(assets.getBackground(), 0, 0, 320f, 180f);
 
     }
 
-    public void drawPot(Batch batch, GameModel gm){
+    public void drawPot() {
+
+    }
+
+    public void drawPlayers(SpriteBatch batch, GameModel model) {
+
+        for (int i = 1; i < model.getPlayers().size(); i++) {
+            batch.draw(assets.getplayers(i - 1), positions.get(i)[0] + 20, positions.get(i)[1] + 10);
+
+        }
+
+    }
+
+    public void drawRaiseButton() {
+
+    }
+
+    public void drawCallButton() {
+    }
+
+    public void drawPot(Batch batch, GameModel gm) {
         String text = "Pot: " + gm.getPot();
         assets.font.draw(batch, text, 0f, 25f);
     }
-    public void drawBalance(Batch batch, GameModel gm){
+
+    public void drawBalance(Batch batch, GameModel gm) {
         ArrayList<Player> players = gm.getPlayers();
 
         //font.getRegion().getTexture().setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
@@ -87,17 +107,6 @@ public class DrawScreen {
         }
     }
 
-    public void drawPlayers(){
-
-    }
-
-    public void drawRaiseButton(){
-
-    }
-
-    public void drawCallButton(){
-
-    }
 
     public void drawfoldbutton(){
 
