@@ -17,8 +17,12 @@ public class Main extends ApplicationAdapter {
     ArrayList<Player> players = new ArrayList<>(List.of(
         new Player(1000),
         new Player(1000),
+        new Player(1000),
+        new Player(1000),
+        new Player(1000),
+        new Player(1000),
         new Player(1000)
-    ));
+        ));
 
     // Skapa modellen
     GameModel model = new GameModel(

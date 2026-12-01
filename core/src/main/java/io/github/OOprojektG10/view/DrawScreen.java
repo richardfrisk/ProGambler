@@ -1,26 +1,37 @@
 package io.github.OOprojektG10.view;
 
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.*;
 import io.github.OOprojektG10.model.Card;
+import io.github.OOprojektG10.model.GameModel;
+import io.github.OOprojektG10.model.Player;
 
 import java.util.ArrayList;
 
 public class DrawScreen {
 
+    ArrayList<float[]> positions = new ArrayList<>();
+
     private Assets assets;
 
     public DrawScreen(Assets assets){
-
+        positions.add(new float[]{125f, 15f});
+        positions.add(new float[]{-10f, 85f});
+        positions.add(new float[]{15f, 125f});
+        positions.add(new float[]{85f, 150f});
+        positions.add(new float[]{165f, 150f});
+        positions.add(new float[]{230f, 125f});
+        positions.add(new float[]{250f, 85f});
         this.assets = assets;
     }
 
     public void drawRiver(SpriteBatch batch, ArrayList<Card> cards) {
 
         float startX = 100f;
-        float y = 57f;
-        float cardHeight = 24f;
-        float cardWidth = cardHeight * 32f / 48f;
-        float spacing = 0.25f;
+        float y = 77f;
+        float cardHeight = 28f;
+        float cardWidth = cardHeight * 20f / 28f;
+        float spacing = 5f;
 
         for (int i = 0; i < cards.size(); i++) {
             Card card = cards.get(i);
@@ -30,34 +41,73 @@ public class DrawScreen {
         }
 }
 
-    public void drawHand(){
+    public void drawHand(Batch batch, GameModel gm){
+        Player player = gm.getPlayers().get(0);
+        Card[] hand = player.get_hand();
+
+        if (hand == null || hand.length == 0) {
+            return;
+        }
+
+        Card c1 = player.get_hand()[0];
+        Card c2 = player.get_hand()[1];
+
+        TextureRegion c1Texture = assets.getCard(c1.getSuit(), c1.translateRankToInt());
+        TextureRegion c2Texture = assets.getCard(c2.getSuit(), c2.translateRankToInt());
+
+        batch.draw(c1Texture, 125f - c1Texture.getRegionWidth(), 30f);
+        batch.draw(c2Texture, 125f - c2Texture.getRegionWidth(), 30f);
+    }
+
+    public void drawBackground(SpriteBatch batch, GameModel model) {
+
+        batch.draw(assets.getBackground(), 0, 0, 320f, 180f);
 
     }
 
-    public void drawBackground(SpriteBatch batch){
-
-        batch.draw(assets.getBackground(), 0, 0);
+    public void drawPot() {
 
     }
 
-    public void drawPot(){
+    public void drawPlayers(SpriteBatch batch, GameModel model) {
+
+        for (int i = 1; i < model.getPlayers().size(); i++) {
+            batch.draw(assets.getplayers(i - 1), positions.get(i)[0] + 20, positions.get(i)[1] + 10);
+
+        }
 
     }
 
-    public void drawPlayers(){
+    public void drawRaiseButton() {
 
     }
 
-    public void drawRaiseButton(){
-
+    public void drawCallButton() {
     }
 
-    public void drawCallButton(){
-
+    public void drawPot(Batch batch, GameModel gm) {
+        String text = "Pot: " + gm.getPot();
+        assets.font.draw(batch, text, 0f, 25f);
     }
-    public void drawBalance(){
 
+    public void drawBalance(Batch batch, GameModel gm) {
+        ArrayList<Player> players = gm.getPlayers();
+
+        //font.getRegion().getTexture().setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
+        assets.font.getData().setScale(0.5f);
+        GlyphLayout layout = new GlyphLayout();
+
+        for (int i = 0; i < players.size(); i++) {
+            String text = "Chips:" + players.get(i).get_chipCount();
+            layout.setText(assets.font, text);
+
+            float x = positions.get(i)[0];
+            float centeredX = x + layout.width / 2f;
+            assets.font.draw(batch, text, centeredX, positions.get(i)[1]);
+        }
     }
+
+
     public void drawfoldbutton(){
 
     }
