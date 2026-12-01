@@ -1,8 +1,10 @@
 package io.github.OOprojektG10.view;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -20,6 +22,7 @@ public class Assets {
     private final Map<String, TextureRegion[]> suits = new HashMap<>();
     private TextureRegion[] playerSprites;
     public BitmapFont font = new BitmapFont();
+    public Skin skin = new Skin(Gdx.files.internal("/home/richard/Projects/ProGambler/assets/Skins/Pixthulu/pixthulhu-ui.json"));
 
 
 

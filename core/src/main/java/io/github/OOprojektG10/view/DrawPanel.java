@@ -55,6 +55,8 @@ public class DrawPanel {
         screen.drawBalance(spritebatch, dealer);
         screen.drawPot(spritebatch, dealer);
 
+        screen.drawRaiseButton(spritebatch);
+
         spritebatch.end();
 
     }

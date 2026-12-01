@@ -1,7 +1,9 @@
 package io.github.OOprojektG10.view;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.*;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import io.github.OOprojektG10.model.Card;
 import io.github.OOprojektG10.model.GameModel;
 import io.github.OOprojektG10.model.Player;
@@ -78,8 +80,14 @@ public class DrawScreen {
 
     }
 
-    public void drawRaiseButton() {
+    public void drawRaiseButton(Batch batch) {
+        TextButton raiseButton = new TextButton("Raise", assets.skin);
 
+        raiseButton.setPosition(220f, 10f);
+        raiseButton.setTransform(true);
+        raiseButton.setScale(0.1f);
+
+        raiseButton.draw(batch, 1f);
     }
 
     public void drawCallButton() {
