@@ -7,6 +7,7 @@ import io.github.OOprojektG10.model.GameModel;
 import io.github.OOprojektG10.model.Player;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 
 public class DrawScreen {
 
@@ -15,7 +16,7 @@ public class DrawScreen {
     private Assets assets;
 
     public DrawScreen(Assets assets){
-        positions.add(new float[]{125f, 25f});
+        positions.add(new float[]{125f, 15f});
         positions.add(new float[]{-10f, 85f});
         positions.add(new float[]{15f, 125f});
         positions.add(new float[]{85f, 150f});
@@ -41,8 +42,22 @@ public class DrawScreen {
         }
 }
 
-    public void drawHand(){
+    public void drawHand(Batch batch, GameModel gm){
+        Player player = gm.getPlayers().get(0);
+        Card[] hand = player.get_hand();
 
+        if (hand == null || hand.length == 0) {
+            return;
+        }
+
+        Card c1 = player.get_hand()[0];
+        Card c2 = player.get_hand()[1];
+
+        TextureRegion c1Texture = assets.getCard(c1.getSuit(), c1.translateRankToInt());
+        TextureRegion c2Texture = assets.getCard(c2.getSuit(), c2.translateRankToInt());
+
+        batch.draw(c1Texture, 125f - c1Texture.getRegionWidth(), 30f);
+        batch.draw(c2Texture, 125f - c2Texture.getRegionWidth(), 30f);
     }
 
     public void drawBackground(SpriteBatch batch, GameModel model){

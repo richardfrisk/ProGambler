@@ -49,6 +49,7 @@ public class DrawPanel {
 
         screen.drawBackground(spritebatch, dealer);
         screen.drawRiver(spritebatch, dealer.getRiver());
+        screen.drawHand(spritebatch, dealer);
 
         screen.drawBalance(spritebatch, dealer);
         screen.drawPot(spritebatch, dealer);
