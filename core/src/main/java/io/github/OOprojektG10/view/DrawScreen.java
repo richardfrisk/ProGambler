@@ -72,14 +72,13 @@ public class DrawScreen {
     public void drawBalance(Batch batch, GameModel gm){
         ArrayList<Player> players = gm.getPlayers();
 
-        BitmapFont font = new BitmapFont();
-
         //font.getRegion().getTexture().setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
-        font.getData().setScale(0.5f);
+        assets.font.getData().setScale(0.5f);
 
         for (int i = 0; i < players.size(); i++) {
             String text = "Chips:" + players.get(i).get_chipCount();
-            font.draw(batch, text, positions.get(i)[0], positions.get(i)[1]);
+            int halfTextLength = (text.length() / 2);
+            assets.font.draw(batch, text, (positions.get(i)[0] + halfTextLength), positions.get(i)[1]);
         }
     }
     public void drawfoldbutton(){
