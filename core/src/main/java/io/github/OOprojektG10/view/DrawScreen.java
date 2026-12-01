@@ -48,7 +48,19 @@ public class DrawScreen {
 
     }
 
-    public void drawPlayers(){
+    public void drawPlayers(SpriteBatch batch, GameModel model){
+        float startX = 100f;
+        float y = 77f;
+        float cardHeight = 28f;
+        float cardWidth = cardHeight * 20f / 28f;
+        float spacing = 5f;
+
+        for (int i = 0; i < model.getPlayers().size(); i++) {
+                
+            float x = startX + i * (cardWidth + spacing);
+
+            batch.draw(assets.getCard(card.getSuit(), card.translateRankToInt()), x, y, cardWidth, cardHeight);
+        }
 
     }
 

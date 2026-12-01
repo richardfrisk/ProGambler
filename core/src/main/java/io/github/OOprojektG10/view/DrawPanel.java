@@ -20,7 +20,7 @@ public class DrawPanel {
 
     public DrawPanel(GameModel model) {
         this.dealer = model;
-        dealer.testView();
+        //dealer.testView();
     }
     public void create() {
         spritebatch = new SpriteBatch();
@@ -29,7 +29,6 @@ public class DrawPanel {
         assets.load();
 
         screen = new DrawScreen(assets);
-
 
     }
 
