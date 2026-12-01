@@ -1,5 +1,6 @@
 package io.github.OOprojektG10.model;
 
+import io.github.OOprojektG10.model.playerstates.Out;
 import io.github.OOprojektG10.model.playerstates.Unplayed;
 
 public class Player {
@@ -84,7 +85,6 @@ public class Player {
                 chip_count -= bet;
             } else {
                 chip_count = 0;
-                last_move = Move.OUT;
             }
         } else {
             chip_count += bet;
