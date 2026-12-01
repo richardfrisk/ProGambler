@@ -13,10 +13,18 @@ import java.util.ArrayList;
 
 public class DrawScreen {
 
+    ArrayList<float[]> positions = new ArrayList<>();
+
     private Assets assets;
 
     public DrawScreen(Assets assets){
-
+        positions.add(new float[]{125f, 25f});
+        positions.add(new float[]{10f, 85f});
+        positions.add(new float[]{35f, 125f});
+        positions.add(new float[]{85f, 150f});
+        positions.add(new float[]{165f, 150f});
+        positions.add(new float[]{230f, 125f});
+        positions.add(new float[]{250f, 85f});
         this.assets = assets;
     }
 
@@ -62,21 +70,12 @@ public class DrawScreen {
 
     }
     public void drawBalance(Batch batch, GameModel gm){
-        ArrayList<float[]> positions = new ArrayList<>();
-        positions.add(new float[]{125f, 25f});
-        positions.add(new float[]{10f, 85f});
-        positions.add(new float[]{35f, 125f});
-        positions.add(new float[]{85f, 150f});
-        positions.add(new float[]{165f, 150f});
-        positions.add(new float[]{230f, 125f});
-        positions.add(new float[]{250f, 85f});
-
         ArrayList<Player> players = gm.getPlayers();
 
         BitmapFont font = new BitmapFont();
 
-        font.getRegion().getTexture().setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
-        //font.setScale(10);
+        //font.getRegion().getTexture().setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
+        font.getData().setScale(0.5f);
 
         for (int i = 0; i < players.size(); i++) {
             String text = "Chips:" + players.get(i).get_chipCount();
