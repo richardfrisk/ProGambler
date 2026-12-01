@@ -48,7 +48,6 @@ public class DrawPanel {
 
         screen.drawBackground(spritebatch, dealer);
         screen.drawRiver(spritebatch, dealer.getRiver());
-        BitmapFont font = new BitmapFont();
 
         screen.drawBalance(spritebatch, dealer);
 

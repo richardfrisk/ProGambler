@@ -1,6 +1,7 @@
 package io.github.OOprojektG10.view;
 
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
 import java.util.ArrayList;
@@ -17,7 +18,7 @@ public class Assets {
     private Texture background;
     List<Texture> textureList = new ArrayList<>();
     private final Map<String, TextureRegion[]> suits = new HashMap<>();
-    private final Map<Integer, TextureRegion[]> players = new HashMap<>();
+    public BitmapFont font = new BitmapFont();
 
 
     public void load() {
@@ -87,7 +88,7 @@ public class Assets {
         for (Texture texture: textureList){
             texture.dispose();
         }
-
+        font.dispose();
     }
 
 }
