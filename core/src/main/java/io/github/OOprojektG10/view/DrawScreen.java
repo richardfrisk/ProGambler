@@ -18,6 +18,7 @@ public class DrawScreen {
     private Assets assets;
 
     public DrawScreen(Assets assets){
+
         positions.add(new float[]{125f, 25f});
         positions.add(new float[]{10f, 85f});
         positions.add(new float[]{35f, 125f});
@@ -25,6 +26,7 @@ public class DrawScreen {
         positions.add(new float[]{165f, 150f});
         positions.add(new float[]{230f, 125f});
         positions.add(new float[]{250f, 85f});
+
         this.assets = assets;
     }
 
@@ -59,17 +61,10 @@ public class DrawScreen {
     }
 
     public void drawPlayers(SpriteBatch batch, GameModel model){
-        float startX = 100f;
-        float y = 77f;
-        float cardHeight = 28f;
-        float cardWidth = cardHeight * 20f / 28f;
-        float spacing = 5f;
 
-        for (int i = 0; i < model.getPlayers().size(); i++) {
-                
-            float x = startX + i * (cardWidth + spacing);
+        for (int i = 1; i < model.getPlayers().size(); i++) {
+            batch.draw(assets.getplayers(i-1), positions.get(i)[0], positions.get(i)[1] - 15);
 
-            batch.draw(assets.getCard(card.getSuit(), card.translateRankToInt()), x, y, cardWidth, cardHeight);
         }
 
     }
@@ -82,8 +77,15 @@ public class DrawScreen {
 
     }
     public void drawBalance(Batch batch, GameModel gm){
+
+
         ArrayList<Player> players = gm.getPlayers();
 
+        BitmapFont font = new BitmapFont();
+
+
+        font.getRegion().getTexture().setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
+        //font.setScale(10);
         //font.getRegion().getTexture().setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
         assets.font.getData().setScale(0.5f);
 

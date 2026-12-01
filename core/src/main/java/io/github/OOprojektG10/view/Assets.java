@@ -18,14 +18,16 @@ public class Assets {
     private Texture background;
     List<Texture> textureList = new ArrayList<>();
     private final Map<String, TextureRegion[]> suits = new HashMap<>();
+    private TextureRegion[] playerSprites;
     public BitmapFont font = new BitmapFont();
+
+
 
 
     public void load() {
         background = loadTexture("PokerTableBackground2.png");
 
-        loadPLayerSheet("players_sheet");
-
+        loadPLayerSheet("players_sheet.png");
         loadCardSheet("Clubs", "Cards-debug-Clubs.png");
         loadCardSheet("Diamonds", "Cards-debug-Diamonds.png");
         loadCardSheet("Hearts", "Cards-debug-Hearts.png");
@@ -62,7 +64,9 @@ public class Assets {
         playerSheet = new Texture(filename);
         playerSheet.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
         textureList.add(playerSheet);
-        TextureRegion[][] playerGrid = TextureRegion.split(playerSheet, 32, 40 / playerColon);
+        TextureRegion[][] playerGrid = TextureRegion.split(playerSheet,
+            playerSheet.getWidth() / playerColon,
+            playerSheet.getHeight() / playerRow);
         TextureRegion[] playerFlat = new TextureRegion[playerRow * playerColon];
 
         int index = 0;
@@ -71,9 +75,11 @@ public class Assets {
                 playerFlat[index++] = playerGrid[i][j];
             }
 
-        players.put(1, playerFlat);
+        } playerSprites = playerFlat;
+    }
 
-        }
+    public TextureRegion getplayers(int player){
+        return playerSprites[player];
     }
 
     public Texture getBackground(){
@@ -87,6 +93,7 @@ public class Assets {
     public void dispose(){
         for (Texture texture: textureList){
             texture.dispose();
+
         }
         font.dispose();
     }
