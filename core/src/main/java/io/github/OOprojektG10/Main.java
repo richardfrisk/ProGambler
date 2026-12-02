@@ -1,13 +1,10 @@
 package io.github.OOprojektG10;
 
-import io.github.OOprojektG10.model.Card;
-import io.github.OOprojektG10.model.Deck;
-import io.github.OOprojektG10.model.GameModel;
-import io.github.OOprojektG10.model.Player;
+import io.github.OOprojektG10.controller.GameController;
+import io.github.OOprojektG10.model.*;
 import com.badlogic.gdx.ApplicationAdapter;
+import io.github.OOprojektG10.view.Assets;
 import io.github.OOprojektG10.view.DrawPanel;
-
-import com.badlogic.gdx.ApplicationAdapter;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,34 +22,24 @@ public class Main extends ApplicationAdapter {
         new Bot(1000)
         ));
 
-    // Skapa modellen
-    GameModel model = new GameModel(
-        1000, new Deck(), players, 200
-    );
-
-    // Skapa controllern och koppla den till modellen.
+    GameModel model = new GameModel(1000, new Deck(), players, 200);
     GameController controller = new GameController(model);
-
-    // Skicka modellen och controllern till View.
     DrawPanel draw = new DrawPanel(model, controller);
 
     @Override
     public void create() {
+        controller.create();
         draw.create();
     }
 
-    @Override
     public void resize(int width, int height) {
         draw.resize(width, height);
     }
 
     @Override
-    public void render() {
-        draw.render();
-    }
+    public void render() {draw.render();}
 
     @Override
-    public void dispose() {
-        draw.dispose();
-    }
+    public void dispose() {draw.dispose();}
+
 }
