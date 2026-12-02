@@ -3,10 +3,11 @@ package io.github.OOprojektG10.model;
 
 public class Bot extends Player{
     Score handScore;
-    public Bot(int _chip_count, Score handScore) {
+    public Bot(int _chip_count) {
         super(_chip_count);
-        this.handScore = handScore;
     }
+
+
 
     public void makeMove(GameModel model){
         int whatMove = (int)(Math.random()*4);
