@@ -1,41 +1,46 @@
 package io.github.OOprojektG10.view;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.ScreenUtils;
-import com.badlogic.gdx.utils.viewport.ExtendViewport;
 import com.badlogic.gdx.utils.viewport.FitViewport;
-
-import com.badlogic.gdx.utils.viewport.ScreenViewport;
+import io.github.OOprojektG10.controller.GameController;
 import io.github.OOprojektG10.model.GameModel;
 
 public class DrawPanel {
     private Assets assets;
     private DrawScreen screen;
     private SpriteBatch spritebatch;
+    private Stage stage;
     private GameModel dealer;
+    private GameController controller;
     private ViewFloats viewFloats;
 
     FitViewport viewport;
 
 
-    public DrawPanel(GameModel model) {
+    public DrawPanel(GameModel model, GameController controller) {
         this.dealer = model;
+        this.controller = controller;
         //dealer.testView();
     }
     public void create() {
         spritebatch = new SpriteBatch();
         viewport = new FitViewport(320f, 180f);
+        stage = new Stage(new FitViewport(320f, 180f));
+        controller.addButtonsTo(stage);
+        Gdx.input.setInputProcessor(stage);
         assets = new Assets();
         assets.load();
 
         screen = new DrawScreen(assets);
-
-
     }
 
     public void resize(int width, int height) {
         viewport.update(width, height, true);
+        stage.getViewport().update(width, height, true);
 
     }
 
@@ -56,9 +61,10 @@ public class DrawPanel {
         screen.drawPot(spritebatch, dealer);
         screen.drawActions(spritebatch, dealer);
 
-        screen.drawRaiseButton(spritebatch);
-
         spritebatch.end();
+
+        stage.act(Gdx.graphics.getDeltaTime());
+        stage.draw();
 
     }
 
@@ -66,6 +72,7 @@ public class DrawPanel {
 
         assets.dispose();
         spritebatch.dispose();
+        stage.dispose();
 
 
     }

@@ -1,28 +1,142 @@
 package io.github.OOprojektG10.controller;
 
+import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import io.github.OOprojektG10.model.GameModel;
+import io.github.OOprojektG10.model.Move;
 import io.github.OOprojektG10.model.Player;
+import io.github.OOprojektG10.view.Assets;
+import io.github.OOprojektG10.view.DrawScreen;
 
 public class GameController implements GameObserver {
-    
+
     private GameModel model;
+    private Assets assets;
+
+    TextButton raiseButton;
+    TextButton callButton;
+    TextButton foldButton;
+
 
     public GameController(GameModel model) {
         this.model = model;
+
+
         // model.addObserver(this); // Förutsätter att gamemodell implementerar addObserver
     }
 
-    public void playerCalls() {
+    public void create() {
+        assets = new Assets();
+        assets.load();
 
+        this.raiseButton = new TextButton("Raise", assets.skin);
+        this.callButton = new TextButton("Call", assets.skin);
+        this.foldButton = new TextButton("Fold", assets.skin);
+
+        raiseButton.setPosition(200f, 10f);
+        raiseButton.setTransform(true);
+        raiseButton.setScale(0.2f);
+
+        callButton.setPosition(240f + raiseButton.getMaxWidth(), 10f);
+        callButton.setTransform(true);
+        callButton.setScale(0.2f);
+
+        foldButton.setPosition(273f, 10f);
+        foldButton.setTransform(true);
+        foldButton.setScale(0.2f);
+
+        raiseButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                playerRaises(200);
+            }
+        });
+
+        callButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                playerCalls();
+            }
+        });
+
+        foldButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                playerFolds();
+            }
+        });
+
+    }
+
+    private Player getCurrentPlayer() {
+        if (model.getPlayers().isEmpty()) {
+            return null;
+        }
+
+        int index = model.getCurrentPlayer();
+
+        if (index < 0 || index >= model.getPlayers().size()) {
+            return null;
+        }
+
+        Player player = model.getPlayers().get(index);
+
+        if (!player.get_stateString().equals("Unplayed")) {
+            return null;
+        }
+
+        return player;
+    }
+
+    public void playerCalls() {
+        Player player = getCurrentPlayer();
+
+        if (player == null) {
+            return;
+        }
+
+        // Om spelaren inte behöver betala något ska den checka.
+        Move action = player.contribution == model.getCurrentBet()
+            ? Move.CHECK
+            : Move.CALL;
+
+        model.act(player, action, 0);
+
+        onGameUpdated(GameEvent.PLAYER_CALLED);
     }
 
     public void playerRaises(int amount) {
+        Player player = getCurrentPlayer();
 
+        if (player == null) {
+            return;
+        }
+
+        if (amount <= model.getCurrentBet()) {
+            throw new IllegalArgumentException(
+                "Raise must be greater than the current bet"
+            );
+        }
+
+        model.act(player, Move.RAISE, amount);
+
+        onGameUpdated(GameEvent.PLAYER_RAISED);
     }
 
     public void playerFolds() {
+        Player player = getCurrentPlayer();
+
+        if (player == null) {
+            return;
+        }
+
+        model.act(player, Move.FOLD, 0);
+
+        onGameUpdated(GameEvent.PLAYER_FOLDED);
     }
+
 
     @Override      // DENNA SWITCH SATSEN SKA UPPDATERA GAMEVIEW SENARE ÄR TANKEN
     public void onGameUpdated(GameEvent event) {
@@ -48,5 +162,11 @@ public class GameController implements GameObserver {
                 break;
         }
 
+    }
+
+    public void addButtonsTo(Stage stage) {
+        stage.addActor(raiseButton);
+        stage.addActor(callButton);
+        stage.addActor(foldButton);
     }
 }

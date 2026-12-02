@@ -23,7 +23,7 @@ public class Assets {
     private TextureRegion[] playerSprites;
     public BitmapFont bigFont = new BitmapFont();
     public BitmapFont smallFont = new BitmapFont();
-    public Skin skin = new Skin(Gdx.files.internal("/home/richard/Projects/ProGambler/assets/Skins/Pixthulu/pixthulhu-ui.json"));
+    public Skin skin = new Skin(Gdx.files.internal("Skins/Pixthulu/pixthulhu-ui.json"));
 
 
 

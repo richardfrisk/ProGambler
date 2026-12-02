@@ -1,7 +1,9 @@
 package io.github.OOprojektG10;
 
+import io.github.OOprojektG10.controller.GameController;
 import io.github.OOprojektG10.model.*;
 import com.badlogic.gdx.ApplicationAdapter;
+import io.github.OOprojektG10.view.Assets;
 import io.github.OOprojektG10.view.DrawPanel;
 
 import java.util.ArrayList;
@@ -21,10 +23,12 @@ public class Main extends ApplicationAdapter {
         ));
 
     GameModel model = new GameModel(1000, new Deck(), players, 200);
-    DrawPanel draw = new DrawPanel(model);
+    GameController controller = new GameController(model);
+    DrawPanel draw = new DrawPanel(model, controller);
 
     @Override
     public void create() {
+        controller.create();
         draw.create();
     }
 

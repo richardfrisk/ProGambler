@@ -76,16 +76,6 @@ public class DrawScreen {
 
     }
 
-    public void drawRaiseButton(Batch batch) {
-        TextButton raiseButton = new TextButton("Raise", assets.skin);
-
-        raiseButton.setPosition(220f, 10f);
-        raiseButton.setTransform(true);
-        raiseButton.setScale(0.1f);
-
-        raiseButton.draw(batch, 1f);
-    }
-
     public void drawPot(Batch batch, GameModel gm) {
         String text = "Pot: " + gm.getPot();
         assets.bigFont.draw(batch, text, 0f, 25f);
