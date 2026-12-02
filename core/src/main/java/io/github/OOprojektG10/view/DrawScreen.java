@@ -59,23 +59,19 @@ public class DrawScreen {
         }
     }
 
-    public void drawHand(Batch batch, GameModel gm) {
+    public void drawHand(Batch batch, GameModel gm){
         Player player = gm.getPlayers().get(0);
         Card[] hand = player.get_hand();
 
-        // Kontrollerar att det finns två kort innan vi hämtar dem.
-        if (hand == null || hand.length < 2) {
+        if (hand == null || hand.length == 0) {
             return;
         }
 
-        Card c1 = hand[0];
-        Card c2 = hand[1];
+        Card c1 = player.get_hand()[0];
+        Card c2 = player.get_hand()[1];
 
-        TextureRegion c1Texture =
-            assets.getCard(c1.getSuit(), c1.translateRankToInt());
-
-        TextureRegion c2Texture =
-            assets.getCard(c2.getSuit(), c2.translateRankToInt());
+        TextureRegion c1Texture = assets.getCard(c1.getSuit(), c1.translateRankToInt());
+        TextureRegion c2Texture = assets.getCard(c2.getSuit(), c2.translateRankToInt());
 
         batch.draw(c1Texture, 125f - c1Texture.getRegionWidth(), 30f);
         batch.draw(c2Texture, 125f - c2Texture.getRegionWidth(), 30f);
