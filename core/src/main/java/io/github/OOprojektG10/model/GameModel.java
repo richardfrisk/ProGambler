@@ -106,6 +106,7 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
         dealCards();
         setChipsOnTableToZero();
         moveBlindCoin();
+        payBlinds();
         PlayRound();
         playBots();
     }
@@ -175,7 +176,6 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
         }
 
         if  (river.isEmpty()) {
-            payBlinds();
             currentPlayer = getBlindCoinPos() + 1;
             currentPlayer = getCurrentPlayer() % getPlayers().size();
             if (!getPlayerStateString(getCurrentPlayer()).equals("Unplayed")){

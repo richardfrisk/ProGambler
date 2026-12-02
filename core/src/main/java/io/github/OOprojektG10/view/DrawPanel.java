@@ -64,6 +64,15 @@ public class DrawPanel {
 
 
     public void render() {
+        handleInput();
+
+        if (clickFeedbackTimer > 0f) {
+            clickFeedbackTimer -= Gdx.graphics.getDeltaTime();
+            if (clickFeedbackTimer <= 0f) {
+                clickedButton = NO_BUTTON;
+            }
+        }
+
         ScreenUtils.clear(0, 0, 0, 1);
         viewport.apply();
         spritebatch.setProjectionMatrix(viewport.getCamera().combined);
@@ -78,12 +87,16 @@ public class DrawPanel {
         screen.drawBalance(spritebatch, dealer);
         screen.drawPot(spritebatch, dealer);
         screen.drawActions(spritebatch, dealer);
-
-        // NYTT: Ritar knapparna med eventuell färgmarkering.
-        screen.drawButtons(shapeRenderer, spritebatch, clickedButton);
-
         spritebatch.end();
 
+        // ShapeRenderer has its own projection matrix.  Give it the viewport
+        // camera so the button backgrounds use the same scale as their labels.
+        shapeRenderer.setProjectionMatrix(viewport.getCamera().combined);
+        screen.drawButtonBackgrounds(shapeRenderer, clickedButton);
+
+        spritebatch.begin();
+        screen.drawButtonLabels(spritebatch);
+        spritebatch.end();
     }
 
 
@@ -149,6 +162,7 @@ public class DrawPanel {
 
         assets.dispose();
         spritebatch.dispose();
+        shapeRenderer.dispose();
 
 
     }

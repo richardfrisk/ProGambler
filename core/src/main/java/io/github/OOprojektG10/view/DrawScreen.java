@@ -17,19 +17,21 @@ public class DrawScreen {
 
     ArrayList<float[]> positions = new ArrayList<>();
 
-    public static final float BUTTON_WIDTH = 55f;
-    public static final float BUTTON_HEIGHT = 14f;
-    public static final float BUTTON_Y = 2f;
+    // These dimensions are in the 320 x 180 viewport's world units.  A taller
+    // button gives the default font enough room above and below the label.
+    public static final float BUTTON_WIDTH = 60f;
+    public static final float BUTTON_HEIGHT = 20f;
+    public static final float BUTTON_Y = 3f;
 
     // X-koordinater för respektive knapp.
-    public static final float CALL_X = 65f;
-    public static final float RAISE_X = 132f;
-    public static final float FOLD_X = 199f;
+    public static final float CALL_X = 55f;
+    public static final float RAISE_X = 130f;
+    public static final float FOLD_X = 205f;
 
     private Assets assets;
 
     public DrawScreen(Assets assets){
-        positions.add(new float[]{125f, 15f});
+        positions.add(new float[]{125f, 30f});
         positions.add(new float[]{-10f, 85f});
         positions.add(new float[]{15f, 125f});
         positions.add(new float[]{85f, 150f});
@@ -69,8 +71,8 @@ public class DrawScreen {
         TextureRegion c1Texture = assets.getCard(c1.getSuit(), c1.translateRankToInt());
         TextureRegion c2Texture = assets.getCard(c2.getSuit(), c2.translateRankToInt());
 
-        batch.draw(c1Texture, 150f - c1Texture.getRegionWidth()/2f, 30f);
-        batch.draw(c2Texture, 150f + c2Texture.getRegionWidth()/2f, 30f);
+        batch.draw(c1Texture, 90f - c1Texture.getRegionWidth()/2f, 30f);
+        batch.draw(c2Texture, 90f + c2Texture.getRegionWidth()/2f, 30f);
     }
 
     public void drawBackground(SpriteBatch batch, GameModel model) {
@@ -100,11 +102,7 @@ public class DrawScreen {
 
     // Ritar CALL, RAISE och FOLD.
     // clickedButton anger vilken knapp som ska visas i ljusare färg.
-    public void drawButtons(
-        ShapeRenderer shapes,
-        SpriteBatch batch,
-        int clickedButton
-    ) {
+    public void drawButtonBackgrounds(ShapeRenderer shapes, int clickedButton) {
 
         shapes.begin(ShapeRenderer.ShapeType.Filled);
 
@@ -137,15 +135,19 @@ public class DrawScreen {
 
         shapes.end();
 
-        // Ritar knapptexterna ovanpå knapparna.
-        //batch.begin();
+    }
 
+    public void drawButtonLabels(SpriteBatch batch) {
+        drawCenteredButtonLabel(batch, "CALL", CALL_X);
+        drawCenteredButtonLabel(batch, "RAISE", RAISE_X);
+        drawCenteredButtonLabel(batch, "FOLD", FOLD_X);
+    }
 
-        assets.bigFont.draw(batch, "CALL", CALL_X + 13f, BUTTON_Y + 10f);
-        assets.bigFont.draw(batch, "RAISE", RAISE_X + 10f, BUTTON_Y + 10f);
-        assets.bigFont.draw(batch, "FOLD", FOLD_X + 13f, BUTTON_Y + 10f);
-
-        //batch.end();
+    private void drawCenteredButtonLabel(SpriteBatch batch, String text, float buttonX) {
+        GlyphLayout layout = new GlyphLayout(assets.bigFont, text);
+        float x = buttonX + (BUTTON_WIDTH - layout.width) / 2f;
+        float y = BUTTON_Y + (BUTTON_HEIGHT + layout.height) / 2f;
+        assets.bigFont.draw(batch, layout, x, y);
     }
 
     public void drawPot(Batch batch, GameModel gm) {
