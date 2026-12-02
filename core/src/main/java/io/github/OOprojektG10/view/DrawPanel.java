@@ -1,107 +1,175 @@
+
 package io.github.OOprojektG10.view;
 
-import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.OrthographicCamera;
-import com.badlogic.gdx.graphics.g2d.Sprite;
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 
-import io.github.OOprojektG10.model.Card;
+import io.github.OOprojektG10.model.GameController;
 import io.github.OOprojektG10.model.GameModel;
 
 public class DrawPanel {
-    Assets assets = new Assets();
 
-    //behöver nåt objekt att operera på som parameter?
+    private Assets assets;
+    private DrawScreen screen;
     private SpriteBatch spritebatch;
-    private Sprite sprite;
-    private OrthographicCamera camera;
-    private GameModel dealer;
-    FitViewport viewport;
+    private ShapeRenderer shapeRenderer;
 
-    public DrawPanel(GameModel model) {
+    private GameModel dealer;
+    private GameController controller;
+
+    // Viewport för spelgrafiken.
+    private FitViewport viewport;
+
+    // NYTT: Håller reda på vilken knapp som senast trycktes.
+    private int clickedButton = 0;
+
+    // NYTT: Hur länge knappens färgeffekt ska visas.
+    private float clickFeedbackTimer = 0f;
+
+    // NYTT: Identifierare för knapparna.
+    private static final int NO_BUTTON = 0;
+    private static final int CALL_BUTTON = 1;
+    private static final int RAISE_BUTTON = 2;
+    private static final int FOLD_BUTTON = 3;
+
+    public DrawPanel(GameModel model, GameController controller) {
         this.dealer = model;
+        this.controller = controller;
     }
 
     public void create() {
+        spritebatch = new SpriteBatch();
 
+        // Skapar ShapeRenderer för att rita knapparnas bakgrunder.
+        shapeRenderer = new ShapeRenderer();
+
+        viewport = new FitViewport(
+            ViewFloats.screenWidth,
+            ViewFloats.screenHeight
+        );
+
+        assets = new Assets();
         assets.load();
 
-
-        //camera = new OrthographicCamera(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-        //spritebatch = new SpriteBatch();
-        //sprite = new Sprite(new Texture("Cards-debug-Spades.png"));
-        //sprite.setPosition(300, 240);
-        viewport = new FitViewport(8, 5);
-        //cardTexture = new Texture("Cards-debug-Spades.png");
+        screen = new DrawScreen(assets);
     }
 
-    public void resize (int width, int height) {
+    public void resize(int width, int height) {
         viewport.update(width, height, true);
     }
 
-
     public void render() {
-        input();
-        logic();
-        draw();
+        ScreenUtils.clear(0, 0, 0, 1);
 
-
-        /*
-
-        Gdx.gl.glClearColor(0, 0, 0, 1);
-        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
-
-
-        batch.setProjectionMatrix(camera.combined);
-
-        batch.begin();
-        sprite.draw(batch);
-        batch.end();
-*/
-
-    }
-
-    private void input(){
-
-    }
-    private void logic(){
-
-    }
-
-    private void draw(){
-        ScreenUtils.clear(Color.BLACK);
         viewport.apply();
+
+        // Använder samma kamera för spelgrafiken och knapparna.
         spritebatch.setProjectionMatrix(viewport.getCamera().combined);
+        shapeRenderer.setProjectionMatrix(viewport.getCamera().combined);
+
+        // Rita pokerbordet och spelgrafiken.
         spritebatch.begin();
 
-        for (Card c : dealer.getRiver()) {
-            spritebatch.draw(assets.getCard(c.getSuit(), c.translateRankToInt()));
-        }
+        screen.drawBackground(spritebatch, dealer);
+        screen.drawRiver(spritebatch, dealer.getRiver());
+        screen.drawHand(spritebatch, dealer);
+        screen.drawPlayers(spritebatch, dealer);
+        screen.drawTurnIndicator(spritebatch, dealer); // ändring
+        screen.drawBalance(spritebatch, dealer);
+        screen.drawPot(spritebatch, dealer);
 
         spritebatch.end();
+
+        // NYTT: Räknar ner tiden för knappens färgeffekt.
+        if (clickFeedbackTimer > 0) {
+            clickFeedbackTimer -= Gdx.graphics.getDeltaTime();
+        } else {
+            clickedButton = NO_BUTTON;
+        }
+
+        // NYTT: Ritar knapparna med eventuell färgmarkering.
+        screen.drawButtons(shapeRenderer, spritebatch, clickedButton);
+
+        // Kontrollerar om spelaren har klickat på någon knapp.
+        handleInput();
     }
 
-    public void pause () {
+    // Hanterar musklick på CALL, RAISE och FOLD.
+    private void handleInput() {
 
+        // Kontrollerar om vänster musknapp precis har tryckts ned.
+        if (Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)) {
+
+            // Hämtar musens position på skärmen.
+            Vector2 mousePosition = new Vector2(
+                Gdx.input.getX(),
+                Gdx.input.getY()
+            );
+
+            // Omvandlar skärmkoordinater till spelets koordinatsystem.
+            viewport.unproject(mousePosition);
+
+            float x = mousePosition.x;
+            float y = mousePosition.y;
+
+            // CALL.
+            if (isInsideButton(x, y, DrawScreen.CALL_X)) {
+                clickedButton = CALL_BUTTON;
+                clickFeedbackTimer = 0.3f;
+
+                controller.playerCalls();
+            }
+
+            // RAISE.
+            else if (isInsideButton(x, y, DrawScreen.RAISE_X)) {
+                clickedButton = RAISE_BUTTON;
+                clickFeedbackTimer = 0.3f;
+
+                // Höjer till dubbla det aktuella bettet.
+                int raiseAmount = dealer.getCurrentBet() * 2;
+
+                if (raiseAmount > dealer.getCurrentBet()) {
+                    controller.playerRaises(raiseAmount);
+                }
+            }
+
+            // FOLD.
+            else if (isInsideButton(x, y, DrawScreen.FOLD_X)) {
+                clickedButton = FOLD_BUTTON;
+                clickFeedbackTimer = 0.3f;
+
+                controller.playerFolds();
+            }
+        }
     }
 
+    // Kontrollerar om musens position ligger inom en knapp.
+    private boolean isInsideButton(float x, float y, float buttonX) {
 
-    public void resume () {
-
+        return x >= buttonX
+            && x <= buttonX + DrawScreen.BUTTON_WIDTH
+            && y >= DrawScreen.BUTTON_Y
+            && y <= DrawScreen.BUTTON_Y + DrawScreen.BUTTON_HEIGHT;
     }
-
 
     public void dispose() {
-        /*
-        texture = sprite.getTexture();
-        texture.dispose();
+        // Frigör grafikresurser.
+        if (assets != null) {
+            assets.dispose();
+        }
 
-        batch.dispose();
-        */
+        if (spritebatch != null) {
+            spritebatch.dispose();
+        }
 
+        // Frigör ShapeRenderer när spelet stängs.
+        if (shapeRenderer != null) {
+            shapeRenderer.dispose();
+        }
     }
-
 }
-
