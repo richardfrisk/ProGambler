@@ -1,6 +1,0 @@
-{
-  "permissions": {
-    "defaultMode": "plan",
-    "deny": ["Edit", "Write", "NotebookEdit"]
-  }
-}
