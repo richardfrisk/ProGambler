@@ -1,8 +1,10 @@
 package io.github.OOprojektG10.view;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -19,7 +21,9 @@ public class Assets {
     List<Texture> textureList = new ArrayList<>();
     private final Map<String, TextureRegion[]> suits = new HashMap<>();
     private TextureRegion[] playerSprites;
-    public BitmapFont font = new BitmapFont();
+    public BitmapFont bigFont = new BitmapFont();
+    public BitmapFont smallFont = new BitmapFont();
+    public Skin skin = new Skin(Gdx.files.internal("/home/richard/Projects/ProGambler/assets/Skins/Pixthulu/pixthulhu-ui.json"));
 
 
 
@@ -27,6 +31,7 @@ public class Assets {
     public void load() {
         background = loadTexture("PokerTableBackground2.png");
 
+        smallFont.getData().setScale(0.5f);
         loadPLayerSheet("players_sheet.png");
         loadCardSheet("Clubs", "Cards-debug-Clubs.png");
         loadCardSheet("Diamonds", "Cards-debug-Diamonds.png");
@@ -95,7 +100,8 @@ public class Assets {
             texture.dispose();
 
         }
-        font.dispose();
+        smallFont.dispose();
+        bigFont.dispose();
     }
 
 }

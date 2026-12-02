@@ -82,6 +82,9 @@ public class DrawPanel {
         screen.drawTurnIndicator(spritebatch, dealer); // ändring
         screen.drawBalance(spritebatch, dealer);
         screen.drawPot(spritebatch, dealer);
+        screen.drawActions(spritebatch, dealer);
+
+        screen.drawRaiseButton(spritebatch);
 
         spritebatch.end();
 

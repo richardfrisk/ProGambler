@@ -1,6 +1,7 @@
 
 package io.github.OOprojektG10.view;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
@@ -73,8 +74,8 @@ public class DrawScreen {
         TextureRegion c1Texture = assets.getCard(c1.getSuit(), c1.translateRankToInt());
         TextureRegion c2Texture = assets.getCard(c2.getSuit(), c2.translateRankToInt());
 
-        batch.draw(c1Texture, 100f, 30f, 20f, 28f);
-        batch.draw(c2Texture, 125f, 30f, 20f, 28f);
+        batch.draw(c1Texture, 125f - c1Texture.getRegionWidth(), 30f);
+        batch.draw(c2Texture, 125f - c2Texture.getRegionWidth(), 30f);
     }
 
     public void drawBackground(SpriteBatch batch, GameModel model) {
@@ -150,26 +151,22 @@ public class DrawScreen {
 
     public void drawPot(Batch batch, GameModel gm) {
         String text = "Pot: " + gm.getPot();
-        assets.font.draw(batch, text, 0f, 25f);
+        assets.bigFont.draw(batch, text, 0f, 25f);
     }
 
     public void drawBalance(Batch batch, GameModel gm) {
         ArrayList<Player> players = gm.getPlayers();
 
-        assets.font.getData().setScale(0.5f);
+        //font.getRegion().getTexture().setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
         GlyphLayout layout = new GlyphLayout();
 
         for (int i = 0; i < players.size(); i++) {
             String text = "Chips:" + players.get(i).get_chipCount();
-            layout.setText(assets.font, text);
+            layout.setText(assets.smallFont, text);
 
             float x = positions.get(i)[0];
             float centeredX = x + layout.width / 2f;
-
-            // Flyttar upp den nedersta spelarens chiptext.
-            float y = (i == 0) ? 28f : positions.get(i)[1];
-
-            assets.font.draw(batch, text, centeredX, y);
+            assets.smallFont.draw(batch, text, centeredX, positions.get(i)[1]);
         }
     }
      // ÄNDRING/NY FUNKTION
@@ -231,6 +228,13 @@ public class DrawScreen {
         // Återställer fontens utseende.
         assets.font.setColor(Color.WHITE);
         assets.font.getData().setScale(0.5f);
+    }
+    public void drawActions(SpriteBatch batch, GameModel gm){
+        DrawActions actions = new DrawActions(batch, assets.smallFont);
+
+        for (int i = 1; i < gm.getPlayers().size(); i++) {
+            actions.draw(gm.getPlayers().get(i), positions.get(i)[0], positions.get(i)[1]);
+        }
     }
 
 }
