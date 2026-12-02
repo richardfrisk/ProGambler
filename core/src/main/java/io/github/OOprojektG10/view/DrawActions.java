@@ -31,9 +31,7 @@ public class DrawActions {
         };
 
         layout.setText(font, text);
-        batch.begin();
         font.draw(batch, layout, centerX - layout.width / 2f, baselineY);
-        batch.end();
     }
 
     private String withAmount(String action, int amount) {

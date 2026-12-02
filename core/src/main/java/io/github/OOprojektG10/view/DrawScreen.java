@@ -57,17 +57,13 @@ public class DrawScreen {
         TextureRegion c1Texture = assets.getCard(c1.getSuit(), c1.translateRankToInt());
         TextureRegion c2Texture = assets.getCard(c2.getSuit(), c2.translateRankToInt());
 
-        batch.draw(c1Texture, 125f - c1Texture.getRegionWidth(), 30f);
-        batch.draw(c2Texture, 125f - c2Texture.getRegionWidth(), 30f);
+        batch.draw(c1Texture, 150f - c1Texture.getRegionWidth()/2f, 30f);
+        batch.draw(c2Texture, 150f + c2Texture.getRegionWidth()/2f, 30f);
     }
 
     public void drawBackground(SpriteBatch batch, GameModel model) {
 
         batch.draw(assets.getBackground(), 0, 0, 320f, 180f);
-
-    }
-
-    public void drawPot() {
 
     }
 
@@ -90,9 +86,6 @@ public class DrawScreen {
         raiseButton.draw(batch, 1f);
     }
 
-    public void drawCallButton() {
-    }
-
     public void drawPot(Batch batch, GameModel gm) {
         String text = "Pot: " + gm.getPot();
         assets.bigFont.draw(batch, text, 0f, 25f);
@@ -112,11 +105,6 @@ public class DrawScreen {
             float centeredX = x + layout.width / 2f;
             assets.smallFont.draw(batch, text, centeredX, positions.get(i)[1]);
         }
-    }
-
-
-    public void drawfoldbutton(){
-
     }
 
     public void drawActions(SpriteBatch batch, GameModel gm){

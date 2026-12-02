@@ -33,6 +33,8 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
 
         this.deck = deck;
         this.players = players;
+
+        StartGame(this.deck);
     }
 
     public ArrayList<Card> getRiver() {
@@ -103,6 +105,7 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
         deck.shuffle();
         dealCards();
         setChipsOnTableToZero();
+        payBlinds();
         moveBlindCoin();
         PlayRound();
         playBots();
@@ -173,7 +176,6 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
         }
 
         if  (river.isEmpty()) {
-            payBlinds();
             currentPlayer = getBlindCoinPos() + 1;
             currentPlayer = getCurrentPlayer() % getPlayers().size();
             if (!getPlayerStateString(getCurrentPlayer()).equals("Unplayed")){
