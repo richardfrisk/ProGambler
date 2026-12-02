@@ -17,6 +17,7 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
     private int currentPlayer;
     private HandEvaluator handEval = new HandEvaluator();
     private final int dealerPos;
+    private boolean botsRunning = false;
 
     private ArrayList<Card> river = new ArrayList<Card>();
     private Deck deck;
@@ -104,6 +105,7 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
         setChipsOnTableToZero();
         moveBlindCoin();
         PlayRound();
+        playBots();
     }
 
     private void payBlinds() {
@@ -233,6 +235,28 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
             default -> throw new RuntimeException("Invalid action, in act()");
         }
         PlayRound();
+        playBots();
+    }
+
+
+
+    private void playBots() {
+        if (botsRunning) return;          // act() is re-entered by the bots, so don't nest loops
+        botsRunning = true;
+        try {
+            while (true) {
+                Player p = getPlayers().get(getCurrentPlayer());
+                if (!(p instanceof Bot) || !p.get_stateString().equals("Unplayed")) break;
+
+                int before = getCurrentPlayer();
+                ((Bot) p).makeMove(this);
+
+                // safety: if the move was rejected, don't loop forever
+                if (getCurrentPlayer() == before && p.get_stateString().equals("Unplayed")) break;
+            }
+        } finally {
+            botsRunning = false;
+        }
     }
 
     private Boolean allPlayersHavePlayed(ArrayList<Player> ps){
