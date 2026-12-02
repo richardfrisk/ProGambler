@@ -33,6 +33,8 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
 
         this.deck = deck;
         this.players = players;
+
+        StartGame(this.deck);
     }
 
     public ArrayList<Card> getRiver() {
@@ -99,7 +101,7 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
         currentBet = 0;
     }
 
-    private void StartGame(Deck deck){
+    public void StartGame(Deck deck){
         deck.shuffle();
         dealCards();
         setChipsOnTableToZero();

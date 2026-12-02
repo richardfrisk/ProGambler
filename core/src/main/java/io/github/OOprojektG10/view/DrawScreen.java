@@ -3,6 +3,7 @@ package io.github.OOprojektG10.view;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.*;
+import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import io.github.OOprojektG10.model.Card;
 import io.github.OOprojektG10.model.GameModel;
@@ -10,9 +11,20 @@ import io.github.OOprojektG10.model.Player;
 
 import java.util.ArrayList;
 
+import static com.badlogic.gdx.Input.Keys.BUTTON_Y;
+
 public class DrawScreen {
 
     ArrayList<float[]> positions = new ArrayList<>();
+
+    public static final float BUTTON_WIDTH = 55f;
+    public static final float BUTTON_HEIGHT = 14f;
+    public static final float BUTTON_Y = 2f;
+
+    // X-koordinater för respektive knapp.
+    public static final float CALL_X = 65f;
+    public static final float RAISE_X = 132f;
+    public static final float FOLD_X = 199f;
 
     private Assets assets;
 
@@ -57,17 +69,13 @@ public class DrawScreen {
         TextureRegion c1Texture = assets.getCard(c1.getSuit(), c1.translateRankToInt());
         TextureRegion c2Texture = assets.getCard(c2.getSuit(), c2.translateRankToInt());
 
-        batch.draw(c1Texture, 125f - c1Texture.getRegionWidth(), 30f);
-        batch.draw(c2Texture, 125f - c2Texture.getRegionWidth(), 30f);
+        batch.draw(c1Texture, 150f - c1Texture.getRegionWidth()/2f, 30f);
+        batch.draw(c2Texture, 150f + c2Texture.getRegionWidth()/2f, 30f);
     }
 
     public void drawBackground(SpriteBatch batch, GameModel model) {
 
         batch.draw(assets.getBackground(), 0, 0, 320f, 180f);
-
-    }
-
-    public void drawPot() {
 
     }
 
@@ -90,7 +98,54 @@ public class DrawScreen {
         raiseButton.draw(batch, 1f);
     }
 
-    public void drawCallButton() {
+    // Ritar CALL, RAISE och FOLD.
+    // clickedButton anger vilken knapp som ska visas i ljusare färg.
+    public void drawButtons(
+        ShapeRenderer shapes,
+        SpriteBatch batch,
+        int clickedButton
+    ) {
+
+        shapes.begin(ShapeRenderer.ShapeType.Filled);
+
+        // CALL: Ljusare grön när knappen trycks.
+        if (clickedButton == 1) {
+            shapes.setColor(0.35f, 0.85f, 0.50f, 1f);
+        } else {
+            shapes.setColor(0.15f, 0.55f, 0.30f, 1f);
+        }
+
+        shapes.rect(CALL_X, BUTTON_Y, BUTTON_WIDTH, BUTTON_HEIGHT);
+
+        // RAISE: Ljusare orange när knappen trycks.
+        if (clickedButton == 2) {
+            shapes.setColor(1f, 0.70f, 0.30f, 1f);
+        } else {
+            shapes.setColor(0.75f, 0.45f, 0.10f, 1f);
+        }
+
+        shapes.rect(RAISE_X, BUTTON_Y, BUTTON_WIDTH, BUTTON_HEIGHT);
+
+        // FOLD: Ljusare röd när knappen trycks.
+        if (clickedButton == 3) {
+            shapes.setColor(1f, 0.40f, 0.40f, 1f);
+        } else {
+            shapes.setColor(0.65f, 0.15f, 0.15f, 1f);
+        }
+
+        shapes.rect(FOLD_X, BUTTON_Y, BUTTON_WIDTH, BUTTON_HEIGHT);
+
+        shapes.end();
+
+        // Ritar knapptexterna ovanpå knapparna.
+        //batch.begin();
+
+
+        assets.bigFont.draw(batch, "CALL", CALL_X + 13f, BUTTON_Y + 10f);
+        assets.bigFont.draw(batch, "RAISE", RAISE_X + 10f, BUTTON_Y + 10f);
+        assets.bigFont.draw(batch, "FOLD", FOLD_X + 13f, BUTTON_Y + 10f);
+
+        //batch.end();
     }
 
     public void drawPot(Batch batch, GameModel gm) {
