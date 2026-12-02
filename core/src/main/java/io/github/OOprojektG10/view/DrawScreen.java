@@ -95,23 +95,22 @@ public class DrawScreen {
 
     public void drawPot(Batch batch, GameModel gm) {
         String text = "Pot: " + gm.getPot();
-        assets.font.draw(batch, text, 0f, 25f);
+        assets.bigFont.draw(batch, text, 0f, 25f);
     }
 
     public void drawBalance(Batch batch, GameModel gm) {
         ArrayList<Player> players = gm.getPlayers();
 
         //font.getRegion().getTexture().setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
-        assets.font.getData().setScale(0.5f);
         GlyphLayout layout = new GlyphLayout();
 
         for (int i = 0; i < players.size(); i++) {
             String text = "Chips:" + players.get(i).get_chipCount();
-            layout.setText(assets.font, text);
+            layout.setText(assets.smallFont, text);
 
             float x = positions.get(i)[0];
             float centeredX = x + layout.width / 2f;
-            assets.font.draw(batch, text, centeredX, positions.get(i)[1]);
+            assets.smallFont.draw(batch, text, centeredX, positions.get(i)[1]);
         }
     }
 
@@ -120,5 +119,12 @@ public class DrawScreen {
 
     }
 
+    public void drawActions(SpriteBatch batch, GameModel gm){
+        DrawActions actions = new DrawActions(batch, assets.smallFont);
+
+        for (int i = 1; i < gm.getPlayers().size(); i++) {
+            actions.draw(gm.getPlayers().get(i), positions.get(i)[0], positions.get(i)[1]);
+        }
+    }
 
 }
