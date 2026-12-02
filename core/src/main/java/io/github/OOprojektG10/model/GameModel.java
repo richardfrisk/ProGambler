@@ -231,7 +231,7 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
                     currentBet = p.contribution;
                     advancePlayer();
                 } else {
-                    throw new RuntimeException("Input valid raise amount");
+                    throw new RuntimeException("Invalid raise amount: " + raiseTo + " by Player " + getCurrentPlayer());
                 }
             }
             default -> throw new RuntimeException("Invalid action, in act()");

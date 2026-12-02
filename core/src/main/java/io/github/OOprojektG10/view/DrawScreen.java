@@ -57,8 +57,8 @@ public class DrawScreen {
         TextureRegion c1Texture = assets.getCard(c1.getSuit(), c1.translateRankToInt());
         TextureRegion c2Texture = assets.getCard(c2.getSuit(), c2.translateRankToInt());
 
-        batch.draw(c1Texture, 150f - c1Texture.getRegionWidth()/2f, 30f);
-        batch.draw(c2Texture, 150f + c2Texture.getRegionWidth()/2f, 30f);
+        batch.draw(c1Texture, 150f - c1Texture.getRegionWidth()/2f, 20f);
+        batch.draw(c2Texture, 150f + c2Texture.getRegionWidth()/2f, 20f);
     }
 
     public void drawBackground(SpriteBatch batch, GameModel model) {
@@ -78,7 +78,12 @@ public class DrawScreen {
 
     public void drawPot(Batch batch, GameModel gm) {
         String text = "Pot: " + gm.getPot();
-        assets.bigFont.draw(batch, text, 0f, 25f);
+        assets.bigFont.draw(batch, text, 0f, 30f);
+    }
+
+    public void drawCurrentBet(Batch batch, GameModel gm) {
+        String text = "Current bet: " + gm.getCurrentBet();
+        assets.bigFont.draw(batch, text, 0f, 15f);
     }
 
     public void drawBalance(Batch batch, GameModel gm) {
@@ -101,7 +106,7 @@ public class DrawScreen {
         DrawActions actions = new DrawActions(batch, assets.smallFont);
 
         for (int i = 1; i < gm.getPlayers().size(); i++) {
-            actions.draw(gm.getPlayers().get(i), positions.get(i)[0], positions.get(i)[1]);
+            actions.draw(gm.getPlayers().get(i), positions.get(i)[0] + 30, positions.get(i)[1] - 10);
         }
     }
 

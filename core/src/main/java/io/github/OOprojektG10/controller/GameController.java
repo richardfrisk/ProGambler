@@ -1,9 +1,16 @@
 package io.github.OOprojektG10.controller;
 
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Pixmap;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.Batch;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.ui.Slider;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import io.github.OOprojektG10.model.GameModel;
 import io.github.OOprojektG10.model.Move;
 import io.github.OOprojektG10.model.Player;
@@ -18,6 +25,8 @@ public class GameController implements GameObserver {
     TextButton raiseButton;
     TextButton callButton;
     TextButton foldButton;
+
+    Slider raiseAmountSlider;
 
 
     public GameController(GameModel model) {
@@ -35,6 +44,17 @@ public class GameController implements GameObserver {
         this.callButton = new TextButton("Call", assets.skin);
         this.foldButton = new TextButton("Fold", assets.skin);
 
+        if (model.getCurrentBet() * 2 < model.getPlayers().get(0).get_chipCount()) {
+            this.raiseAmountSlider = new Slider(model.getCurrentBet() * 2,
+                model.getPlayers().get(0).get_chipCount(),
+                10, false, assets.skin);
+        } else {
+            this.raiseAmountSlider = new Slider(0,
+                model.getPlayers().get(0).get_chipCount(),
+                10, false, assets.skin);
+        }
+
+
         raiseButton.setPosition(200f, 10f);
         raiseButton.setTransform(true);
         raiseButton.setScale(0.2f);
@@ -47,10 +67,20 @@ public class GameController implements GameObserver {
         foldButton.setTransform(true);
         foldButton.setScale(0.2f);
 
+        Slider.SliderStyle style = new Slider.SliderStyle(raiseAmountSlider.getStyle());
+        style.background = assets.skin.newDrawable("white", 0f, 0f, 0f, 0.5f);
+        style.background.setMinHeight(6f);
+        style.knob.setMinSize(10f, 10f);
+
+        raiseAmountSlider.setStyle(style);
+        raiseAmountSlider.setSize(36f, 10f);
+        raiseAmountSlider.setPosition(200f, 31f);
+
+
         raiseButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-                playerRaises(200);
+                playerRaises(Math.round(raiseAmountSlider.getValue()));
             }
         });
 
@@ -68,6 +98,11 @@ public class GameController implements GameObserver {
             }
         });
 
+    }
+
+    public void drawRaiseAmount(Batch batch) {
+        String text = "Raise amount: " + Math.round(raiseAmountSlider.getValue());
+        assets.smallFont.draw(batch, text, 200f, 47f);
     }
 
     private Player getCurrentPlayer() {
@@ -122,6 +157,13 @@ public class GameController implements GameObserver {
 
         model.act(player, Move.RAISE, amount);
 
+        if (model.getCurrentBet() * 2 < model.getPlayers().get(0).get_chipCount()) {
+            this.raiseAmountSlider.setRange(model.getCurrentBet() * 2,
+                model.getPlayers().get(0).get_chipCount());
+        } else {
+            this.raiseAmountSlider.setRange(0, 0);
+        }
+
         onGameUpdated(GameEvent.PLAYER_RAISED);
     }
 
@@ -168,5 +210,6 @@ public class GameController implements GameObserver {
         stage.addActor(raiseButton);
         stage.addActor(callButton);
         stage.addActor(foldButton);
+        stage.addActor(raiseAmountSlider);
     }
 }

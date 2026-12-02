@@ -1,6 +1,7 @@
 package io.github.OOprojektG10.view;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.scenes.scene2d.Stage;
@@ -59,7 +60,10 @@ public class DrawPanel {
 
         screen.drawBalance(spritebatch, dealer);
         screen.drawPot(spritebatch, dealer);
+        screen.drawCurrentBet(spritebatch, dealer);
         screen.drawActions(spritebatch, dealer);
+
+        controller.drawRaiseAmount(spritebatch);
 
         spritebatch.end();
 
