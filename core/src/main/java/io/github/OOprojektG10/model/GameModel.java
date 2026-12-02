@@ -44,6 +44,7 @@ public class GameModel {
         blindCoinPos = new Random().nextInt(players.size());
         this.bigBlind = initialBlind;
         currentPlayer = (blindCoinPos + 1) % players.size();
+        StartGame(this.deck);
     }
 
     // Hämtar de gemensamma korten på bordet.
@@ -128,6 +129,7 @@ public class GameModel {
 
     // Startar en ny hand och delar ut kort.
     private void StartGame(Deck deck) {
+        this.deck = deck;
         deck.shuffle();
         dealCards();
         setChipsOnTableToZero();
