@@ -29,7 +29,7 @@ public class DrawPanel {
     public void create() {
         spritebatch = new SpriteBatch();
         viewport = new FitViewport(320f, 180f);
-        stage = new Stage(new FitViewport(320f, 180f));
+        stage = new Stage(viewport);
         controller.addButtonsTo(stage);
         Gdx.input.setInputProcessor(stage);
         assets = new Assets();
