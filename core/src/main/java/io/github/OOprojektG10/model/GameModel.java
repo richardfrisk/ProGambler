@@ -211,7 +211,7 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
             }
             case CHECK -> {
                 if (amountToCall == 0){
-                    p.check(amountToCall);
+                    p.check();
                     advancePlayer();
                 } else {
                     act(caller, Move.CALL, raiseTo);
