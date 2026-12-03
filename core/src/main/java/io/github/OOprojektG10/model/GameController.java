@@ -55,13 +55,13 @@ public class GameController implements GameObserver {
         if (player == null) {
             return;
         }
-
+         
         if (amount <= model.getCurrentBet()) {
             throw new IllegalArgumentException(
                 "Raise must be greater than the current bet"
             );
         }
-
+         
         model.act(player, Move.RAISE, amount);
 
         onGameUpdated(GameEvent.PLAYER_RAISED);

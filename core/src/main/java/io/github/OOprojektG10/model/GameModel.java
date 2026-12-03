@@ -126,14 +126,23 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
             for (int i = 0; i < 3; i++) {
                 river.add(drawCard(this.deck));
             }
+            resetLastActions();
             playedPlayersToUnplayed();
             PlayRound();
         } else if (river.size() < 5) {
             river.add(drawCard(this.deck));
+            resetLastActions();
             playedPlayersToUnplayed();
             PlayRound();
         } else if (river.size() == 5) {
             EndGame();
+        }
+    }
+
+    private void resetLastActions() {
+        for (Player player : players) {
+            player.set_last_move(null);
+            player.resetLastActionAmount();
         }
     }
 
@@ -286,8 +295,8 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
         for (Player player : this.getPlayers()) {
             if (player.get_stateString().equals("OUT")){ continue; }
             player.set_state(new Unplayed());
-            player.resetLastActionAmount();
         }
+        resetLastActions();
         moveBlindCoin(); // flyttar blinds här istället
         StartGame(new Deck());
     }
