@@ -29,7 +29,7 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
         blindCoinPos = new Random().nextInt(players.size());
         this.bigBlind = initialBlind;
         currentPlayer = (getBlindCoinPos() + 1) % players.size();
-        dealerPos = getBlindCoinPos() - 2;
+        dealerPos = (getBlindCoinPos() - 2 + players.size()) % players.size(); // För att fixa bugg med index som tex -2
 
         this.deck = deck;
         this.players = players;
