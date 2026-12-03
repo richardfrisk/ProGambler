@@ -18,6 +18,8 @@ public class Assets {
     private Texture cardSheet;
     private Texture playerSheet;
     private Texture background;
+    private Texture BigBlindCoin;
+    private Texture SmallBlindCoin;
     List<Texture> textureList = new ArrayList<>();
     private final Map<String, TextureRegion[]> suits = new HashMap<>();
     private TextureRegion[] playerSprites;
@@ -30,6 +32,8 @@ public class Assets {
 
     public void load() {
         background = loadTexture("PokerTableBackground2.png");
+        BigBlindCoin = loadTexture("BigBlind.png");
+        SmallBlindCoin = loadTexture("SmallBlind.png");
 
         smallFont.getData().setScale(0.5f);
         loadPLayerSheet("players_sheet.png");
@@ -90,6 +94,10 @@ public class Assets {
     public Texture getBackground(){
         return background;
     }
+
+    public Texture getBigBlindCoin() {return BigBlindCoin;}
+
+    public Texture getSmallBlindCoin() {return SmallBlindCoin;}
 
     public TextureRegion getCard(String suit, int rank){
         return suits.get(suit)[rank - 2];

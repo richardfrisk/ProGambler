@@ -106,7 +106,7 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
         dealCards();
         setChipsOnTableToZero();
         payBlinds();
-        moveBlindCoin();
+        //moveBlindCoin(); // flyttat till end game
         PlayRound();
         playBots();
     }
@@ -286,6 +286,7 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
             player.set_state(new Unplayed());
             player.resetLastActionAmount();
         }
+        moveBlindCoin(); // flyttar blinds här istället
         StartGame(new Deck());
     }
 

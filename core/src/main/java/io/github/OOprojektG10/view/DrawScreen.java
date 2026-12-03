@@ -80,6 +80,20 @@ public class DrawScreen {
         String text = "Pot: " + gm.getPot();
         assets.bigFont.draw(batch, text, 0f, 30f);
     }
+    // Rita ut blind coins (Erik)
+    public void drawBlinds(Batch batch, GameModel gm){
+        int BigBlindPos = gm.getBlindCoinPos();
+        int smallBlindPos = (BigBlindPos - 1 + gm.getPlayers().size())
+                % gm.getPlayers().size(); // undivker negativt index om bigblind är player 0 tex
+        float[] bigPos = positions.get(BigBlindPos);
+        float[] smallPos = positions.get(smallBlindPos);
+
+        batch.draw(assets.getBigBlindCoin(),
+            bigPos[0], bigPos[1], 16f, 16f);    //fick ändra size, var inte samma scale
+
+        batch.draw(assets.getSmallBlindCoin(),
+            smallPos[0], smallPos[1], 30f, 30f);
+    }
 
     public void drawCurrentBet(Batch batch, GameModel gm) {
         String text = "Current bet: " + gm.getCurrentBet();

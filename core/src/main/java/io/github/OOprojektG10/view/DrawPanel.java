@@ -63,6 +63,8 @@ public class DrawPanel {
         screen.drawCurrentBet(spritebatch, dealer);
         screen.drawActions(spritebatch, dealer);
 
+        screen.drawBlinds(spritebatch, dealer);
+
         controller.drawRaiseAmount(spritebatch);
 
         spritebatch.end();
