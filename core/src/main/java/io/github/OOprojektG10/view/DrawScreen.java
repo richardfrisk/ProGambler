@@ -5,6 +5,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.*;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import io.github.OOprojektG10.model.Card;
+import io.github.OOprojektG10.model.GameController;
 import io.github.OOprojektG10.model.GameModel;
 import io.github.OOprojektG10.model.Player;
 
@@ -121,6 +122,14 @@ public class DrawScreen {
 
         for (int i = 1; i < gm.getPlayers().size(); i++) {
             actions.draw(gm.getPlayers().get(i), positions.get(i)[0] + 30, positions.get(i)[1] - 10);
+        }
+    }
+
+    public void drawDebug(Batch batch, GameModel gm) {
+        for (int i = 0; i < gm.getPlayers().size(); i++) {
+            Player p = gm.getPlayers().get(i);
+            String text = p.get_stateString();
+            assets.smallFont.draw(batch, text, positions.get(i)[0] + 10, positions.get(i)[1] + 10);
         }
     }
 

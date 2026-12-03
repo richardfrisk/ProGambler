@@ -220,9 +220,11 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
                 }
             }
             case CALL -> {
-                if (amountToCall == 0){ act(caller, Move.CHECK, raiseTo); }
-                contributions = getContributions() + p.call(amountToCall);
-                advancePlayer();
+                if (amountToCall == 0){ act(caller, Move.CHECK, raiseTo);
+                } else {
+                    contributions = getContributions() + p.call(amountToCall);
+                    advancePlayer();
+                }
             }
             case RAISE -> {
                 if (raiseTo > getCurrentBet()) {

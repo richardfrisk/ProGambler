@@ -64,6 +64,7 @@ public class DrawPanel {
         screen.drawActions(spritebatch, dealer);
 
         screen.drawBlinds(spritebatch, dealer);
+        screen.drawDebug(spritebatch, dealer);
 
         controller.drawRaiseAmount(spritebatch);
 
