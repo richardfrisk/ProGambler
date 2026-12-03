@@ -1,11 +1,7 @@
 package io.github.OOprojektG10.view;
 
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.*;
-import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import io.github.OOprojektG10.model.Card;
-import io.github.OOprojektG10.model.GameController;
 import io.github.OOprojektG10.model.GameModel;
 import io.github.OOprojektG10.model.Player;
 
@@ -74,8 +70,15 @@ public class DrawScreen {
             batch.draw(assets.getplayers(i - 1), positions.get(i)[0] + 20, positions.get(i)[1] + 10);
 
         }
+    }
+
+    public void drawCurrPlayer(Batch batch, GameModel gm){
+
+        batch.draw(assets.getTurnCoin(), positions.get(gm.getCurrentPlayer())[0] + 30,
+            positions.get(gm.getCurrentPlayer())[1], 28, 20);
 
     }
+
 
     public void drawPot(Batch batch, GameModel gm) {
         String text = "Pot: " + gm.getPot();

@@ -65,6 +65,7 @@ public class DrawPanel {
 
         screen.drawBlinds(spritebatch, dealer);
         screen.drawDebug(spritebatch, dealer);
+        screen.drawCurrPlayer(spritebatch, dealer);
 
         controller.drawRaiseAmount(spritebatch);
 

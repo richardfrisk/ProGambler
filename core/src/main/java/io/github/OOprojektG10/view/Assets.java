@@ -5,6 +5,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import io.github.OOprojektG10.model.Player;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -26,6 +27,7 @@ public class Assets {
     public BitmapFont bigFont = new BitmapFont();
     public BitmapFont smallFont = new BitmapFont();
     public Skin skin = new Skin(Gdx.files.internal("Skins/Pixthulu/pixthulhu-ui.json"));
+    public Texture turnCoin;
 
 
 
@@ -34,6 +36,9 @@ public class Assets {
         background = loadTexture("PokerTableBackground2.png");
         BigBlindCoin = loadTexture("BigBlind.png");
         SmallBlindCoin = loadTexture("SmallBlind.png");
+        turnCoin = loadTexture("turn_circle_white.png");
+
+        //turnCoin.getTextureData().setScale(0.5f);
 
         smallFont.getData().setScale(0.5f);
         loadPLayerSheet("players_sheet.png");
@@ -89,6 +94,9 @@ public class Assets {
 
     public TextureRegion getplayers(int player){
         return playerSprites[player];
+    }
+    public Texture getTurnCoin(){
+        return turnCoin;
     }
 
     public Texture getBackground(){
