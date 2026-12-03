@@ -22,7 +22,7 @@ public class Main extends ApplicationAdapter {
         new Bot(1000)
         ));
 
-    GameModel model = new GameModel(1000, new Deck(), players, 200);
+    GameModel model = new GameModel(1000, new Deck(), players, 10);
     GameController controller = new GameController(model);
     DrawPanel draw = new DrawPanel(model, controller);
 
