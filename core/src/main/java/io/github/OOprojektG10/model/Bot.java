@@ -12,12 +12,12 @@ public class Bot extends Player{
     public void makeMove(GameModel model){
         int whatMove = (int)(Math.random()*3);
 
-        try {
+       /* try {
             Thread.sleep(3000);
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
-
+        */
 
         switch (whatMove){
             case 0:

@@ -121,22 +121,34 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
         currentBet = getBigBlind();
     }
 
+    private void startNewStreet() {
+        for (Player player : getPlayers()) {
+            player.contribution = 0;
+        }
+        playedPlayersToUnplayed();
+        resetLastActions();
+        currentBet = 0;
+        currentPlayer = getDealerPos()+1;
+        if (!getPlayerStateString(currentPlayer).equals("Unplayed")) {
+            advancePlayer();
+        }
+    }
+
     private void NextRound(){
         if (river.isEmpty()){
             for (int i = 0; i < 3; i++) {
                 river.add(drawCard(this.deck));
             }
-            resetLastActions();
-            playedPlayersToUnplayed();
-            PlayRound();
+
         } else if (river.size() < 5) {
             river.add(drawCard(this.deck));
-            resetLastActions();
-            playedPlayersToUnplayed();
-            PlayRound();
-        } else if (river.size() == 5) {
+        } else {
             EndGame();
+            return;
         }
+        startNewStreet();
+        PlayRound();
+
     }
 
     private void resetLastActions() {
@@ -191,14 +203,9 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
                 advancePlayer();
             }
         } else {
-            for (Player player : getPlayers()) {
-                player.contribution = 0;
-                if (player.get_stateString().equals("Played")){
-                    player.set_state(new Unplayed());
-                }
+            if (!getPlayerStateString(getCurrentPlayer()).equals("Unplayed")) {
+                advancePlayer();
             }
-            currentPlayer = getDealerPos();
-            currentBet = 0;
         }
 
     }
