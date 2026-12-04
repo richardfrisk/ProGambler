@@ -108,6 +108,7 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
         dealCards();
         setChipsOnTableToZero();
         payBlinds();
+        currentPlayer = (getBlindCoinPos() + 1) % getPlayers().size();
         //moveBlindCoin(); // flyttat till end game
         PlayRound();
         playBots();
@@ -199,13 +200,11 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
             return;
         }
 
-        if  (river.isEmpty()) {
-            currentPlayer = getBlindCoinPos() + 1;
-            currentPlayer = getCurrentPlayer() % getPlayers().size();
-            if (!getPlayerStateString(getCurrentPlayer()).equals("Unplayed")){
+
+        if (!getPlayerStateString(getCurrentPlayer()).equals("Unplayed")){
                 advancePlayer();
             }
-        } else {
+        else {
             if (!getPlayerStateString(getCurrentPlayer()).equals("Unplayed")) {
                 advancePlayer();
             }
