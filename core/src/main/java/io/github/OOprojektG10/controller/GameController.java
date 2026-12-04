@@ -125,7 +125,8 @@ public class GameController implements GameObserver {
         if (player == null) {
             return;
         }
-
+        if (model.getPlayers().get(0) != getCurrentPlayer()){
+            return;}
         // Om spelaren inte behöver betala något ska den checka.
         Move action = player.contribution == model.getCurrentBet()
             ? Move.CHECK
@@ -142,7 +143,8 @@ public class GameController implements GameObserver {
         if (player == null) {
             return;
         }
-
+        if (model.getPlayers().get(0) != getCurrentPlayer()){
+            return;}
         if (amount <= model.getCurrentBet()) {
             throw new IllegalArgumentException(
                 "Raise must be greater than the current bet"
@@ -167,7 +169,8 @@ public class GameController implements GameObserver {
         if (player == null) {
             return;
         }
-
+        if (model.getPlayers().get(0) != getCurrentPlayer()){
+            return;}
         model.act(player, Move.FOLD, 0);
 
         onGameUpdated(GameEvent.PLAYER_FOLDED);
