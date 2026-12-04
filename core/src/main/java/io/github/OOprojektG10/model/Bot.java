@@ -27,17 +27,20 @@ public class Bot extends Player{
                 model.act(this, Move.FOLD, 0);
                 break;
             case 2:
-                if(2*model.getCurrentBet()<= this.get_chipCount()){
-                model.act(this, Move.RAISE, model.getCurrentBet()*2);
-                }
-                else if(this.get_chipCount()>=model.getCurrentBet()){
+                int raiseTo = Math.max(model.getBigBlind()*2, model.getCurrentBet() * 2);
+                int cost = raiseTo - this.contribution;   // chips it must add, same as raiseBy(raiseTo - contribution)
+                int toCall = model.getCurrentBet() - this.contribution;
+
+                if (cost <= this.get_chipCount()) {
+                    model.act(this, Move.RAISE, raiseTo);
+                } else if (toCall <= this.get_chipCount()) {
                     model.act(this, Move.CALL, model.getCurrentBet());
-                }
-                else{
+                } else {
                     model.act(this, Move.FOLD, 0);
                 }
-
                 break;
+
+
 
         }
 
