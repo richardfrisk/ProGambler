@@ -73,7 +73,7 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
             hands.add(handEval.getHandValue(players.get(i).get_hand(), this.river));
         }
         winningPlayers = handEval.determineWiningHand(hands);
-        for (int i = 0; i < winningPlayer.size(); i++) {
+        for (int i = 0; i < winningPlayers.size(); i++) {
             winningPlayer.add(players.get(winningPlayers.get(i)));
         }
         return winningPlayer;
@@ -177,6 +177,7 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
 
         if (activePlayersCount(this.getPlayers()) == 1) {
             pot = getPot() + getContributions();
+            contributions = 0;
             if (!getPlayers().get(getCurrentPlayer()).get_stateString().equals("Unplayed") &&
                 !getPlayers().get(getCurrentPlayer()).get_stateString().equals("Played")){
                 advancePlayer();
