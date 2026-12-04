@@ -181,7 +181,7 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
                 !getPlayers().get(getCurrentPlayer()).get_stateString().equals("Played")){
                 advancePlayer();
             }
-            getPlayers().get(getCurrentPlayer()).add_chips(getPot());
+           // getPlayers().get(getCurrentPlayer()).add_chips(getPot());
             EndGame();
             return;
         }
