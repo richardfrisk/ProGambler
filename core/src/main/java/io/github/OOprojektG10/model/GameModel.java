@@ -16,7 +16,7 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
     private int bigBlind;
     private int currentPlayer;
     private HandEvaluator handEval = new HandEvaluator();
-    private final int dealerPos;
+    private int dealerPos;
     private boolean botsRunning = false;
 
     private ArrayList<Card> river = new ArrayList<Card>();
@@ -29,7 +29,7 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
         blindCoinPos = new Random().nextInt(players.size());
         this.bigBlind = initialBlind;
         currentPlayer = (getBlindCoinPos() + 1) % players.size();
-        dealerPos = (getBlindCoinPos() - 2 + players.size()) % players.size(); // För att fixa bugg med index som tex -2
+         // För att fixa bugg med index som tex -2
 
         this.deck = deck;
         this.players = players;
@@ -102,6 +102,7 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
     }
 
     private void StartGame(Deck deck){
+        dealerPos = (getBlindCoinPos() - 2 + players.size()) % players.size();
         this.deck = deck;
         this.deck.shuffle();
         dealCards();
