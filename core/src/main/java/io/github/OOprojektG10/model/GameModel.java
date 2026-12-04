@@ -102,7 +102,8 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
     }
 
     private void StartGame(Deck deck){
-        deck.shuffle();
+        this.deck = deck;
+        this.deck.shuffle();
         dealCards();
         setChipsOnTableToZero();
         payBlinds();
