@@ -128,6 +128,7 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
         for (Player player : getPlayers()) {
             player.contribution = 0;
         }
+        //
         playedPlayersToUnplayed();
         resetLastActions();
         currentBet = 0;

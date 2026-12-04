@@ -5,17 +5,33 @@ title __VIEW's Class Diagram__\n
   namespace io.github.OOprojektG10 {
     namespace view {
       class io.github.OOprojektG10.view.Assets {
-          ~ sheet : Texture
-          ~ suits : Map<String, TextureRegion[]>
+          + bigFont : BitmapFont
+          + skin : Skin
+          + smallFont : BitmapFont
+          + turnCoin : Texture
           ~ textureList : List<Texture>
-          {static} - cardHeight : int
-          {static} - cardWidth : int
+          - BigBlindCoin : Texture
+          - SmallBlindCoin : Texture
+          - background : Texture
+          {static} - cardColon : int
+          {static} - cardRow : int
+          - cardSheet : Texture
+          {static} - playerColon : int
+          {static} - playerRow : int
+          - playerSheet : Texture
+          - playerSprites : TextureRegion[]
+          - suits : Map<String, TextureRegion[]>
           + dispose()
-          + getCardBack()
-          + getCardSprite()
-          + getChip()
+          + getBackground()
+          + getBigBlindCoin()
+          + getCard()
+          + getSmallBlindCoin()
+          + getTurnCoin()
+          + getplayers()
           + load()
-          + loadSuit()
+          + loadCardSheet()
+          + loadPLayerSheet()
+          + loadTexture()
       }
     }
   }
@@ -23,8 +39,13 @@ title __VIEW's Class Diagram__\n
 
   namespace io.github.OOprojektG10 {
     namespace view {
-      class io.github.OOprojektG10.view.DrawCards {
-          - drawOwnHands()
+      class io.github.OOprojektG10.view.DrawActions {
+          - batch : SpriteBatch
+          - font : BitmapFont
+          - layout : GlyphLayout
+          + DrawActions()
+          + draw()
+          - withAmount()
       }
     }
   }
@@ -34,17 +55,13 @@ title __VIEW's Class Diagram__\n
     namespace view {
       class io.github.OOprojektG10.view.DrawPanel {
           ~ viewport : FitViewport
-          - batch : Batch
-          - camera : OrthographicCamera
-          - cardTexture : TextureRegion
-          - sprite : Sprite
           - spritebatch : SpriteBatch
+          - stage : Stage
           + DrawPanel()
           + create()
           + dispose()
           + render()
           + resize()
-          - draw()
       }
     }
   }
@@ -52,16 +69,43 @@ title __VIEW's Class Diagram__\n
 
   namespace io.github.OOprojektG10 {
     namespace view {
-      interface io.github.OOprojektG10.view.IRenderer {
-          {abstract} + drawHand()
+      class io.github.OOprojektG10.view.DrawScreen {
+          ~ positions : ArrayList<float[]>
+          + DrawScreen()
+          + drawActions()
+          + drawBackground()
+          + drawBalance()
+          + drawBlinds()
+          + drawCurrPlayer()
+          + drawCurrentBet()
+          + drawDebug()
+          + drawHand()
+          + drawPlayers()
+          + drawPot()
+          + drawRiver()
       }
     }
   }
   
 
-  io.github.OOprojektG10.view.DrawCards -up-|> io.github.OOprojektG10.view.Assets
+  namespace io.github.OOprojektG10 {
+    namespace view {
+      class io.github.OOprojektG10.view.ViewFloats {
+          {static} + screenHeight : float
+          {static} + screenWidth : float
+          ~ playerPositions : ArrayList<float[]>
+          ~ positions : ArrayList<float[]>
+      }
+    }
+  }
+  
+
   io.github.OOprojektG10.view.DrawPanel o-- io.github.OOprojektG10.view.Assets : assets
+  io.github.OOprojektG10.view.DrawPanel o-- io.github.OOprojektG10.controller.GameController : controller
   io.github.OOprojektG10.view.DrawPanel o-- io.github.OOprojektG10.model.GameModel : dealer
+  io.github.OOprojektG10.view.DrawPanel o-- io.github.OOprojektG10.view.DrawScreen : screen
+  io.github.OOprojektG10.view.DrawPanel o-- io.github.OOprojektG10.view.ViewFloats : viewFloats
+  io.github.OOprojektG10.view.DrawScreen o-- io.github.OOprojektG10.view.Assets : assets
 
 
 right footer
