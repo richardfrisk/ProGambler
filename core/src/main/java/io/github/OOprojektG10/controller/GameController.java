@@ -11,6 +11,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Slider;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
+import io.github.OOprojektG10.model.Bot;
 import io.github.OOprojektG10.model.GameModel;
 import io.github.OOprojektG10.model.Move;
 import io.github.OOprojektG10.model.Player;
@@ -117,6 +118,10 @@ public class GameController implements GameObserver {
         }
 
         Player player = model.getPlayers().get(index);
+
+        if (player instanceof Bot) {
+            return null;
+        }
 
         if (!player.get_stateString().equals("Unplayed")) {
             return null;

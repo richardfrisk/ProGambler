@@ -37,9 +37,15 @@ public class Main extends ApplicationAdapter {
     }
 
     @Override
-    public void render() {draw.render();}
+    public void render() {
+        model.updateBotTurn();
+        draw.render();
+    }
 
     @Override
-    public void dispose() {draw.dispose();}
+    public void dispose() {
+        model.dispose();
+        draw.dispose();
+    }
 
 }

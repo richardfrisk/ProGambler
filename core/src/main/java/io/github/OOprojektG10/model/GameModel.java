@@ -3,8 +3,14 @@ package io.github.OOprojektG10.model;
 import io.github.OOprojektG10.model.playerstates.Unplayed;
 
 import java.util.*;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public class GameModel {
+    private static final long BOT_TURN_DELAY_MILLIS = 4000;
 
     /* Innehåller pot, kortleken, lyssnar på controller efter knapptryck och botarnas drag
 funktioner: Deala korten, pull card from kortlek
@@ -17,7 +23,17 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
     private int currentPlayer;
     private HandEvaluator handEval = new HandEvaluator();
     private final int dealerPos;
-    private boolean botsRunning = false;
+    private final ScheduledExecutorService botScheduler =
+        Executors.newSingleThreadScheduledExecutor(task -> {
+            Thread thread = new Thread(task, "bot-turn-scheduler");
+            thread.setDaemon(true);
+            return thread;
+        });
+    private final AtomicBoolean botTurnReady = new AtomicBoolean();
+    private ScheduledFuture<?> pendingBotTurn;
+    private int scheduledBotIndex = -1;
+    private boolean botTurnScheduled;
+    private boolean disposed;
 
     private ArrayList<Card> river = new ArrayList<Card>();
     private Deck deck;
@@ -261,22 +277,54 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
 
 
     private void playBots() {
-        if (botsRunning) return;          // act() is re-entered by the bots, so don't nest loops
-        botsRunning = true;
-        try {
-            while (true) {
-                Player p = getPlayers().get(getCurrentPlayer());
-                if (!(p instanceof Bot) || !p.get_stateString().equals("Unplayed")) break;
-
-                int before = getCurrentPlayer();
-                ((Bot) p).makeMove(this);
-
-                // safety: if the move was rejected, don't loop forever
-                if (getCurrentPlayer() == before && p.get_stateString().equals("Unplayed")) break;
-            }
-        } finally {
-            botsRunning = false;
+        if (disposed || botTurnScheduled) {
+            return;
         }
+
+        Player player = getPlayers().get(getCurrentPlayer());
+        if (!(player instanceof Bot) || !player.get_stateString().equals("Unplayed")) {
+            return;
+        }
+
+        scheduledBotIndex = currentPlayer;
+        botTurnScheduled = true;
+        pendingBotTurn = botScheduler.schedule(
+            () -> botTurnReady.set(true),
+            BOT_TURN_DELAY_MILLIS,
+            TimeUnit.MILLISECONDS
+        );
+    }
+
+    public void updateBotTurn() {
+        if (disposed || !botTurnReady.compareAndSet(true, false)) {
+            return;
+        }
+
+        int botIndex = scheduledBotIndex;
+        pendingBotTurn = null;
+        botTurnScheduled = false;
+
+        if (botIndex < 0 || botIndex >= getPlayers().size()
+            || botIndex != currentPlayer) {
+            playBots();
+            return;
+        }
+
+        Player player = getPlayers().get(botIndex);
+        if (player instanceof Bot && player.get_stateString().equals("Unplayed")) {
+            ((Bot) player).makeMove(this);
+        } else {
+            playBots();
+        }
+    }
+
+    public void dispose() {
+        disposed = true;
+        botTurnReady.set(false);
+        if (pendingBotTurn != null) {
+            pendingBotTurn.cancel(false);
+        }
+        botScheduler.shutdownNow();
     }
 
     private Boolean allPlayersHavePlayed(ArrayList<Player> ps){
