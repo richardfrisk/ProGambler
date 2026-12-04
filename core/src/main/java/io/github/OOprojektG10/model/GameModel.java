@@ -291,12 +291,13 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
 
     private void EndGame(){
         //give pot the winning player. The only player left without the state "Fold" or "Busted" or with best hand
-        if (activePlayersCount(this.players) > 1) {
+        if (activePlayersCount(this.players) >= 1) {
             ArrayList<Player> winners = getWinner(getActivePlayers());
             for (int i = 0; i < winners.size(); i++) {
                 winners.get(i).add_chips(pot/winners.size());
             }
         }
+
 
         setChipsOnTableToZero();
         river.clear();
