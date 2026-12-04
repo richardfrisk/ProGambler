@@ -128,7 +128,7 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
         playedPlayersToUnplayed();
         resetLastActions();
         currentBet = 0;
-        currentPlayer = getDealerPos()+1;
+        currentPlayer = (getDealerPos() + 1) % getPlayers().size();
         if (!getPlayerStateString(currentPlayer).equals("Unplayed")) {
             advancePlayer();
         }
