@@ -1,7 +1,19 @@
 package io.github.OOprojektG10.model;
-import java.lang.Thread;
+
+import com.badlogic.gdx.Gdx;
+
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
 public class Bot extends Player{
+    private static final ScheduledExecutorService MOVE_SCHEDULER =
+        Executors.newSingleThreadScheduledExecutor(task -> {
+            Thread thread = new Thread(task, "bot-move-scheduler");
+            thread.setDaemon(true);
+            return thread;
+        });
+
     Score handScore;
     public Bot(int _chip_count) {
         super(_chip_count);
@@ -10,14 +22,15 @@ public class Bot extends Player{
 
 
     public void makeMove(GameModel model){
-        int whatMove = (int)(Math.random()*3);
+        MOVE_SCHEDULER.schedule(
+            () -> Gdx.app.postRunnable(() -> makeMoveAfterDelay(model)),
+            4000,
+            TimeUnit.MILLISECONDS
+        );
+    }
 
-       /* try {
-            Thread.sleep(3000);
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
-        */
+    private void makeMoveAfterDelay(GameModel model) {
+        int whatMove = (int)(Math.random()*3);
 
         switch (whatMove){
             case 0:
