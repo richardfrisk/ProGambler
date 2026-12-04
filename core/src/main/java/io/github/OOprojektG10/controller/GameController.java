@@ -1,21 +1,15 @@
 package io.github.OOprojektG10.controller;
 
-import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.Pixmap;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
-import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.ui.Slider;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
-import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import io.github.OOprojektG10.model.GameModel;
 import io.github.OOprojektG10.model.Move;
 import io.github.OOprojektG10.model.Player;
 import io.github.OOprojektG10.view.Assets;
-import io.github.OOprojektG10.view.DrawScreen;
 
 public class GameController implements GameObserver {
 
@@ -45,7 +39,7 @@ public class GameController implements GameObserver {
         this.foldButton = new TextButton("Fold", assets.skin);
 
         if (model.getCurrentBet() * 2 < model.getPlayers().get(0).get_chipCount()) {
-            this.raiseAmountSlider = new Slider(model.getCurrentBet() * 2,
+            this.raiseAmountSlider = new Slider(Math.max(model.getBigBlind()*2, model.getCurrentBet() * 2),
                 model.getPlayers().get(0).get_chipCount(),
                 10, false, assets.skin);
         } else {

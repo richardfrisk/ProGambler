@@ -5,10 +5,19 @@ title __CONTROLLER's Class Diagram__\n
   namespace io.github.OOprojektG10 {
     namespace controller {
       class io.github.OOprojektG10.controller.GameController {
+          ~ callButton : TextButton
+          ~ foldButton : TextButton
+          ~ raiseAmountSlider : Slider
+          ~ raiseButton : TextButton
+          + GameController()
+          + addButtonsTo()
+          + create()
+          + drawRaiseAmount()
           + onGameUpdated()
           + playerCalls()
           + playerFolds()
           + playerRaises()
+          - getCurrentPlayer()
       }
     }
   }
@@ -37,6 +46,8 @@ title __CONTROLLER's Class Diagram__\n
   
 
   io.github.OOprojektG10.controller.GameController .up.|> io.github.OOprojektG10.controller.GameObserver
+  io.github.OOprojektG10.controller.GameController o-- io.github.OOprojektG10.view.Assets : assets
+  io.github.OOprojektG10.controller.GameController o-- io.github.OOprojektG10.model.GameModel : model
 
 
 right footer

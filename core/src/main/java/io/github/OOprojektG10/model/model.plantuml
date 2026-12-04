@@ -4,6 +4,16 @@ title __MODEL's Class Diagram__\n
 
   namespace io.github.OOprojektG10 {
     namespace model {
+      class io.github.OOprojektG10.model.Bot {
+          + Bot()
+          + makeMove()
+      }
+    }
+  }
+  
+
+  namespace io.github.OOprojektG10 {
+    namespace model {
       class io.github.OOprojektG10.model.Card {
           - rank : String
           - rankValueMap : HashMap<String, Integer>
@@ -33,16 +43,43 @@ title __MODEL's Class Diagram__\n
 
   namespace io.github.OOprojektG10 {
     namespace model {
+      class io.github.OOprojektG10.model.GameController {
+          + GameController()
+          + onGameUpdated()
+          + playerCalls()
+          + playerFolds()
+          + playerRaises()
+          - getCurrentPlayer()
+      }
+    }
+  }
+  
+
+  namespace io.github.OOprojektG10 {
+    namespace model {
       class io.github.OOprojektG10.model.GameModel {
-          + bet : int
-          + pot : int
-          + prePot : int
-          # players : ArrayList<Player>
-          # river : ArrayList<Card>
           - bigBlind : int
           - blindCoinPos : int
+          - botsRunning : boolean
+          - contributions : int
+          - currentBet : int
+          - currentPlayer : int
+          - dealerPos : int
+          - players : ArrayList<Player>
+          - pot : int
+          - river : ArrayList<Card>
           + GameModel()
+          + act()
           + activePlayersCount()
+          + getActivePlayers()
+          + getBigBlind()
+          + getBlindCoinPos()
+          + getContributions()
+          + getCurrentBet()
+          + getCurrentPlayer()
+          + getDealerPos()
+          + getPlayers()
+          + getPot()
           + getRiver()
           + getWinner()
           + setChipsOnTableToZero()
@@ -50,16 +87,31 @@ title __MODEL's Class Diagram__\n
           - NextRound()
           - PlayRound()
           - StartGame()
-          - StartRound()
-          - comparePlayerHands()
+          - advancePlayer()
+          - allPlayersHavePlayed()
           - dealCards()
           {static} - drawCard()
           - getHandValue()
-          - handEval()
-          - haveAllPlayersPlayed()
+          - getPlayerStateString()
           - increaseBlind()
           - moveBlindCoin()
+          - noUnplayedPlayers()
           - payBlinds()
+          - playBots()
+          - playedPlayersToUnplayed()
+          - resetLastActions()
+      }
+    }
+  }
+  
+
+  namespace io.github.OOprojektG10 {
+    namespace model {
+      class io.github.OOprojektG10.model.HandEvaluator {
+          + HandEvaluator()
+          + determineWiningHand()
+          + getHandValue()
+          - handEval()
       }
     }
   }
@@ -81,20 +133,24 @@ title __MODEL's Class Diagram__\n
   namespace io.github.OOprojektG10 {
     namespace model {
       class io.github.OOprojektG10.model.Player {
+          + contribution : int
           - chip_count : int
           - hand : Card[]
+          - lastActionAmount : int
           + Player()
           + add_chips()
           + call()
           + check()
           + fold()
+          + getLastActionAmount()
           + get_chipCount()
           + get_hand()
           + get_lastmove()
           + get_stateString()
           + isActive()
           + pay_chips()
-          + raise()
+          + raiseBy()
+          + resetLastActionAmount()
           + set_hand()
           + set_last_move()
           + set_state()
@@ -133,7 +189,12 @@ title __MODEL's Class Diagram__\n
   }
   
 
+  io.github.OOprojektG10.model.Bot -up-|> io.github.OOprojektG10.model.Player
+  io.github.OOprojektG10.model.Bot o-- io.github.OOprojektG10.model.Score : handScore
+  io.github.OOprojektG10.model.GameController .up.|> io.github.OOprojektG10.controller.GameObserver
+  io.github.OOprojektG10.model.GameController o-- io.github.OOprojektG10.model.GameModel : model
   io.github.OOprojektG10.model.GameModel o-- io.github.OOprojektG10.model.Deck : deck
+  io.github.OOprojektG10.model.GameModel o-- io.github.OOprojektG10.model.HandEvaluator : handEval
   io.github.OOprojektG10.model.Player o-- io.github.OOprojektG10.model.Move : last_move
   io.github.OOprojektG10.model.Player o-- io.github.OOprojektG10.model.playerState : state
 
