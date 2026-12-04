@@ -31,18 +31,23 @@ public class Bot extends Player{
 
     private void makeMoveAfterDelay(GameModel model) {
         int whatMove = (int)(Math.random()*3);
+        int raiseTo = Math.max(model.getBigBlind()*2, model.getCurrentBet() * 2);
+        int cost = raiseTo - this.contribution;   // chips it must add, same as raiseBy(raiseTo - contribution)
+        int toCall = model.getCurrentBet() - this.contribution;
 
         switch (whatMove){
             case 0:
-                model.act(this, Move.CALL, model.getCurrentBet());
+                if (toCall <= this.get_chipCount()) {
+                    model.act(this, Move.CALL, model.getCurrentBet());
+                } else {
+                    model.act(this, Move.FOLD, 0);
+                }
                 break;
             case 1:
                 model.act(this, Move.FOLD, 0);
                 break;
             case 2:
-                int raiseTo = Math.max(model.getBigBlind()*2, model.getCurrentBet() * 2);
-                int cost = raiseTo - this.contribution;   // chips it must add, same as raiseBy(raiseTo - contribution)
-                int toCall = model.getCurrentBet() - this.contribution;
+
 
                 if (cost <= this.get_chipCount()) {
                     model.act(this, Move.RAISE, raiseTo);
