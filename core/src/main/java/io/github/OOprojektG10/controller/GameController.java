@@ -28,6 +28,12 @@ public class GameController implements GameObserver {
     TextButton foldButton;
 
     Slider raiseAmountSlider;
+    private int lastRaisePlayerIndex = -1;
+    private int lastRaiseStreet = -1;
+    private int lastRaiseCurrentBet = Integer.MIN_VALUE;
+    private int lastRaiseMinimum = Integer.MIN_VALUE;
+    private int lastRaiseMaximum = Integer.MIN_VALUE;
+    private boolean raiseAvailable;
 
 
     public GameController(GameModel model) {
@@ -45,6 +51,7 @@ public class GameController implements GameObserver {
         this.callButton = new TextButton("Call", assets.skin);
         this.foldButton = new TextButton("Fold", assets.skin);
 
+<<<<<<< Updated upstream
         if (model.getCurrentBet() * 2 < model.getPlayers().get(0).get_chipCount()) {
             this.raiseAmountSlider = new Slider(model.getCurrentBet() * 2,
                 model.getPlayers().get(0).get_chipCount(),
@@ -55,6 +62,9 @@ public class GameController implements GameObserver {
                 10, false, assets.skin);
         }
 
+=======
+        this.raiseAmountSlider = new Slider(0, 0, 10, false, assets.skin);
+>>>>>>> Stashed changes
 
         raiseButton.setPosition(200f, 10f);
         raiseButton.setTransform(true);
@@ -76,6 +86,7 @@ public class GameController implements GameObserver {
         raiseAmountSlider.setStyle(style);
         raiseAmountSlider.setSize(36f, 10f);
         raiseAmountSlider.setPosition(200f, 31f);
+        updateRaiseSlider();
 
 
         raiseButton.addListener(new ClickListener() {
@@ -102,8 +113,63 @@ public class GameController implements GameObserver {
     }
 
     public void drawRaiseAmount(Batch batch) {
-        String text = "Raise amount: " + Math.round(raiseAmountSlider.getValue());
+        updateRaiseSlider();
+        String text = raiseAvailable
+            ? "Raise amount: " + Math.round(raiseAmountSlider.getValue())
+            : "Raise unavailable";
         assets.smallFont.draw(batch, text, 200f, 47f);
+    }
+
+    private void updateRaiseSlider() {
+        Player player = getCurrentPlayer();
+        if (player == null) {
+            disableRaiseSlider();
+            return;
+        }
+
+        int currentPlayerIndex = model.getCurrentPlayer();
+        int street = model.getRiver().size();
+        int currentBet = model.getCurrentBet();
+        int minRaise = Math.max(currentBet, model.getBigBlind()) * 2;
+        int maxRaise = player.get_chipCount() + player.contribution;
+
+        if (maxRaise < minRaise) {
+            disableRaiseSlider();
+            return;
+        }
+
+        boolean shouldReset = currentPlayerIndex != lastRaisePlayerIndex
+            || street != lastRaiseStreet
+            || currentBet != lastRaiseCurrentBet
+            || minRaise != lastRaiseMinimum
+            || maxRaise != lastRaiseMaximum;
+
+        if (shouldReset) {
+            raiseAmountSlider.setRange(minRaise, maxRaise);
+            raiseAmountSlider.setValue(minRaise);
+            lastRaisePlayerIndex = currentPlayerIndex;
+            lastRaiseStreet = street;
+            lastRaiseCurrentBet = currentBet;
+            lastRaiseMinimum = minRaise;
+            lastRaiseMaximum = maxRaise;
+        }
+
+        raiseAvailable = true;
+        raiseAmountSlider.setDisabled(false);
+        raiseButton.setDisabled(false);
+    }
+
+    private void disableRaiseSlider() {
+        raiseAmountSlider.setRange(0, 0);
+        raiseAmountSlider.setValue(0);
+        raiseAmountSlider.setDisabled(true);
+        raiseButton.setDisabled(true);
+        raiseAvailable = false;
+        lastRaisePlayerIndex = -1;
+        lastRaiseStreet = -1;
+        lastRaiseCurrentBet = Integer.MIN_VALUE;
+        lastRaiseMinimum = Integer.MIN_VALUE;
+        lastRaiseMaximum = Integer.MIN_VALUE;
     }
 
     private Player getCurrentPlayer() {
@@ -154,20 +220,14 @@ public class GameController implements GameObserver {
             return;
         }
 
-        if (amount <= model.getCurrentBet()) {
-            throw new IllegalArgumentException(
-                "Raise must be greater than the current bet"
-            );
+        int minRaise = Math.max(model.getCurrentBet(), model.getBigBlind()) * 2;
+        int maxRaise = player.get_chipCount() + player.contribution;
+        if (amount < minRaise || amount > maxRaise) {
+            throw new IllegalArgumentException("Raise must be between "
+                + minRaise + " and " + maxRaise);
         }
 
         model.act(player, Move.RAISE, amount);
-
-        if (model.getCurrentBet() * 2 < model.getPlayers().get(0).get_chipCount()) {
-            this.raiseAmountSlider.setRange(model.getCurrentBet() * 2,
-                model.getPlayers().get(0).get_chipCount());
-        } else {
-            this.raiseAmountSlider.setRange(0, 0);
-        }
 
         onGameUpdated(GameEvent.PLAYER_RAISED);
     }
