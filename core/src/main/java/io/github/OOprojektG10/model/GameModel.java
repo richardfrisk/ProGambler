@@ -189,6 +189,7 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
 
         if (allPlayersHavePlayed(getPlayers())) {
             pot = getPot() + getContributions();
+            contributions = 0;
             currentPlayer = getDealerPos();
             if (!getPlayers().get(getCurrentPlayer()).get_stateString().equals("Unplayed") &&
                 !getPlayers().get(getCurrentPlayer()).get_stateString().equals("Played")){
