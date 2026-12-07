@@ -54,8 +54,13 @@ public class DrawScreen {
         TextureRegion c1Texture = assets.getCard(c1.getSuit(), c1.translateRankToInt());
         TextureRegion c2Texture = assets.getCard(c2.getSuit(), c2.translateRankToInt());
 
-        batch.draw(c1Texture, 150f - c1Texture.getRegionWidth()/2f, 20f);
-        batch.draw(c2Texture, 150f + c2Texture.getRegionWidth()/2f, 20f);
+        float cardWidth = 31f;
+        float cardHeight = 42f;
+        float gap = 5f;
+        float startX = (320f - (2f * cardWidth + gap)) / 2f;
+
+        batch.draw(c1Texture, startX, 20f, cardWidth, cardHeight);
+        batch.draw(c2Texture, startX + cardWidth + gap, 20f, cardWidth, cardHeight);
     }
 
     public void drawBackground(SpriteBatch batch, GameModel model) {

@@ -33,19 +33,19 @@ public class Assets {
 
 
     public void load() {
-        background = loadTexture("PokerTableBackground2.png");
-        BigBlindCoin = loadTexture("BigBlind.png");
-        SmallBlindCoin = loadTexture("SmallBlind.png");
-        turnCoin = loadTexture("turn_circle_white.png");
+        background = loadTexture("PokerTableBackgroundWatercolour.png");
+        BigBlindCoin = loadTexture("Sprites/BigBlind.png");
+        SmallBlindCoin = loadTexture("Sprites/SmallBlind.png");
+        turnCoin = loadTexture("Sprites/turn_circle_white.png");
 
         //turnCoin.getTextureData().setScale(0.5f);
 
         smallFont.getData().setScale(0.5f);
-        loadPLayerSheet("players_sheet.png");
-        loadCardSheet("Clubs", "Cards-debug-Clubs.png");
-        loadCardSheet("Diamonds", "Cards-debug-Diamonds.png");
-        loadCardSheet("Hearts", "Cards-debug-Hearts.png");
-        loadCardSheet("Spades", "Cards-debug-Spades.png");
+        loadPLayerSheet("Sprites/players_sheet.png");
+        loadCardSheet("Clubs", "Sprites/Clubs.png");
+        loadCardSheet("Diamonds", "Sprites/Diamonds.png");
+        loadCardSheet("Hearts", "Sprites/Hearts.png");
+        loadCardSheet("Spades", "Sprites/spades.png");
     }
 
 
@@ -59,7 +59,7 @@ public class Assets {
 
     public void loadCardSheet(String suit, String filename) {
         cardSheet = new Texture(filename);
-        cardSheet.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
+        //cardSheet.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
 
         textureList.add(cardSheet);
         TextureRegion[][] cardGrid = TextureRegion.split(cardSheet,
