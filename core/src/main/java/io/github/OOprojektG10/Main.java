@@ -16,9 +16,6 @@ public class Main extends ApplicationAdapter {
         new Player(1000),
         new Bot(1000),
         new Bot(1000),
-        new Bot(1000),
-        new Bot(1000),
-        new Bot(1000),
         new Bot(1000)
         ));
 

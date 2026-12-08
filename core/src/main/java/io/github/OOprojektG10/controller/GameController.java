@@ -51,24 +51,24 @@ public class GameController implements GameObserver {
 
         raiseButton.setPosition(200f, 10f);
         raiseButton.setTransform(true);
-        raiseButton.setScale(0.2f);
+        raiseButton.setScale(0.3f);
 
-        callButton.setPosition(240f + raiseButton.getMaxWidth(), 10f);
+        callButton.setPosition(242f + raiseButton.getMaxWidth(), 10f);
         callButton.setTransform(true);
-        callButton.setScale(0.2f);
+        callButton.setScale(0.3f);
 
         foldButton.setPosition(273f, 10f);
         foldButton.setTransform(true);
-        foldButton.setScale(0.2f);
+        foldButton.setScale(0.3f);
 
         Slider.SliderStyle style = new Slider.SliderStyle(raiseAmountSlider.getStyle());
-        style.background = assets.skin.newDrawable("white", 0f, 0f, 0f, 0.5f);
+        style.background = assets.skin.newDrawable("progressbar", 0f, 0f, 0f, 0.5f);
         style.background.setMinHeight(6f);
         style.knob.setMinSize(10f, 10f);
 
         raiseAmountSlider.setStyle(style);
-        raiseAmountSlider.setSize(36f, 10f);
-        raiseAmountSlider.setPosition(200f, 31f);
+        raiseAmountSlider.setSize(32f, 10f);
+        raiseAmountSlider.setPosition(206f, 20f);
 
 
         raiseButton.addListener(new ClickListener() {
@@ -95,8 +95,8 @@ public class GameController implements GameObserver {
     }
 
     public void drawRaiseAmount(Batch batch) {
-        String text = "Raise amount: " + Math.round(raiseAmountSlider.getValue());
-        assets.smallFont.draw(batch, text, 200f, 47f);
+        String text = "Raise amount: \n" + Math.round(raiseAmountSlider.getValue());
+        assets.smallFont.draw(batch, text, 200f, 45f);
     }
 
     private Player getCurrentPlayer() {

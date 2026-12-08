@@ -112,7 +112,6 @@ public class DrawScreen {
     public void drawBalance(Batch batch, GameModel gm) {
         ArrayList<Player> players = gm.getPlayers();
 
-        //font.getRegion().getTexture().setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
         GlyphLayout layout = new GlyphLayout();
 
         for (int i = 0; i < players.size(); i++) {

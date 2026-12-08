@@ -26,7 +26,7 @@ public class Assets {
     private TextureRegion[] playerSprites;
     public BitmapFont bigFont = new BitmapFont();
     public BitmapFont smallFont = new BitmapFont();
-    public Skin skin = new Skin(Gdx.files.internal("Skins/Pixthulu/pixthulhu-ui.json"));
+    public Skin skin = new Skin(Gdx.files.internal("Skins/Vhs/vhs-ui.json"));
     public Texture turnCoin;
 
 
@@ -39,6 +39,8 @@ public class Assets {
         turnCoin = loadTexture("Sprites/turn_circle_white.png");
 
         //turnCoin.getTextureData().setScale(0.5f);
+        bigFont.getRegion().getTexture().setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
+        smallFont.getRegion().getTexture().setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
 
         smallFont.getData().setScale(0.5f);
         loadPLayerSheet("Sprites/players_sheet.png");
