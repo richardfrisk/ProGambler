@@ -1,0 +1,34 @@
+package io.github.OOprojektG10.model.gamemodelHelper;
+
+import io.github.OOprojektG10.model.Card;
+import io.github.OOprojektG10.model.GameModel;
+import io.github.OOprojektG10.model.Player;
+
+import java.util.ArrayList;
+
+public class PayoutService {
+    private HandEvaluator handEval = new HandEvaluator();
+    private GameModel gm;
+
+    public PayoutService(GameModel gm) {
+        this.gm = gm;
+    }
+
+    private Score getHandValue(Card[] hand){
+        return(handEval.getHandValue(hand, gm.getRiver()));
+    }
+
+    public ArrayList<Player> getWinner(ArrayList<Player> players){
+        ArrayList<Integer> winningPlayers;
+        ArrayList<Player> winningPlayer = new ArrayList<>();
+        ArrayList<Score> hands = new ArrayList<>();
+        for (Player value : players) {
+            hands.add(handEval.getHandValue(value.get_hand(), gm.getRiver()));
+        }
+        winningPlayers = handEval.determineWiningHand(hands);
+        for (Integer player : winningPlayers) {
+            winningPlayer.add(players.get(player));
+        }
+        return winningPlayer;
+    }
+}

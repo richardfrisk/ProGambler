@@ -2,7 +2,7 @@ package io.github.OOprojektG10.model;
 
 import io.github.OOprojektG10.model.playerstates.Unplayed;
 
-public class Player {
+public abstract class Player {
     private int chip_count;
     public int contribution = 0;
 
@@ -50,6 +50,10 @@ public class Player {
 
     public void resetLastActionAmount(){
         lastActionAmount = 0;
+    }
+
+    public void makeMove(){
+
     }
 
     // changes the players state to folded so the model knows it isn't playing more
