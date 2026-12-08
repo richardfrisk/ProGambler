@@ -1,6 +1,7 @@
 package io.github.OOprojektG10.model;
 
 import com.badlogic.gdx.Gdx;
+import io.github.OOprojektG10.model.gamemodelHelper.BettingManager;
 import io.github.OOprojektG10.model.gamemodelHelper.Score;
 
 import java.util.concurrent.Executors;
@@ -22,15 +23,15 @@ public class Bot extends Player{
 
 
 
-    public void makeMove(GameModel model){
+    public void makeMove(GameModel model, BettingManager bettingManager){
         MOVE_SCHEDULER.schedule(
-            () -> Gdx.app.postRunnable(() -> makeMoveAfterDelay(model)),
+            () -> Gdx.app.postRunnable(() -> makeMoveAfterDelay(model, bettingManager)),
             2000,
             TimeUnit.MILLISECONDS
         );
     }
 
-    private void makeMoveAfterDelay(GameModel model) {
+    private void makeMoveAfterDelay(GameModel model, BettingManager bMan) {
         int whatMove = (int)(Math.random()*3);
         int raiseTo = Math.max(model.getBigBlind()*2, model.getCurrentBet() * 2);
         int cost = raiseTo - this.contribution;   // chips it must add, same as raiseBy(raiseTo - contribution)
@@ -39,23 +40,23 @@ public class Bot extends Player{
         switch (whatMove){
             case 0:
                 if (toCall <= this.get_chipCount()) {
-                    model.act(this, Move.CALL, model.getCurrentBet());
+                    bMan.act(this, Move.CALL, model.getCurrentBet());
                 } else {
-                    model.act(this, Move.FOLD, 0);
+                    bMan.act(this, Move.FOLD, 0);
                 }
                 break;
             case 1:
-                model.act(this, Move.FOLD, 0);
+                bMan.act(this, Move.FOLD, 0);
                 break;
             case 2:
 
 
                 if (cost <= this.get_chipCount()) {
-                    model.act(this, Move.RAISE, raiseTo);
+                    bMan.act(this, Move.RAISE, raiseTo);
                 } else if (toCall <= this.get_chipCount()) {
-                    model.act(this, Move.CALL, model.getCurrentBet());
+                    bMan.act(this, Move.CALL, model.getCurrentBet());
                 } else {
-                    model.act(this, Move.FOLD, 0);
+                    bMan.act(this, Move.FOLD, 0);
                 }
                 break;
 

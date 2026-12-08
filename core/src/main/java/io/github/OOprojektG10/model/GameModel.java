@@ -143,60 +143,9 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
 
     }
 
-    public void act(Player caller, Move action, int raiseTo) {
-        if (!caller.get_stateString().equals("Unplayed") || !caller.equals(getPlayers().get(getCurrentPlayer()))){
-            return;
-        }
-
-        if (!getPlayerStateString(getCurrentPlayer()).equals("Unplayed")){
-            advancePlayer();
-        }
-        Player p = getPlayers().get(getCurrentPlayer());
-
-        int amountToCall = getCurrentBet() - p.contribution;
-
-        switch (action){
-            case FOLD -> currentPlayerFold(p);
-            case CHECK -> currentPlayerCheck(caller, raiseTo, amountToCall, p);
-            case CALL -> currentPlayerCall(caller, raiseTo, amountToCall, p);
-            case RAISE -> currentPlayerRaise(raiseTo, p);
-            default -> throw new RuntimeException("Invalid action, in act()");
-        }
+    public void handleActed() {
         PlayRound();
         botRunner.playBots();
-    }
-
-    private void currentPlayerFold(Player p) {
-        p.fold();
-        advancePlayer();
-    }
-
-    private void currentPlayerCheck(Player caller, int raiseTo, int amountToCall, Player p) {
-        if (amountToCall == 0){
-            p.check();
-            advancePlayer();
-        } else {
-            act(caller, Move.CALL, raiseTo);
-        }
-    }
-
-    private void currentPlayerCall(Player caller, int raiseTo, int amountToCall, Player p) {
-        if (amountToCall == 0){ act(caller, Move.CHECK, raiseTo);
-        } else {
-            contributions = getContributions() + p.call(amountToCall);
-            advancePlayer();
-        }
-    }
-
-    private void currentPlayerRaise(int raiseTo, Player p) {
-        if (raiseTo > getCurrentBet()) {
-            playedPlayersToUnplayed();
-            contributions = getContributions() + p.raiseBy(raiseTo - p.contribution);
-            currentBet = p.contribution;
-            advancePlayer();
-        } else {
-            throw new RuntimeException("Invalid raise amount: " + raiseTo + " by Player " + getCurrentPlayer());
-        }
     }
 
 
@@ -332,5 +281,9 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
 
     public int getCurrentPlayer() {
         return tPositions.getCurrentPlayer();
+    }
+
+    public void setContributions(int contributions) {
+        this.contributions = contributions;
     }
 }

@@ -21,7 +21,7 @@ public class BotRunner {
                 if (!(p instanceof Bot) || !p.get_stateString().equals("Unplayed")) break;
 
                 int before = gm.getCurrentPlayer();
-                ((Bot) p).makeMove(gm);
+                ((Bot) p).makeMove(gm, new BettingManager(gm));
 
                 // safety: if the move was rejected, don't loop forever
                 if (gm.getCurrentPlayer() == before && p.get_stateString().equals("Unplayed")) break;

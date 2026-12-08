@@ -1,6 +1,7 @@
 
 package io.github.OOprojektG10;
 
+import io.github.OOprojektG10.controller.GameController;
 import io.github.OOprojektG10.model.*;
 import io.github.OOprojektG10.model.playerstates.Played;
 import io.github.OOprojektG10.model.playerstates.Folded;

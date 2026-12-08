@@ -3,6 +3,7 @@ package io.github.OOprojektG10;
 import io.github.OOprojektG10.controller.GameController;
 import io.github.OOprojektG10.model.*;
 import com.badlogic.gdx.ApplicationAdapter;
+import io.github.OOprojektG10.model.gamemodelHelper.BettingManager;
 import io.github.OOprojektG10.view.Assets;
 import io.github.OOprojektG10.view.DrawPanel;
 
@@ -20,7 +21,8 @@ public class Main extends ApplicationAdapter {
         ));
 
     GameModel model = new GameModel(1000, new Deck(), players, 10);
-    GameController controller = new GameController(model);
+    BettingManager bMan = new BettingManager(model);
+    GameController controller = new GameController(model, bMan);
     DrawPanel draw = new DrawPanel(model, controller);
 
     @Override
