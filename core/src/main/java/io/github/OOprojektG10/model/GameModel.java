@@ -1,5 +1,6 @@
 package io.github.OOprojektG10.model;
 
+import io.github.OOprojektG10.model.gamemodelHelper.*;
 import io.github.OOprojektG10.model.playerstates.Unplayed;
 
 import java.util.*;
@@ -12,87 +13,40 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
     private int pot;
     private int contributions; //den mängd chips som läggs till i poten i slutet av rundan.
     private int currentBet;
-    private int blindCoinPos;
     private int bigBlind;
-    private int currentPlayer;
     private HandEvaluator handEval = new HandEvaluator();
-    private int dealerPos;
     private boolean botsRunning = false;
 
-    private ArrayList<Card> river = new ArrayList<Card>();
+    // Helpers
+    private PayoutService payoutService;
+    private BotRunner botRunner;
+    private RoundManager dealer;
+    private TablePositions tPositions;
+
+    private ArrayList<Card> river = new ArrayList<>();
     private Deck deck;
 
     private ArrayList<Player> players; //= new ArrayList<Player>();
 
     public GameModel(int Starting_Chips, Deck deck, ArrayList<Player> players, int initialBlind){
         setChipsOnTableToZero();
-        blindCoinPos = new Random().nextInt(players.size());
         this.bigBlind = initialBlind;
-        currentPlayer = (getBlindCoinPos() + 1) % players.size();
          // För att fixa bugg med index som tex -2
 
         this.deck = deck;
         this.players = players;
 
+        this.tPositions = new TablePositions(this);
+        this.payoutService = new PayoutService(this);
+        this.botRunner = new BotRunner(this);
+        this.dealer = new RoundManager(this);
+
         StartGame(this.deck);
     }
 
-    public ArrayList<Card> getRiver() {
-        return this.river;
-    }
 
-    public int activePlayersCount(ArrayList<Player> players){
-        int count = 0;
-        for (Player p : players){
-            if (p.get_stateString().equals("Played") || p.get_stateString().equals("Unplayed")){
-                count++;
-            }
-        }
-        return count;
-    }
-
-    public ArrayList<Player> getActivePlayers() {
-        ArrayList<Player> activePlayers = new ArrayList<>();
-        for (int i = 0; i < players.size(); i++) {
-            if(players.get(i).isActive()){
-                activePlayers.add(players.get(i));
-            }
-        }
-        return activePlayers;
-    }
-
-    private Score getHandValue(Card[] hand){
-        return(handEval.getHandValue(hand, this.river));
-    }
-
-    public ArrayList<Player> getWinner(ArrayList<Player> players){
-        ArrayList<Integer> winningPlayers = new ArrayList<>();
-        ArrayList<Player> winningPlayer = new ArrayList<>();
-        ArrayList<Score> hands = new ArrayList<Score>();
-        for (int i = 0; i < players.size(); i++){
-            hands.add(handEval.getHandValue(players.get(i).get_hand(), this.river));
-        }
-        winningPlayers = handEval.determineWiningHand(hands);
-        for (int i = 0; i < winningPlayers.size(); i++) {
-            winningPlayer.add(players.get(winningPlayers.get(i)));
-        }
-        return winningPlayer;
-    }
-
-    private void dealCards(){
-        for (Player player : this.getPlayers()){
-            if (!player.get_stateString().equals("OUT")){
-                Card c1 = this.deck.drawCard();
-                Card c2 = this.deck.drawCard();
-
-                player.set_hand(c1, c2);
-
-            }
-        }
-    }
-
-    private static Card drawCard(Deck d){
-        return d.drawCard();
+    public Card drawCard(){
+        return deck.drawCard();
     }
 
     public void setChipsOnTableToZero(){
@@ -102,16 +56,15 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
     }
 
     private void StartGame(Deck deck){
-        dealerPos = (getBlindCoinPos() - 2 + players.size()) % players.size();
+        tPositions.setDealerPos((getBlindCoinPos() - 2 + players.size()) % players.size());
         this.deck = deck;
         this.deck.shuffle();
-        dealCards();
+        dealer.dealCards();
         setChipsOnTableToZero();
         payBlinds();
-        currentPlayer = (getBlindCoinPos() + 1) % getPlayers().size();
-        //moveBlindCoin(); // flyttat till end game
+        tPositions.setCurrentPlayer((getBlindCoinPos() + 1) % getPlayers().size());
         PlayRound();
-        playBots();
+        botRunner.playBots();
     }
 
     private void payBlinds() {
@@ -124,51 +77,28 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
         currentBet = getBigBlind();
     }
 
-    private void startNewStreet() {
-        for (Player player : getPlayers()) {
-            player.contribution = 0;
-        }
-        //
-        playedPlayersToUnplayed();
-        resetLastActions();
-        currentBet = 0;
-        currentPlayer = (getDealerPos() + 1) % getPlayers().size();
-        if (!getPlayerStateString(currentPlayer).equals("Unplayed")) {
-            advancePlayer();
-        }
-    }
-
     private void NextRound(){
         if (river.isEmpty()){
             for (int i = 0; i < 3; i++) {
-                river.add(drawCard(this.deck));
+                river.add(drawCard());
             }
 
         } else if (river.size() < 5) {
-            river.add(drawCard(this.deck));
+            river.add(drawCard());
         } else {
             EndGame();
             return;
         }
-        startNewStreet();
+        dealer.startNewStreet();
         PlayRound();
 
     }
 
-    private void resetLastActions() {
+    public void resetLastActions() {
         for (Player player : players) {
             player.set_last_move(null);
             player.resetLastActionAmount();
         }
-    }
-
-    private void moveBlindCoin() {
-        blindCoinPos = getBlindCoinPos() + 1;
-        blindCoinPos = getBlindCoinPos() % getPlayers().size();
-    }
-
-    private void increaseBlind(int chips){
-        bigBlind = getBigBlind() + chips;
     }
 
     private void PlayRound(){
@@ -190,7 +120,7 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
             return;
         }
 
-        if (allPlayersHavePlayed(getPlayers())) {
+        if (noUnplayedPlayers()) {
             pot = getPot() + getContributions();
             contributions = 0;
             if (!getPlayers().get(getCurrentPlayer()).get_stateString().equals("Unplayed") &&
@@ -226,61 +156,49 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
         int amountToCall = getCurrentBet() - p.contribution;
 
         switch (action){
-            case FOLD -> {
-                p.fold();
-                advancePlayer();
-            }
-            case CHECK -> {
-                if (amountToCall == 0){
-                    p.check();
-                    advancePlayer();
-                } else {
-                    act(caller, Move.CALL, raiseTo);
-                }
-            }
-            case CALL -> {
-                if (amountToCall == 0){ act(caller, Move.CHECK, raiseTo);
-                } else {
-                    contributions = getContributions() + p.call(amountToCall);
-                    advancePlayer();
-                }
-            }
-            case RAISE -> {
-                if (raiseTo > getCurrentBet()) {
-                    playedPlayersToUnplayed();
-                    contributions = getContributions() + p.raiseBy(raiseTo - p.contribution);
-                    currentBet = p.contribution;
-                    advancePlayer();
-                } else {
-                    throw new RuntimeException("Invalid raise amount: " + raiseTo + " by Player " + getCurrentPlayer());
-                }
-            }
+            case FOLD -> currentPlayerFold(p);
+            case CHECK -> currentPlayerCheck(caller, raiseTo, amountToCall, p);
+            case CALL -> currentPlayerCall(caller, raiseTo, amountToCall, p);
+            case RAISE -> currentPlayerRaise(raiseTo, p);
             default -> throw new RuntimeException("Invalid action, in act()");
         }
         PlayRound();
-        playBots();
+        botRunner.playBots();
     }
 
+    private void currentPlayerFold(Player p) {
+        p.fold();
+        advancePlayer();
+    }
 
-
-    private void playBots() {
-        if (botsRunning) return;          // act() is re-entered by the bots, so don't nest loops
-        botsRunning = true;
-        try {
-            while (true) {
-                Player p = getPlayers().get(getCurrentPlayer());
-                if (!(p instanceof Bot) || !p.get_stateString().equals("Unplayed")) break;
-
-                int before = getCurrentPlayer();
-                ((Bot) p).makeMove(this);
-
-                // safety: if the move was rejected, don't loop forever
-                if (getCurrentPlayer() == before && p.get_stateString().equals("Unplayed")) break;
-            }
-        } finally {
-            botsRunning = false;
+    private void currentPlayerCheck(Player caller, int raiseTo, int amountToCall, Player p) {
+        if (amountToCall == 0){
+            p.check();
+            advancePlayer();
+        } else {
+            act(caller, Move.CALL, raiseTo);
         }
     }
+
+    private void currentPlayerCall(Player caller, int raiseTo, int amountToCall, Player p) {
+        if (amountToCall == 0){ act(caller, Move.CHECK, raiseTo);
+        } else {
+            contributions = getContributions() + p.call(amountToCall);
+            advancePlayer();
+        }
+    }
+
+    private void currentPlayerRaise(int raiseTo, Player p) {
+        if (raiseTo > getCurrentBet()) {
+            playedPlayersToUnplayed();
+            contributions = getContributions() + p.raiseBy(raiseTo - p.contribution);
+            currentBet = p.contribution;
+            advancePlayer();
+        } else {
+            throw new RuntimeException("Invalid raise amount: " + raiseTo + " by Player " + getCurrentPlayer());
+        }
+    }
+
 
     private Boolean allPlayersHavePlayed(ArrayList<Player> ps){
         for (Player p : ps){
@@ -294,7 +212,7 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
     private void EndGame(){
         //give pot the winning player. The only player left without the state "Fold" or "Busted" or with best hand
         if (activePlayersCount(this.players) >= 1) {
-            ArrayList<Player> winners = getWinner(getActivePlayers());
+            ArrayList<Player> winners = payoutService.getWinner(getActivePlayers());
             for (int i = 0; i < winners.size(); i++) {
                 winners.get(i).add_chips(pot/winners.size());
             }
@@ -312,21 +230,29 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
         StartGame(new Deck());
     }
 
-    private void playedPlayersToUnplayed(){
+
+    public void moveBlindCoin() {
+        tPositions.setBlindCoinPos((tPositions.getBlindCoinPos() + 1) % getPlayers().size());
+    }
+
+    public void increaseBlind(int chips){
+        setBigBlind(getBigBlind() + chips);
+    }
+
+    public void playedPlayersToUnplayed(){
         for (Player player : this.getPlayers()) {
             if (player.get_stateString().equals("Played")){ player.set_state(new Unplayed()); }
         }
     }
 
-    private void advancePlayer() {
-        currentPlayer = getCurrentPlayer() + 1;
-        currentPlayer = getCurrentPlayer() % getPlayers().size();
-        if (!getPlayers().get(getCurrentPlayer()).get_stateString().equals("Unplayed") &&
+    public void advancePlayer() {
+        tPositions.setCurrentPlayer((tPositions.getCurrentPlayer() + 1) % getPlayers().size());
+        if (!getPlayers().get(tPositions.getCurrentPlayer()).get_stateString().equals("Unplayed") &&
             !noUnplayedPlayers()){
             advancePlayer();
         }
         if (noUnplayedPlayers() &&
-            !getPlayers().get(getCurrentPlayer()).get_stateString().equals("Played")){
+            !getPlayers().get(tPositions.getCurrentPlayer()).get_stateString().equals("Played")){
             advancePlayer();
         }
     }
@@ -340,7 +266,7 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
         return true;
     }
 
-    private String getPlayerStateString(int i) {
+    public String getPlayerStateString(int i) {
         return getPlayers().get(i).get_stateString();
     }
 
@@ -356,50 +282,55 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
         return currentBet;
     }
 
-    public int getBlindCoinPos() {
-        return blindCoinPos;
-    }
-
     public int getBigBlind() {
         return bigBlind;
-    }
-
-    public int getCurrentPlayer() {
-        return currentPlayer;
-    }
-
-    public int getDealerPos() {
-        return dealerPos;
     }
 
     public ArrayList<Player> getPlayers() {
         return players;
     }
 
-    /* -- DEPRECATED --
-    private static void nextTurn(){
-        // Byter turen till nästa spelarens tur i listan med ospelade turer.
-        //Player klassen kan ha en state som heter "played" vilket indikerar till GameModel när rundan är över.
-        //När alla spelare har en annan state än "unplayed", gå till nästa runda.
+    public void setBigBlind(int i) {
+        bigBlind = i;
     }
 
-
-
-
-
-    private static void aPlayerRaised(){
-        //Sätt det nya bettet som måste callas/raisas och lägg till i contributions.
-        nextTurn();
+    public void setCurrentBet(int currentBet) {
+        this.currentBet = currentBet;
     }
 
-    private static void aPlayerCalled(){
-        //lägg till bettet i contributions
-        nextTurn();
+    public ArrayList<Player> getActivePlayers() {
+        ArrayList<Player> activePlayers = new ArrayList<>();
+        for (Player player : players) {
+            if (player.isActive()) {
+                activePlayers.add(player);
+            }
+        }
+        return activePlayers;
     }
 
-    private static void aPlayerFolded(){
-        //sätt dess players state till "folded"
-        nextTurn();
+    public ArrayList<Card> getRiver() {
+        return this.river;
     }
-*/
+
+    public int activePlayersCount(ArrayList<Player> players){
+        int count = 0;
+        for (Player p : players){
+            if (p.get_stateString().equals("Played") || p.get_stateString().equals("Unplayed")){
+                count++;
+            }
+        }
+        return count;
+    }
+
+    public int getDealerPos() {
+        return tPositions.getDealerPos();
+    }
+
+    public int getBlindCoinPos() {
+        return tPositions.getBlindCoinPos();
+    }
+
+    public int getCurrentPlayer() {
+        return tPositions.getCurrentPlayer();
+    }
 }

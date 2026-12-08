@@ -1,4 +1,6 @@
-package io.github.OOprojektG10.model;
+package io.github.OOprojektG10.model.gamemodelHelper;
+
+import io.github.OOprojektG10.model.Card;
 
 import java.util.*;
 public class HandEvaluator {
@@ -6,7 +8,7 @@ public class HandEvaluator {
     public void HandEvaluator(){
 
     }
-    public Score getHandValue( Card[] hand, ArrayList<Card> river){
+    public Score getHandValue(Card[] hand, ArrayList<Card> river){
         ArrayList<Card> hand7 = new ArrayList<>(river);
         hand7.addAll(Arrays.asList(hand));
         Score bestHand = new Score("", 0, 0);

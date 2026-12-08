@@ -1,4 +1,4 @@
-package io.github.OOprojektG10.model;
+package io.github.OOprojektG10.model.gamemodelHelper;
 
 public class Score {
     private final int weight;

@@ -1,6 +1,7 @@
 package io.github.OOprojektG10.model;
 
 import com.badlogic.gdx.Gdx;
+import io.github.OOprojektG10.model.gamemodelHelper.Score;
 
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
