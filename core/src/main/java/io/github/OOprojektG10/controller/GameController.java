@@ -9,11 +9,13 @@ import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import io.github.OOprojektG10.model.GameModel;
 import io.github.OOprojektG10.model.Move;
 import io.github.OOprojektG10.model.Player;
+import io.github.OOprojektG10.model.gamemodelHelper.BettingManager;
 import io.github.OOprojektG10.view.Assets;
 
 public class GameController implements GameObserver {
 
-    private GameModel model;
+    private final GameModel model;
+    private final BettingManager bettingManager;
     private Assets assets;
 
     TextButton raiseButton;
@@ -23,9 +25,9 @@ public class GameController implements GameObserver {
     Slider raiseAmountSlider;
 
 
-    public GameController(GameModel model) {
+    public GameController(GameModel model, BettingManager bettingManager) {
         this.model = model;
-
+        this.bettingManager = bettingManager;
 
         // model.addObserver(this); // Förutsätter att gamemodell implementerar addObserver
     }
@@ -132,7 +134,7 @@ public class GameController implements GameObserver {
             ? Move.CHECK
             : Move.CALL;
 
-        model.act(player, action, 0);
+        bettingManager.act(player, action, 0);
 
         onGameUpdated(GameEvent.PLAYER_CALLED);
     }
@@ -151,7 +153,7 @@ public class GameController implements GameObserver {
             );
         }
 
-        model.act(player, Move.RAISE, amount);
+        bettingManager.act(player, Move.RAISE, amount);
 
         if (model.getCurrentBet() * 2 < model.getPlayers().get(0).get_chipCount()) {
             this.raiseAmountSlider.setRange(model.getCurrentBet() * 2,
@@ -171,7 +173,7 @@ public class GameController implements GameObserver {
         }
         if (model.getPlayers().get(0) != getCurrentPlayer()){
             return;}
-        model.act(player, Move.FOLD, 0);
+        bettingManager.act(player, Move.FOLD, 0);
 
         onGameUpdated(GameEvent.PLAYER_FOLDED);
     }

@@ -1,7 +1,9 @@
 
 package io.github.OOprojektG10;
 
+import io.github.OOprojektG10.controller.GameController;
 import io.github.OOprojektG10.model.*;
+import io.github.OOprojektG10.model.gamemodelHelper.BettingManager;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -28,7 +30,7 @@ class GameControllerIntegrationTest {
         );
 
         // Skapa den riktiga controllern
-        GameController controller = new GameController(model);
+        GameController controller = new GameController(model, new BettingManager(model));
 
         // Spara vilken spelare som ska agera
         Player currentPlayer =
