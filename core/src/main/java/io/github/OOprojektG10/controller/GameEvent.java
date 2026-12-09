@@ -5,6 +5,7 @@ public enum GameEvent {
     PLAYER_FOLDED,
     PLAYER_CALLED,
     PLAYER_RAISED,
+    PLAYER_ALLIN,
     ROUND_CHANGED,
     GAME_ENDED
 

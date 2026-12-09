@@ -5,5 +5,7 @@ public enum Move {
     CALL,
     RAISE,
     CHECK,
+    ALLIN,
     OUT
+
 }

@@ -21,6 +21,7 @@ public class GameController implements GameObserver {
     TextButton raiseButton;
     TextButton callButton;
     TextButton foldButton;
+    TextButton allInButton;
 
     Slider raiseAmountSlider;
 
@@ -39,6 +40,7 @@ public class GameController implements GameObserver {
         this.raiseButton = new TextButton("Raise", assets.skin);
         this.callButton = new TextButton("Call", assets.skin);
         this.foldButton = new TextButton("Fold", assets.skin);
+        this.allInButton = new TextButton("All in", assets.skin);
 
         this.raiseAmountSlider = new Slider(0,0,1, false, assets.skin);
         updateSlider();
@@ -55,6 +57,10 @@ public class GameController implements GameObserver {
         foldButton.setPosition(273f, 10f);
         foldButton.setTransform(true);
         foldButton.setScale(0.3f);
+
+        allInButton.setPosition(242f, 25f);
+        allInButton.setTransform(true);
+        allInButton.setScale(0.3f);
 
         Slider.SliderStyle style = new Slider.SliderStyle(raiseAmountSlider.getStyle());
         style.background = assets.skin.newDrawable("progressbar", 0f, 0f, 0f, 0.5f);
@@ -89,8 +95,16 @@ public class GameController implements GameObserver {
                 playerFolds();
             }
         });
+        allInButton.addListener(new ClickListener() {
+            @Override
+                public void clicked(InputEvent event, float x, float y){
+                playerAllIn();
+            }
+        });
+
 
     }
+
 
     //NY SLIDER GREJ
     public void updateSlider(){
@@ -178,6 +192,19 @@ public class GameController implements GameObserver {
         onGameUpdated(GameEvent.PLAYER_RAISED);
     }
 
+    public void playerAllIn(){
+        Player player = getCurrentPlayer();
+
+        if (player == null) {
+            return;
+        }
+        if (model.getPlayers().get(0) != getCurrentPlayer()){
+            return;}
+
+        bettingManager.act(player, Move.ALLIN, 0);
+        onGameUpdated(GameEvent.PLAYER_ALLIN);
+    }
+
     public void playerFolds() {
         Player player = getCurrentPlayer();
 
@@ -207,6 +234,10 @@ public class GameController implements GameObserver {
                 System.out.println("Spelare foldar");
                 break;
 
+            case PLAYER_ALLIN:
+                System.out.println("Spelare gick ALLIN");
+                break;
+
             case GAME_ENDED:
                 System.out.println("Spelet är över");
                 break;
@@ -223,5 +254,6 @@ public class GameController implements GameObserver {
         stage.addActor(callButton);
         stage.addActor(foldButton);
         stage.addActor(raiseAmountSlider);
+        stage.addActor(allInButton);
     }
 }

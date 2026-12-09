@@ -27,6 +27,7 @@ public class DrawActions {
             case RAISE -> withAmount("RAISE", player.getLastActionAmount());
             case FOLD -> "FOLD";
             case CHECK -> "CHECK";
+            case ALLIN -> "ALLIN";
             case OUT -> throw new IllegalStateException("OUT is not a displayed action");
         };
 
