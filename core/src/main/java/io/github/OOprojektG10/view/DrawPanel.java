@@ -67,7 +67,9 @@ public class DrawPanel {
         screen.drawDebug(spritebatch, dealer);
         screen.drawCurrPlayer(spritebatch, dealer);
 
+        controller.updateSlider();
         controller.drawRaiseAmount(spritebatch);
+
 
         spritebatch.end();
 

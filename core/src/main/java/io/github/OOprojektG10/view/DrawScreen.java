@@ -84,7 +84,6 @@ public class DrawScreen {
 
     }
 
-
     public void drawPot(Batch batch, GameModel gm) {
         String text = "Pot: " + gm.getPot();
         assets.bigFont.draw(batch, text, 0f, 30f);

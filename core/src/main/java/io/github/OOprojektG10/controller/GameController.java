@@ -40,15 +40,8 @@ public class GameController implements GameObserver {
         this.callButton = new TextButton("Call", assets.skin);
         this.foldButton = new TextButton("Fold", assets.skin);
 
-        if (model.getCurrentBet() * 2 < model.getPlayers().get(0).get_chipCount()) {
-            this.raiseAmountSlider = new Slider(Math.max(model.getBigBlind()*2, model.getCurrentBet() * 2),
-                model.getPlayers().get(0).get_chipCount(),
-                10, false, assets.skin);
-        } else {
-            this.raiseAmountSlider = new Slider(0,
-                model.getPlayers().get(0).get_chipCount(),
-                10, false, assets.skin);
-        }
+        this.raiseAmountSlider = new Slider(0,0,1, false, assets.skin);
+        updateSlider();
 
 
         raiseButton.setPosition(200f, 10f);
@@ -76,6 +69,9 @@ public class GameController implements GameObserver {
         raiseButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
+                if (raiseButton.isDisabled()){
+                    return;
+                }
                 playerRaises(Math.round(raiseAmountSlider.getValue()));
             }
         });
@@ -94,6 +90,31 @@ public class GameController implements GameObserver {
             }
         });
 
+    }
+
+    //NY SLIDER GREJ
+    public void updateSlider(){
+        Player currUser = model.getPlayers().get(0);
+        boolean currTurn = currUser == getCurrentPlayer();
+
+        int minBet = Math.max(model.getBigBlind() * 2, model.getCurrentBet() * 2);
+        int maxBet = currUser.get_chipCount() + currUser.contribution;
+
+        //om du ej har råd att höja och
+        if (maxBet < minBet && maxBet > model.getCurrentBet()){
+            minBet = maxBet;
+        }
+
+        boolean canUserRaise = currTurn && maxBet > model.getCurrentBet();
+
+        if (canUserRaise){
+            raiseAmountSlider.setRange(minBet, maxBet);
+        }
+        else{
+            raiseAmountSlider.setRange(0, 0);
+        }
+        raiseAmountSlider.setDisabled(!canUserRaise);
+        raiseButton.setDisabled(!canUserRaise);
     }
 
     public void drawRaiseAmount(Batch batch) {
@@ -148,19 +169,11 @@ public class GameController implements GameObserver {
         if (model.getPlayers().get(0) != getCurrentPlayer()){
             return;}
         if (amount <= model.getCurrentBet()) {
-            throw new IllegalArgumentException(
-                "Raise must be greater than the current bet"
-            );
+            return;
         }
 
         bettingManager.act(player, Move.RAISE, amount);
 
-        if (model.getCurrentBet() * 2 < model.getPlayers().get(0).get_chipCount()) {
-            this.raiseAmountSlider.setRange(model.getCurrentBet() * 2,
-                model.getPlayers().get(0).get_chipCount());
-        } else {
-            this.raiseAmountSlider.setRange(0, 0);
-        }
 
         onGameUpdated(GameEvent.PLAYER_RAISED);
     }
