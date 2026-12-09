@@ -3,6 +3,7 @@ package io.github.OOprojektG10;
 import io.github.OOprojektG10.controller.GameController;
 import io.github.OOprojektG10.model.*;
 import com.badlogic.gdx.ApplicationAdapter;
+import io.github.OOprojektG10.model.botstates.Easy;
 import io.github.OOprojektG10.view.Assets;
 import io.github.OOprojektG10.view.DrawPanel;
 
@@ -14,12 +15,12 @@ import java.util.List;
 public class Main extends ApplicationAdapter {
     ArrayList<Player> players = new ArrayList<>(List.of(
         new Player(1000),
-        new Bot(1000),
-        new Bot(1000),
-        new Bot(1000),
-        new Bot(1000),
-        new Bot(1000),
-        new Bot(1000)
+        new Bot(1000, "e"),
+        new Bot(1000, "e"),
+        new Bot(1000, "e"),
+        new Bot(1000, "e"),
+        new Bot(1000, "e"),
+        new Bot(1000, "e")
         ));
 
     GameModel model = new GameModel(1000, new Deck(), players, 10);
