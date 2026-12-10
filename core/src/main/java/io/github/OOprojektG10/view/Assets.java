@@ -28,7 +28,7 @@ public class Assets {
     public BitmapFont smallFont = new BitmapFont();
     public Skin skin = new Skin(Gdx.files.internal("Skins/Vhs/vhs-ui.json"));
     public Texture turnCoin;
-
+    public Texture cheatSheet;
 
 
 
@@ -37,6 +37,7 @@ public class Assets {
         BigBlindCoin = loadTexture("Sprites/BigBlind.png");
         SmallBlindCoin = loadTexture("Sprites/SmallBlind.png");
         turnCoin = loadTexture("Sprites/turn_circle_white.png");
+        cheatSheet = loadTexture("poker_hands_8bit_hd.png");
 
         //turnCoin.getTextureData().setScale(0.5f);
         bigFont.getRegion().getTexture().setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
@@ -112,6 +113,8 @@ public class Assets {
     public TextureRegion getCard(String suit, int rank){
         return suits.get(suit)[rank - 2];
     }
+
+    public Texture getCheatSheet(){return cheatSheet;}
 
     public void dispose(){
         for (Texture texture: textureList){

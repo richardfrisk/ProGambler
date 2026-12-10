@@ -3,6 +3,7 @@ package io.github.OOprojektG10.controller;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Slider;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
@@ -23,6 +24,9 @@ public class GameController implements GameObserver {
     TextButton foldButton;
     TextButton allInButton;
 
+    TextButton cheatSheetButton;
+    Image cheatSheetImage;
+
     Slider raiseAmountSlider;
 
 
@@ -41,6 +45,10 @@ public class GameController implements GameObserver {
         this.callButton = new TextButton("Call", assets.skin);
         this.foldButton = new TextButton("Fold", assets.skin);
         this.allInButton = new TextButton("All in", assets.skin);
+
+        this.cheatSheetImage = new Image(assets.getCheatSheet());
+        this.cheatSheetButton = new TextButton("Cheat Sheet", assets.skin);
+
 
         this.raiseAmountSlider = new Slider(0,0,1, false, assets.skin);
         updateSlider();
@@ -61,6 +69,15 @@ public class GameController implements GameObserver {
         allInButton.setPosition(242f, 25f);
         allInButton.setTransform(true);
         allInButton.setScale(0.3f);
+
+        cheatSheetButton.setPosition(242f, 165);
+        cheatSheetButton.setTransform(true);
+        cheatSheetButton.setScale(0.3f);
+
+        cheatSheetImage.setPosition(260f, 90);
+        //bredd blir höjd x 0.869 (jag rita inte bilden så lite skumma förhållanden)
+        cheatSheetImage.setSize(58.223f, 70);
+        cheatSheetImage.setVisible(false);
 
         Slider.SliderStyle style = new Slider.SliderStyle(raiseAmountSlider.getStyle());
         style.background = assets.skin.newDrawable("progressbar", 0f, 0f, 0f, 0.5f);
@@ -88,7 +105,6 @@ public class GameController implements GameObserver {
                 playerCalls();
             }
         });
-
         foldButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
@@ -101,12 +117,22 @@ public class GameController implements GameObserver {
                 playerAllIn();
             }
         });
+        cheatSheetButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y){
+                cheatSheetMenu();
+            }
+        });
 
 
     }
 
+    public void cheatSheetMenu(){
+        cheatSheetImage.setVisible(!cheatSheetImage.isVisible());
+    }
 
-    //NY SLIDER GREJ
+
+
     public void updateSlider(){
         Player currUser = model.getPlayers().get(0);
         boolean currTurn = currUser == getCurrentPlayer();
@@ -255,5 +281,7 @@ public class GameController implements GameObserver {
         stage.addActor(foldButton);
         stage.addActor(raiseAmountSlider);
         stage.addActor(allInButton);
+        stage.addActor(cheatSheetButton);
+        stage.addActor(cheatSheetImage);
     }
 }
