@@ -17,10 +17,10 @@ public class Main extends ApplicationAdapter {
         new Player(1000),
         new Bot(1000, "e"),
         new Bot(1000, "e"),
-        new Bot(1000, "e"),
-        new Bot(1000, "e"),
-        new Bot(1000, "e"),
-        new Bot(1000, "e")
+        new Bot(1000, "m"),
+        new Bot(1000, "m"),
+        new Bot(1000, "h"),
+        new Bot(1000, "h")
         ));
 
     GameModel model = new GameModel(1000, new Deck(), players, 10);

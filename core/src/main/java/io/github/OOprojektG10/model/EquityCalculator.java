@@ -10,7 +10,7 @@ public class EquityCalculator {
 
     public static double estimate(Card[] hand, ArrayList<Card> board, int nrOfOpponentes, int simulations){
         HandEvaluator evaluator = new HandEvaluator();
-        List<Card> deck = new ArrayList<>(new Deck().getCardsRemaining());
+        List<Card> deck = new ArrayList<>(new Deck().getCards());
         deck.removeAll(Arrays.stream(hand).toList());
         deck.removeAll(board);
 
