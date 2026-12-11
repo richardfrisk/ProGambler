@@ -3,14 +3,12 @@ package io.github.OOprojektG10.model.botstates;
 import io.github.OOprojektG10.model.*;
 
 public class Hard implements botState {
-    GameModel model;
-    Bot bot;
-    public Hard(GameModel model, Bot bot){
-        this.model = model;
-        this.bot = bot;
+
+    public Hard(){
+
     }
     @Override
-    public BotAction decide(){
+    public BotAction decide(GameModel model, Bot bot){
         BotAction action;
         int simulations = 500;
         int toCall = model.getCurrentBet();
