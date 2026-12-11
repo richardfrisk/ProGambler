@@ -15,13 +15,13 @@ import java.util.List;
 /** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
 public class Main extends ApplicationAdapter {
     ArrayList<Player> players = new ArrayList<>(List.of(
-        new Player(1000),
+        new Human(1000),
         new Bot(1000, new Easy()),
         new Bot(1000, new Easy()),
-        new Bot(1000, new Advanced()),
-        new Bot(1000, new Advanced()),
-        new Bot(1000, new Advanced()),
-        new Bot(1000, new Advanced())
+        new Bot(1000, new Advanced(100, 1.8, 0.05)),
+        new Bot(1000, new Advanced(100, 1.8, 0.05)),
+        new Bot(1000, new Advanced(100, 1.8, 0.05)),
+        new Bot(1000, new Advanced(100, 1.8, 0.05))
         ));
 
     GameModel model = new GameModel(1000, new Deck(), players, 10);
