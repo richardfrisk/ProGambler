@@ -13,6 +13,7 @@ import io.github.OOprojektG10.model.GameModel;
 public class DrawPanel {
     private Assets assets;
     private drawGameScreen gameScreen;
+    private drawMainMenu mainMenu;
     private SpriteBatch spritebatch;
     private Stage stage;
     private GameModel dealer;
@@ -40,6 +41,7 @@ public class DrawPanel {
         assets.load();
 
         gameScreen = new drawGameScreen(assets);
+        mainMenu = new drawMainMenu();
     }
 
     public void resize(int width, int height) {
@@ -58,7 +60,8 @@ public class DrawPanel {
 
         tempController();
 
-        gameScreen.drawEverything(spritebatch, dealer);
+        //gameScreen.drawEverything(spritebatch, dealer);
+        mainMenu.drawEverything();
 
         spritebatch.end();
 
