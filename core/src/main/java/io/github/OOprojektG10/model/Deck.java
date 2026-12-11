@@ -44,4 +44,9 @@ public class Deck {
     public int getCardsRemaining() {
         return cards.size();
     }
+
+    public List<Card> getCards(){
+        return new ArrayList<Card>(cards);
+    }
 }
+
