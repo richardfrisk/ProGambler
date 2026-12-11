@@ -31,4 +31,14 @@ public class PayoutService {
         }
         return winningPlayer;
     }
+
+    public void payOut() {
+        if (gm.activePlayersCount(gm.getPlayers()) >= 1) {
+            ArrayList<Player> winners = getWinner(gm.getActivePlayers());
+            for (int i = 0; i < winners.size(); i++) {
+                winners.get(i).add_chips(gm.getPot()/winners.size());
+            }
+        }
+
+    }
 }

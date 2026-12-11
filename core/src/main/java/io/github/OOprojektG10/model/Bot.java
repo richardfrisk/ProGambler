@@ -1,6 +1,8 @@
 package io.github.OOprojektG10.model;
 
 import com.badlogic.gdx.Gdx;
+import io.github.OOprojektG10.model.gamemodelHelper.BettingManager;
+import io.github.OOprojektG10.model.gamemodelHelper.Score;
 import io.github.OOprojektG10.model.botstates.Hard;import io.github.OOprojektG10.model.gamemodelHelper.BettingManager;
 
 import java.util.concurrent.Executors;
@@ -24,10 +26,10 @@ public class Bot extends Player{
 
 
 
-    public void makeMove(GameModel model){
+    public void makeMove(GameModel gm, BettingManager bettingManager){
         MOVE_SCHEDULER.schedule(
-            () -> Gdx.app.postRunnable(() -> makeMoveAfterDelay(model)),
-            4000,
+            () -> Gdx.app.postRunnable(() -> makeMoveAfterDelay(gm, bettingManager)),
+            1000,
             TimeUnit.MILLISECONDS
         );
     }
