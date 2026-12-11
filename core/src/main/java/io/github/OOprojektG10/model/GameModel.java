@@ -14,8 +14,6 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
     private int contributions; //den mängd chips som läggs till i poten i slutet av rundan.
     private int currentBet;
     private int bigBlind;
-    private HandEvaluator handEval = new HandEvaluator();
-    private boolean botsRunning = false;
 
     // Helpers
     private PayoutService payoutService;
@@ -148,25 +146,9 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
         botRunner.playBots();
     }
 
-
-    private Boolean allPlayersHavePlayed(ArrayList<Player> ps){
-        for (Player p : ps){
-            if (p.get_stateString().equals("Unplayed")){
-                return false;
-            }
-        }
-        return true;
-    }
-
     private void EndGame(){
         //give pot the winning player. The only player left without the state "Fold" or "Busted" or with best hand
-        if (activePlayersCount(this.players) >= 1) {
-            ArrayList<Player> winners = payoutService.getWinner(getActivePlayers());
-            for (int i = 0; i < winners.size(); i++) {
-                winners.get(i).add_chips(pot/winners.size());
-            }
-        }
-
+        payoutService.payOut();
 
         setChipsOnTableToZero();
         river.clear();
@@ -285,5 +267,9 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
 
     public void setContributions(int contributions) {
         this.contributions = contributions;
+    }
+
+    public TablePositions getTablePostitions() {
+        return tPositions;
     }
 }

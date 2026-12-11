@@ -1,5 +1,8 @@
 package io.github.OOprojektG10.model;
 
+import io.github.OOprojektG10.model.gamemodelHelper.HandEvaluator;
+import io.github.OOprojektG10.model.gamemodelHelper.Score;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;

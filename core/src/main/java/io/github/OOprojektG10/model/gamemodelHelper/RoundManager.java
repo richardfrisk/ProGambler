@@ -11,7 +11,7 @@ public class RoundManager {
 
     public RoundManager(GameModel gm){
         this.gm = gm;
-        this.tablePositions = new TablePositions(this.gm);
+        this.tablePositions = gm.getTablePostitions();
     }
 
     public void startNewStreet() {
