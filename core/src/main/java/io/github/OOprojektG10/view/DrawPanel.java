@@ -38,7 +38,7 @@ public class DrawPanel {
         assets = new Assets();
         assets.load();
 
-        gameScreen = new drawGameScreen(assets, dealer);
+        gameScreen = new DrawGameScreen(assets, dealer);
         mainMenu = new drawMainMenu();
     }
 
