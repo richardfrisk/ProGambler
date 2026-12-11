@@ -7,13 +7,13 @@ import io.github.OOprojektG10.model.Player;
 
 import java.util.ArrayList;
 
-public class drawGameScreen {
+public class DrawGameScreen {
 
     ArrayList<float[]> positions = new ArrayList<>();
 
     private Assets assets;
 
-    public drawGameScreen(Assets assets){
+    public DrawGameScreen(Assets assets){
         positions.add(new float[]{125f, 15f});
         positions.add(new float[]{-10f, 85f});
         positions.add(new float[]{15f, 125f});
