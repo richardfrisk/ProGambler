@@ -124,7 +124,6 @@ public class GameController implements GameObserver {
             }
         });
 
-
     }
 
     public void cheatSheetMenu(){

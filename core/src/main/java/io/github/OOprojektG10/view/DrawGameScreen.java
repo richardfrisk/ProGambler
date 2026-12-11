@@ -157,4 +157,6 @@ public class drawGameScreen implements IScreen{
             assets.smallFont.draw(batch, text, positions.get(i)[0] + 10, positions.get(i)[1] + 10);
         }
     }
+
+
 }

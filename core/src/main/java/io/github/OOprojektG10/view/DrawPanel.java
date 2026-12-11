@@ -1,8 +1,6 @@
 package io.github.OOprojektG10.view;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.g2d.Batch;
-import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.ScreenUtils;
@@ -12,7 +10,7 @@ import io.github.OOprojektG10.model.GameModel;
 
 public class DrawPanel {
     private Assets assets;
-    private drawGameScreen gameScreen;
+    private DrawGameScreen gameScreen;
     private drawMainMenu mainMenu;
     private SpriteBatch spritebatch;
     private Stage stage;
