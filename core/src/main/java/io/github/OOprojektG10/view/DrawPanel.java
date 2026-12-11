@@ -7,11 +7,15 @@ import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import io.github.OOprojektG10.controller.GameController;
 import io.github.OOprojektG10.model.GameModel;
+import io.github.OOprojektG10.view.screens.DrawEndScreen;
+import io.github.OOprojektG10.view.screens.DrawGameScreen;
+import io.github.OOprojektG10.view.screens.DrawMainMenu;
 
 public class DrawPanel {
     private Assets assets;
-    private DrawGameScreen gameScreen;
-    private drawMainMenu mainMenu;
+
+    private IScreen screen;
+
     private SpriteBatch spritebatch;
     private Stage stage;
     private GameModel dealer;
@@ -38,8 +42,8 @@ public class DrawPanel {
         assets = new Assets();
         assets.load();
 
-        gameScreen = new DrawGameScreen(assets, dealer);
-        mainMenu = new drawMainMenu();
+        //gameScreen = new DrawGameScreen(assets, dealer);
+        screen = new DrawMainMenu();
     }
 
     public void resize(int width, int height) {
@@ -58,7 +62,7 @@ public class DrawPanel {
 
         tempController();
 
-        gameScreen.drawEverything(spritebatch);
+        screen.drawEverything(spritebatch);
         //mainMenu.drawEverything(spritebatch);
 
         spritebatch.end();
@@ -72,6 +76,10 @@ public class DrawPanel {
 
         controller.updateSlider();
         controller.drawRaiseAmount(spritebatch);
+    }
+
+    private void setScreen(IScreen screen) {
+        this.screen = screen;
     }
 
     public void dispose() {

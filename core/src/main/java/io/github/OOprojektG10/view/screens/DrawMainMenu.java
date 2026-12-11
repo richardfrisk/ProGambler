@@ -1,15 +1,16 @@
-package io.github.OOprojektG10.view;
+package io.github.OOprojektG10.view.screens;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
-import io.github.OOprojektG10.model.GameModel;
+import io.github.OOprojektG10.view.Assets;
+import io.github.OOprojektG10.view.IScreen;
 
-public class drawMainMenu implements IScreen{
+public class DrawMainMenu implements IScreen {
     Assets assets;
 
     ShapeRenderer shapeRenderer = new ShapeRenderer();
 
-    public drawMainMenu () {
+    public DrawMainMenu() {
         this.assets = assets;
     }
 

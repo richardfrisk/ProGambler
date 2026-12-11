@@ -4,14 +4,13 @@ import com.badlogic.gdx.Gdx;
 import io.github.OOprojektG10.model.gamemodelHelper.BettingManager;
 import io.github.OOprojektG10.model.gamemodelHelper.Score;
 //import io.github.OOprojektG10.model.botstates.Hard;
-import io.github.OOprojektG10.model.gamemodelHelper.BettingManager;
 
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
 public class Bot extends Player{
-    private final botState strategy;
+    private final BotState strategy;
     private static final ScheduledExecutorService MOVE_SCHEDULER =
         Executors.newSingleThreadScheduledExecutor(task -> {
             Thread thread = new Thread(task, "bot-move-scheduler");
@@ -20,7 +19,7 @@ public class Bot extends Player{
         });
 
     Score handScore;
-    public Bot(int _chip_count, botState strategy) {
+    public Bot(int _chip_count, BotState strategy) {
         super(_chip_count);
         this.strategy = strategy;
     }

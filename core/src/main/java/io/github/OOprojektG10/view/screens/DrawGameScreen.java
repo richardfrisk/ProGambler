@@ -1,13 +1,16 @@
-package io.github.OOprojektG10.view;
+package io.github.OOprojektG10.view.screens;
 
 import com.badlogic.gdx.graphics.g2d.*;
 import io.github.OOprojektG10.model.Card;
 import io.github.OOprojektG10.model.GameModel;
 import io.github.OOprojektG10.model.Player;
+import io.github.OOprojektG10.view.Assets;
+import io.github.OOprojektG10.view.DrawActions;
+import io.github.OOprojektG10.view.IScreen;
 
 import java.util.ArrayList;
 
-public class DrawGameScreen implements IScreen{
+public class DrawGameScreen implements IScreen {
 
     ArrayList<float[]> positions = new ArrayList<>();
 

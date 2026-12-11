@@ -2,9 +2,7 @@ package io.github.OOprojektG10.model.botstates;
 
 import io.github.OOprojektG10.model.*;
 
-import java.util.ArrayList;
-
-public class Easy implements botState {
+public class Easy implements BotState {
 
 
     public Easy(){

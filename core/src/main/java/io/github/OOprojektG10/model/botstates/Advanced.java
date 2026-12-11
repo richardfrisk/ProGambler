@@ -2,7 +2,7 @@ package io.github.OOprojektG10.model.botstates;
 
 import io.github.OOprojektG10.model.*;
 
-public class Advanced implements botState {
+public class Advanced implements BotState {
     int simulations;
     double aggression;
     double callBuffer;

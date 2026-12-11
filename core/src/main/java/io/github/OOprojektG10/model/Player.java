@@ -11,7 +11,7 @@ public class Player {
     //private static String[] moves = { "Fold", "Call", "Check", "Raise", "Out" }; Replaced with ENUM
     private Move last_move = null;
     private int lastActionAmount = 0;
-    private playerState state;
+    private PlayerState state;
 
     // Create the player with a hand and a starting chip count
     public Player(int _chip_count) {
@@ -24,7 +24,7 @@ public class Player {
         hand = new Card[]{c1, c2};
     }
 
-    public void set_state(playerState state){ this.state = state; }
+    public void set_state(PlayerState state){ this.state = state; }
     public String get_stateString() { return state.get_stateString(this); }
 
     public void set_last_move(Move move){ last_move = move; }

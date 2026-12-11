@@ -1,9 +1,9 @@
 package io.github.OOprojektG10.model.playerstates;
 
 import io.github.OOprojektG10.model.Player;
-import io.github.OOprojektG10.model.playerState;
+import io.github.OOprojektG10.model.PlayerState;
 
-public class Played implements playerState {
+public class Played implements PlayerState {
     @Override
     public String get_stateString(Player player) {
         return "Played";

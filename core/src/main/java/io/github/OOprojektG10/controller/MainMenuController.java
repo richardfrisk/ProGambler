@@ -1,19 +1,12 @@
 package io.github.OOprojektG10.controller;
 
-import com.badlogic.gdx.graphics.g2d.Batch;
-import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Slider;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
-import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
-import io.github.OOprojektG10.model.GameModel;
-import io.github.OOprojektG10.model.Move;
-import io.github.OOprojektG10.model.Player;
-import io.github.OOprojektG10.model.gamemodelHelper.BettingManager;
 import io.github.OOprojektG10.view.Assets;
 
-public class mainMenuController {
+public class MainMenuController {
     private Assets assets;
 
     TextButton raiseButton;
@@ -27,7 +20,7 @@ public class mainMenuController {
     Slider raiseAmountSlider;
 
 
-    public mainMenuController() {
+    public MainMenuController() {
 
 
         // model.addObserver(this); // Förutsätter att gamemodell implementerar addObserver

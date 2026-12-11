@@ -1,6 +1,6 @@
 package io.github.OOprojektG10.model;
 
-public interface playerState {
+public interface PlayerState {
     public String get_stateString(Player player);
 
     // changes the players state to folded so the model knows it isn't playing more
