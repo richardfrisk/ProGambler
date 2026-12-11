@@ -12,12 +12,15 @@ import io.github.OOprojektG10.model.GameModel;
 
 public class DrawPanel {
     private Assets assets;
-    private DrawScreen screen;
+    private drawGameScreen gameScreen;
     private SpriteBatch spritebatch;
     private Stage stage;
     private GameModel dealer;
     private GameController controller;
+
     private ViewFloats viewFloats;
+
+    private
 
     FitViewport viewport;
 
@@ -36,7 +39,7 @@ public class DrawPanel {
         assets = new Assets();
         assets.load();
 
-        screen = new DrawScreen(assets);
+        gameScreen = new drawGameScreen(assets);
     }
 
     public void resize(int width, int height) {
@@ -53,29 +56,21 @@ public class DrawPanel {
 
         spritebatch.begin();
 
-        screen.drawBackground(spritebatch, dealer);
-        screen.drawRiver(spritebatch, dealer.getRiver());
-        screen.drawHand(spritebatch, dealer);
-        screen.drawPlayers(spritebatch, dealer);
+        tempController();
 
-        screen.drawBalance(spritebatch, dealer);
-        screen.drawPot(spritebatch, dealer);
-        screen.drawCurrentBet(spritebatch, dealer);
-        screen.drawActions(spritebatch, dealer);
-
-        screen.drawBlinds(spritebatch, dealer);
-        screen.drawDebug(spritebatch, dealer);
-        screen.drawCurrPlayer(spritebatch, dealer);
-
-        controller.updateSlider();
-        controller.drawRaiseAmount(spritebatch);
-
+        gameScreen.drawEverything(spritebatch, dealer);
 
         spritebatch.end();
 
         stage.act(Gdx.graphics.getDeltaTime());
         stage.draw();
 
+    }
+
+    private void tempController() {
+
+        controller.updateSlider();
+        controller.drawRaiseAmount(spritebatch);
     }
 
     public void dispose() {

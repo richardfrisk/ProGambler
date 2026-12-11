@@ -41,7 +41,7 @@ public class BettingManager {
     }
 
     private void PlayerAllIn(Player p){
-        PlayerRaise(p.get_chipCount(), p);
+       PlayerRaise(p.get_chipCount(), p);
     }
 
     private void PlayerCheck(Player caller, int raiseTo, int amountToCall, Player p) {

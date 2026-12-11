@@ -7,21 +7,39 @@ import io.github.OOprojektG10.model.Player;
 
 import java.util.ArrayList;
 
-public class DrawScreen {
+public class drawGameScreen {
 
     ArrayList<float[]> positions = new ArrayList<>();
 
     private Assets assets;
 
-    public DrawScreen(Assets assets){
+    public drawGameScreen(Assets assets){
         positions.add(new float[]{125f, 15f});
         positions.add(new float[]{-10f, 85f});
         positions.add(new float[]{15f, 125f});
-        positions.add(new float[]{85f, 150f});
-        positions.add(new float[]{165f, 150f});
+        positions.add(new float[]{85f, 130f});
+        positions.add(new float[]{165f, 130f});
         positions.add(new float[]{230f, 125f});
         positions.add(new float[]{250f, 85f});
         this.assets = assets;
+    }
+
+    public void drawEverything(SpriteBatch spritebatch, GameModel dealer){
+
+        drawBackground(spritebatch, dealer);
+        drawRiver(spritebatch, dealer.getRiver());
+        drawHand(spritebatch, dealer);
+        drawPlayers(spritebatch, dealer);
+
+        drawBalance(spritebatch, dealer);
+        drawPot(spritebatch, dealer);
+        drawCurrentBet(spritebatch, dealer);
+        drawActions(spritebatch, dealer);
+
+        drawBlinds(spritebatch, dealer);
+        drawDebug(spritebatch, dealer);
+        drawCurrPlayer(spritebatch, dealer);
+
     }
 
     public void drawRiver(SpriteBatch batch, ArrayList<Card> cards) {
@@ -83,7 +101,6 @@ public class DrawScreen {
             positions.get(gm.getCurrentPlayer())[1], 28, 20);
 
     }
-
     public void drawPot(Batch batch, GameModel gm) {
         String text = "Pot: " + gm.getPot();
         assets.bigFont.draw(batch, text, 0f, 30f);
@@ -138,5 +155,6 @@ public class DrawScreen {
             assets.smallFont.draw(batch, text, positions.get(i)[0] + 10, positions.get(i)[1] + 10);
         }
     }
+
 
 }

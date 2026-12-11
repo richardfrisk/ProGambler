@@ -176,7 +176,9 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
         }
         resetLastActions();
         moveBlindCoin(); // flyttar blinds här istället
-        StartGame(new Deck());
+
+
+        //StartGame(new Deck());
     }
 
 
