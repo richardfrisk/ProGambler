@@ -7,13 +7,14 @@ import io.github.OOprojektG10.model.Player;
 
 import java.util.ArrayList;
 
-public class drawGameScreen {
+public class drawGameScreen implements IScreen{
 
     ArrayList<float[]> positions = new ArrayList<>();
 
     private Assets assets;
+    private GameModel dealer;
 
-    public drawGameScreen(Assets assets){
+    public drawGameScreen(Assets assets, GameModel gameModel){
         positions.add(new float[]{125f, 15f});
         positions.add(new float[]{-10f, 85f});
         positions.add(new float[]{15f, 125f});
@@ -22,9 +23,10 @@ public class drawGameScreen {
         positions.add(new float[]{230f, 125f});
         positions.add(new float[]{250f, 85f});
         this.assets = assets;
+        this.dealer = gameModel;
     }
 
-    public void drawEverything(SpriteBatch spritebatch, GameModel dealer){
+    public void drawEverything(SpriteBatch spritebatch){
 
         drawBackground(spritebatch, dealer);
         drawRiver(spritebatch, dealer.getRiver());
@@ -155,6 +157,4 @@ public class drawGameScreen {
             assets.smallFont.draw(batch, text, positions.get(i)[0] + 10, positions.get(i)[1] + 10);
         }
     }
-
-
 }

@@ -40,7 +40,7 @@ public class DrawPanel {
         assets = new Assets();
         assets.load();
 
-        gameScreen = new drawGameScreen(assets);
+        gameScreen = new drawGameScreen(assets, dealer);
         mainMenu = new drawMainMenu();
     }
 
@@ -60,8 +60,8 @@ public class DrawPanel {
 
         tempController();
 
-        //gameScreen.drawEverything(spritebatch, dealer);
-        mainMenu.drawEverything();
+        gameScreen.drawEverything(spritebatch);
+        //mainMenu.drawEverything(spritebatch);
 
         spritebatch.end();
 
