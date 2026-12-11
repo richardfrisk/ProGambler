@@ -3,11 +3,9 @@ package io.github.OOprojektG10;
 import io.github.OOprojektG10.controller.GameController;
 import io.github.OOprojektG10.model.*;
 import com.badlogic.gdx.ApplicationAdapter;
-import io.github.OOprojektG10.model.gamemodelHelper.BettingManager;
+import io.github.OOprojektG10.model.botstates.Advanced;import io.github.OOprojektG10.model.gamemodelHelper.BettingManager;
 import io.github.OOprojektG10.model.botstates.Easy;
-import io.github.OOprojektG10.model.botstates.Hard;
-import io.github.OOprojektG10.model.botstates.Medium;
-import io.github.OOprojektG10.view.Assets;
+import io.github.OOprojektG10.model.botstates.Advanced;
 import io.github.OOprojektG10.view.DrawPanel;
 
 import java.util.ArrayList;
@@ -20,10 +18,10 @@ public class Main extends ApplicationAdapter {
         new Player(1000),
         new Bot(1000, new Easy()),
         new Bot(1000, new Easy()),
-        new Bot(1000, new Medium()),
-        new Bot(1000, new Medium()),
-        new Bot(1000, new Hard()),
-        new Bot(1000, new Hard())
+        new Bot(1000, new Advanced()),
+        new Bot(1000, new Advanced()),
+        new Bot(1000, new Advanced()),
+        new Bot(1000, new Advanced())
         ));
 
     GameModel model = new GameModel(1000, new Deck(), players, 10);
