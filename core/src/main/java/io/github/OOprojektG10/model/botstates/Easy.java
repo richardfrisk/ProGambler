@@ -5,15 +5,13 @@ import io.github.OOprojektG10.model.*;
 import java.util.ArrayList;
 
 public class Easy implements botState {
-    GameModel model;
-    Bot bot;
-    public Easy(GameModel model, Bot bot){
-        this.model = model;
-        this.bot = bot;
+
+
+    public Easy(){
     }
 
     @Override
-    public BotAction decide() {
+    public BotAction decide(GameModel model, Bot bot) {
         BotAction action;
         int whatMove = (int)(Math.random()*3);
         int raiseTo = Math.max(model.getBigBlind()*2, model.getCurrentBet() * 2);

@@ -5,5 +5,5 @@ import java.util.ArrayList;
 public interface botState {
 
     // decides on a move for the bot depending on the dificulty
-    public BotAction decide ();
+    public BotAction decide (GameModel model, Bot bot);
 }
