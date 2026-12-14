@@ -1,190 +1,106 @@
-
 package io.github.OOprojektG10;
 
 import io.github.OOprojektG10.controller.GameController;
-import io.github.OOprojektG10.model.*;
+import io.github.OOprojektG10.model.Deck;
+import io.github.OOprojektG10.model.Difficulty;
+import io.github.OOprojektG10.model.GameModel;
+import io.github.OOprojektG10.model.Move;
+import io.github.OOprojektG10.model.Player;
 import io.github.OOprojektG10.model.gamemodelHelper.BettingManager;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
+import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class GameControllerIntegrationTest {
 
     @Test
-    void controllerAndRealModelCanCheck() {
+    void controllerAndBettingManagerCheckWhenNoChipsAreDue() {
+        TestGame game = createGame(0);
 
-        // Skapa riktiga spelare
-        ArrayList<Player> players = new ArrayList<>();
-        players.add(new Player(1000));
-        players.add(new Player(1000));
-        players.add(new Player(1000));
+        game.controller.playerCalls();
 
-        // Skapa den riktiga spelmodellen
-        GameModel model = new GameModel(
-            1000,
-            new Deck(),
-            players,
-            100
-        );
-
-        // Skapa den riktiga controllern
-        GameController controller = new GameController(model, new BettingManager(model));
-
-        // Spara vilken spelare som ska agera
-        Player currentPlayer =
-            model.getPlayers().get(model.getCurrentPlayer());
-
-        // Utför handlingen via controllern
-        controller.playerCalls();
-
-        // Kontrollera resultatet
-        assertEquals(
-            Move.CHECK,
-            currentPlayer.get_lastmove(),
-            "Spelaren skulle ha checkat"
-        );
-
-        assertEquals(
-            "Played",
-            currentPlayer.get_stateString(),
-            "Spelaren skulle ha fått state Played"
-        );
+        assertEquals(Move.CHECK, game.player.get_lastmove());
+        assertEquals("Played", game.player.get_stateString());
     }
-
 
     @Test
-    void controllerAndRealModelCanCall() {
+    void controllerAndBettingManagerCallForTheOutstandingAmount() {
+        TestGame game = createGame(100);
+        int chipsBefore = game.player.get_chipCount();
 
-        ArrayList<Player> players = new ArrayList<>();
-        players.add(new Player(1000));
-        players.add(new Player(1000));
-        players.add(new Player(1000));
+        game.controller.playerCalls();
 
-        GameModel model = new GameModel(
-            1000, new Deck(), players, 100
-        );
-
-        GameController controller = new GameController(model);
-
-        // Första handlingen startar blindshanteringen.
-        controller.playerCalls();
-
-        // Hämta nästa spelare som ska agera.
-        Player caller =
-            model.getPlayers().get(model.getCurrentPlayer());
-
-        // Spara spelarens chips och tidigare bidrag.
-        int chipsBefore = caller.get_chipCount();
-        int contributionBefore = caller.contribution;
-
-        // Beräkna hur mycket spelaren faktiskt behöver betala.
-        int amountToCall =
-            model.getCurrentBet() - contributionBefore;
-
-        // Spelaren synar via controllern.
-        controller.playerCalls();
-
-        // Kontrollera att rätt handling utfördes.
-        assertEquals(Move.CALL, caller.get_lastmove());
-        assertEquals("Played", caller.get_stateString());
-
-        // Spelarens totala bidrag ska motsvara currentBet.
-        assertEquals(model.getCurrentBet(), caller.contribution);
-
-        // Kontrollera att endast mellanskillnaden betalades.
-        assertEquals(
-            chipsBefore - amountToCall,
-            caller.get_chipCount()
-        );
+        assertEquals(Move.CALL, game.player.get_lastmove());
+        assertEquals(100, game.player.getLastActionAmount());
+        assertEquals(100, game.player.contribution);
+        assertEquals(chipsBefore - 100, game.player.get_chipCount());
     }
-
 
     @Test
-    void controllerAndRealModelCanRaise() {
+    void controllerAndBettingManagerRaiseToRequestedAmount() {
+        TestGame game = createGame(100);
+        int chipsBefore = game.player.get_chipCount();
 
-        ArrayList<Player> players = new ArrayList<>();
-        players.add(new Player(1000));
-        players.add(new Player(1000));
-        players.add(new Player(1000));
+        game.controller.playerRaises(200);
 
-        GameModel model = new GameModel(
-            1000, new Deck(), players, 100
-        );
-
-        GameController controller = new GameController(model);
-
-        // Första handlingen startar blindshanteringen.
-        controller.playerCalls();
-
-        // Hämta nästa spelare som ska agera.
-        Player raiser =
-            model.getPlayers().get(model.getCurrentPlayer());
-
-        int chipsBefore = raiser.get_chipCount();
-        int contributionBefore = raiser.contribution;
-
-        // Spelaren höjer till 200.
-        int raiseTo = 200;
-        int amountToRaise = raiseTo - contributionBefore;
-
-        controller.playerRaises(raiseTo);
-
-        // Kontrollera att spelaren verkligen höjde.
-        assertEquals(Move.RAISE, raiser.get_lastmove());
-        assertEquals("Played", raiser.get_stateString());
-
-        // Spelarens bidrag ska nu vara 200.
-        assertEquals(raiseTo, raiser.contribution);
-
-        // Kontrollera att rätt antal chips drogs.
-        assertEquals(
-            chipsBefore - amountToRaise,
-            raiser.get_chipCount()
-        );
-
-        // Kontrollera att modellens aktuella bet uppdaterades.
-        assertEquals(raiseTo, model.getCurrentBet());
+        assertEquals(Move.RAISE, game.player.get_lastmove());
+        assertEquals(200, game.player.getLastActionAmount());
+        assertEquals(200, game.player.contribution);
+        assertEquals(200, game.model.getCurrentBet());
+        assertEquals(chipsBefore - 200, game.player.get_chipCount());
     }
-
 
     @Test
-    void controllerAndRealModelCanFold() {
+    void controllerAndBettingManagerFoldWithoutChangingChips() {
+        TestGame game = createGame(100);
+        int chipsBefore = game.player.get_chipCount();
+        int contributionBefore = game.player.contribution;
 
-        ArrayList<Player> players = new ArrayList<>();
-        players.add(new Player(1000));
-        players.add(new Player(1000));
-        players.add(new Player(1000));
+        game.controller.playerFolds();
 
-        GameModel model = new GameModel(
-            1000, new Deck(), players, 100
-        );
-
-        GameController controller = new GameController(model);
-
-        // Första handlingen startar blindshanteringen.
-        controller.playerCalls();
-
-        // Hämta nästa spelare som ska agera.
-        Player folder =
-            model.getPlayers().get(model.getCurrentPlayer());
-
-        int chipsBefore = folder.get_chipCount();
-        int contributionBefore = folder.contribution;
-
-        // Spelaren foldar via controllern.
-        controller.playerFolds();
-
-        // Kontrollera att spelaren foldade.
-        assertEquals(Move.FOLD, folder.get_lastmove());
-        assertEquals("Folded", folder.get_stateString());
-
-        // Fold ska inte dra några ytterligare chips.
-        assertEquals(chipsBefore, folder.get_chipCount());
-
-        // Spelarens tidigare bidrag ska vara oförändrat.
-        assertEquals(contributionBefore, folder.contribution);
+        assertEquals(Move.FOLD, game.player.get_lastmove());
+        assertEquals("Folded", game.player.get_stateString());
+        assertEquals(chipsBefore, game.player.get_chipCount());
+        assertEquals(contributionBefore, game.player.contribution);
     }
 
+    private TestGame createGame(int currentBet) {
+        GameModel model = new StableGameModel();
+        Player player = model.getPlayers().get(0);
+        player.contribution = 0;
+        model.setCurrentBet(currentBet);
+        BettingManager bettingManager = new BettingManager(model);
+
+        return new TestGame(model, player, new GameController(model, bettingManager));
+    }
+
+    private static class StableGameModel extends GameModel {
+        StableGameModel() {
+            super(1000, new Deck(), new ArrayList<>(List.of(Difficulty.Easy)), 100);
+            getTablePostitions().setCurrentPlayer(0);
+        }
+
+        @Override
+        public void advancePlayer() {
+        }
+
+        @Override
+        public void handleActed() {
+        }
+    }
+
+    private static class TestGame {
+        private final GameModel model;
+        private final Player player;
+        private final GameController controller;
+
+        TestGame(GameModel model, Player player, GameController controller) {
+            this.model = model;
+            this.player = player;
+            this.controller = controller;
+        }
+    }
 }

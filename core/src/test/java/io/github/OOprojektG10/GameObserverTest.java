@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class GameObserverTest {
 
     @Test
-    void testObserverReceivesEvent() {
+    void observerReceivesPublishedEvent() {
         GameEvent[] receivedEvent = new GameEvent[1];
 
         GameObserver observer =
