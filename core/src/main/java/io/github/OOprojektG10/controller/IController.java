@@ -6,4 +6,6 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 public interface IController {
     public void addButtonsTo(Stage stage);
     public void update(Batch batch);
+
+    void create();
 }

@@ -9,6 +9,8 @@ import io.github.OOprojektG10.controller.GameController;
 import io.github.OOprojektG10.controller.IController;
 import io.github.OOprojektG10.controller.MainMenuController;
 import io.github.OOprojektG10.model.GameModel;
+import io.github.OOprojektG10.model.gamemodelHelper.BettingManager;
+import io.github.OOprojektG10.view.screens.DrawGameScreen;
 import io.github.OOprojektG10.view.screens.DrawMainMenu;
 
 public class DrawPanel {
@@ -16,6 +18,7 @@ public class DrawPanel {
 
     private IScreen screen;
     private IController controller;
+    Runnable onStart;
 
     private SpriteBatch spritebatch;
     private Stage stage;
@@ -25,16 +28,15 @@ public class DrawPanel {
     private FitViewport viewport;
 
 
-    public DrawPanel(GameModel model, GameController controller) {
-        this.dealer = model;
-        this.controller = controller;
+    public DrawPanel(Runnable onStart) {
+        this.onStart = onStart;
         //dealer.testView();
     }
     public void create() {
         spritebatch = new SpriteBatch();
         viewport = new FitViewport(ViewFloats.screenWidth, ViewFloats.screenHeight);
         stage = new Stage(viewport);
-        changeScreenButtonsTo(new MainMenuController());
+        changeScreenButtonsTo(new MainMenuController(onStart));
         Gdx.input.setInputProcessor(stage);
         assets = new Assets();
         assets.load();
@@ -86,5 +88,14 @@ public class DrawPanel {
         stage.dispose();
 
 
+    }
+
+    public void startGame(GameModel gm) {
+        this.dealer = gm;
+        GameController gameController = new GameController(dealer, new BettingManager(dealer));
+        gameController.create();
+
+        setScreen(new DrawGameScreen(assets, dealer));
+        changeScreenButtonsTo(gameController);
     }
 }

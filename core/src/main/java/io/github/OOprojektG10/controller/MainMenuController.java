@@ -16,8 +16,11 @@ public class MainMenuController implements IController{
 
     TextButton startGameButton;
 
+    Runnable onStart;
 
-    public MainMenuController() {
+
+    public MainMenuController(Runnable onStart) {
+        this.onStart = onStart;
         create();
     }
 
@@ -35,7 +38,7 @@ public class MainMenuController implements IController{
         startGameButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-
+                onStart.run();
             }
         });
 
