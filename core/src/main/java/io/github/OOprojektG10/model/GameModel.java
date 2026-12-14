@@ -24,15 +24,19 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
     private ArrayList<Card> river = new ArrayList<>();
     private Deck deck;
 
-    private ArrayList<Player> players; //= new ArrayList<Player>();
+    private ArrayList<Player> players = new ArrayList<Player>();
 
-    public GameModel(int Starting_Chips, Deck deck, ArrayList<Player> players, int initialBlind){
+    public GameModel(int Starting_Chips, Deck deck,ArrayList<Difficulty> difficulties , int initialBlind){
         setChipsOnTableToZero();
         this.bigBlind = initialBlind;
          // För att fixa bugg med index som tex -2
 
         this.deck = deck;
-        this.players = players;
+        this.players.add(new Human(1000));
+        for (int i = 0; i < difficulties.size(); i++) {
+            Bot bot = BotFactory.createBot(1000, difficulties.get(i));
+            this.players.add(bot);
+        }
 
         this.tPositions = new TablePositions(this);
         this.payoutService = new PayoutService(this);

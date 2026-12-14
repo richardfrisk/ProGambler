@@ -24,17 +24,11 @@ public class Main extends ApplicationAdapter {
     }
 
     public void startGame() {
-        ArrayList<Player> players = new ArrayList<>(List.of(
-            new Human(1000),
-            new Bot(1000, new Easy()),
-            new Bot(1000, new Easy()),
-            new Bot(1000, new Advanced(100, 1.8, 0.05)),
-            new Bot(1000, new Advanced(100, 1.8, 0.05)),
-            new Bot(1000, new Advanced(100, 1.8, 0.05)),
-            new Bot(1000, new Advanced(100, 1.8, 0.05))
+        ArrayList<Difficulty> dif = new ArrayList<>(List.of(
+            Difficulty.Easy, Difficulty.Easy, Difficulty.Medium, Difficulty.Medium, Difficulty.Hard, Difficulty.Expert
         ));
 
-        GameModel model = new GameModel(1000, new Deck(), players, 10);
+        GameModel model = new GameModel(1000, new Deck(), dif, 10);
         BettingManager bMan = new BettingManager(model);
         draw.startGame(model);
     }

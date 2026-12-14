@@ -6,7 +6,7 @@ import io.github.OOprojektG10.model.botstates.Easy;
 public class BotFactory {
     public BotFactory(){}
 
-    public Bot createBot(int chipCount, Difficulty dif){
+    public static Bot createBot(int chipCount, Difficulty dif){
         Bot bot;
         switch (dif){
             case Easy:
