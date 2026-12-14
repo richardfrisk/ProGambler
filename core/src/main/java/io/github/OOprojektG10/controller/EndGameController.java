@@ -14,8 +14,11 @@ public class EndGameController implements IController{
 
     TextButton endGameButton;
 
+    Runnable onStart;
 
-    public EndGameController() {
+
+    public EndGameController(Runnable onStart) {
+        this.onStart = onStart;
         create();
     }
 
@@ -28,11 +31,12 @@ public class EndGameController implements IController{
         endGameButton.setScale(0.4f);
         endGameButton.setPosition(
             (ViewFloats.screenWidth - endGameButton.getWidth() * endGameButton.getScaleX()) / 2,
-            ViewFloats.screenHeight - 30);
+            ViewFloats.screenHeight - 120);
 
         endGameButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
+                onStart.run();
             }
         });
 

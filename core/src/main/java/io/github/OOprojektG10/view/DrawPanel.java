@@ -5,6 +5,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
+import io.github.OOprojektG10.controller.EndGameController;
 import io.github.OOprojektG10.controller.GameController;
 import io.github.OOprojektG10.controller.IController;
 import io.github.OOprojektG10.controller.MainMenuController;
@@ -56,6 +57,10 @@ public class DrawPanel {
         ScreenUtils.clear(0, 0, 0, 1);
         viewport.apply();
         spritebatch.setProjectionMatrix(viewport.getCamera().combined);
+
+        if (dealer != null && dealer.isGameOver() && !(controller instanceof EndGameController)){
+            changeScreenButtonsTo(new EndGameController(onStart));
+        }
 
         spritebatch.begin();
 
