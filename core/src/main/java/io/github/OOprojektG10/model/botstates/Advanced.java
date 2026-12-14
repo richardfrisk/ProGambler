@@ -18,10 +18,16 @@ public class Advanced implements BotState {
         int potOds = toCall / (model.getPot()+ model.getContributions() + toCall);
         double equity = EquityCalculator.estimate(bot.get_hand(), model.getRiver(), model.getActivePlayers().size()-1,simulations );
         double fairShare = 1.0 / (model.getActivePlayers().size());
-        if(equity> fairShare*aggression){
+        if(equity> fairShare*aggression && bot.get_chipCount()>= 2*toCall){
             action = new BotAction(Move.RAISE, 2*toCall);
         } else if (equity > potOds+callBuffer || toCall == 0) {
-            action = new BotAction(Move.CALL, toCall);
+            if(bot.get_chipCount()>= toCall){
+                action = new BotAction(Move.CALL, toCall);
+            }
+            else{
+                action = new BotAction(Move.FOLD, 0);
+            }
+
         }
         else {
             action = new BotAction(Move.FOLD, 0);
