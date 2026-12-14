@@ -1,147 +1,126 @@
-
 package io.github.OOprojektG10;
 
 import io.github.OOprojektG10.controller.GameController;
-import io.github.OOprojektG10.model.*;
-import io.github.OOprojektG10.model.playerstates.Played;
-import io.github.OOprojektG10.model.playerstates.Folded;
+import io.github.OOprojektG10.model.Difficulty;
+import io.github.OOprojektG10.model.Deck;
+import io.github.OOprojektG10.model.GameModel;
+import io.github.OOprojektG10.model.Move;
+import io.github.OOprojektG10.model.Player;
+import io.github.OOprojektG10.model.gamemodelHelper.BettingManager;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
+import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 
 class GameControllerTest {
 
-    // Skapar ett enkelt testspel med en spelare.
-    private FakeGameModel createModel(int currentBet) {
-        ArrayList<Player> players = new ArrayList<>();
-        players.add(new Player(1000));
+    @Test
+    void playerCallsChecksWhenContributionMatchesCurrentBet() {
+        ControllerFixture fixture = createFixture(0);
 
-        return new FakeGameModel(players, currentBet);
+        fixture.controller.playerCalls();
+
+        assertSame(fixture.player, fixture.bettingManager.actedPlayer);
+        assertEquals(Move.CHECK, fixture.bettingManager.action);
+        assertEquals(0, fixture.bettingManager.amount);
     }
 
     @Test
-    void playerChecksWhenThereIsNothingToCall() {
-        FakeGameModel model = createModel(0);
-        GameController controller = new GameController(model);
+    void playerCallsCallsWhenThereIsAnOutstandingBet() {
+        ControllerFixture fixture = createFixture(50);
 
-        Player player = model.getPlayers().get(0);
+        fixture.controller.playerCalls();
 
-        controller.playerCalls();
-
-        assertEquals(Move.CHECK, model.lastAction);
-        assertEquals("Played", player.get_stateString());
-        assertEquals(Move.CHECK, player.get_lastmove());
+        assertSame(fixture.player, fixture.bettingManager.actedPlayer);
+        assertEquals(Move.CALL, fixture.bettingManager.action);
+        assertEquals(0, fixture.bettingManager.amount);
     }
 
     @Test
-    void playerCallsWhenThereIsAnOutstandingBet() {
-        FakeGameModel model = createModel(50);
-        GameController controller = new GameController(model);
+    void playerRaisesToRequestedAmount() {
+        ControllerFixture fixture = createFixture(50);
 
-        Player player = model.getPlayers().get(0);
+        fixture.controller.playerRaises(100);
 
-        controller.playerCalls();
-
-        assertEquals(Move.CALL, model.lastAction);
-        assertEquals("Played", player.get_stateString());
-        assertEquals(Move.CALL, player.get_lastmove());
+        assertSame(fixture.player, fixture.bettingManager.actedPlayer);
+        assertEquals(Move.RAISE, fixture.bettingManager.action);
+        assertEquals(100, fixture.bettingManager.amount);
     }
 
     @Test
-    void playerRaisesToNewBet() {
-        FakeGameModel model = createModel(50);
-        GameController controller = new GameController(model);
+    void playerCannotRaiseToOrBelowCurrentBet() {
+        ControllerFixture fixture = createFixture(50);
 
-        Player player = model.getPlayers().get(0);
+        fixture.controller.playerRaises(50);
 
-        controller.playerRaises(100);
-
-        assertEquals(Move.RAISE, model.lastAction);
-        assertEquals(100, model.lastAmount);
-        assertEquals("Played", player.get_stateString());
-        assertEquals(Move.RAISE, player.get_lastmove());
+        assertNull(fixture.bettingManager.actedPlayer);
     }
 
     @Test
-    void playerFolds() {
-        FakeGameModel model = createModel(50);
-        GameController controller = new GameController(model);
+    void playerFoldsThroughBettingManager() {
+        ControllerFixture fixture = createFixture(50);
 
-        Player player = model.getPlayers().get(0);
+        fixture.controller.playerFolds();
 
-        controller.playerFolds();
-
-        assertEquals(Move.FOLD, model.lastAction);
-        assertEquals("Folded", player.get_stateString());
-        assertEquals(Move.FOLD, player.get_lastmove());
+        assertSame(fixture.player, fixture.bettingManager.actedPlayer);
+        assertEquals(Move.FOLD, fixture.bettingManager.action);
+        assertEquals(0, fixture.bettingManager.amount);
     }
 
-    @Test
-    void playerCannotRaiseBelowOrEqualToCurrentBet() {
-        FakeGameModel model = createModel(50);
-        GameController controller = new GameController(model);
-
-        assertThrows(
-            IllegalArgumentException.class,
-            () -> controller.playerRaises(50)
+    private ControllerFixture createFixture(int currentBet) {
+        GameModel model = new GameModel(
+            1000,
+            new Deck(),
+            new ArrayList<>(List.of(Difficulty.Easy)),
+            100
         );
+        Player player = model.getPlayers().get(0);
+        model.getTablePostitions().setCurrentPlayer(0);
+        player.contribution = 0;
+        model.setCurrentBet(currentBet);
 
-        assertNull(model.lastAction);
+        RecordingBettingManager bettingManager = new RecordingBettingManager(model);
+        return new ControllerFixture(
+            player,
+            bettingManager,
+            new GameController(model, bettingManager)
+        );
     }
 
-    // Testmodell som registrerar vilken handling controllern skickar.
-    private static class FakeGameModel extends GameModel {
+    private static class RecordingBettingManager extends BettingManager {
+        private Player actedPlayer;
+        private Move action;
+        private int amount;
 
-        private final ArrayList<Player> testPlayers;
-        private final int testCurrentBet;
-
-        private Move lastAction;
-        private int lastAmount;
-
-        FakeGameModel(ArrayList<Player> players, int currentBet) {
-            super(1000, new Deck(), players, 100);
-            this.testPlayers = players;
-            this.testCurrentBet = currentBet;
-        }
-
-        @Override
-        public ArrayList<Player> getPlayers() {
-            return testPlayers;
-        }
-
-        @Override
-        public int getCurrentPlayer() {
-            return 0;
-        }
-
-        @Override
-        public int getCurrentBet() {
-            return testCurrentBet;
+        RecordingBettingManager(GameModel model) {
+            super(model);
         }
 
         @Override
         public void act(Player player, Move action, int amount) {
-            lastAction = action;
-            lastAmount = amount;
+            this.actedPlayer = player;
+            this.action = action;
+            this.amount = amount;
+        }
+    }
 
-            player.set_last_move(action);
+    private static class ControllerFixture {
+        private final Player player;
+        private final RecordingBettingManager bettingManager;
+        private final GameController controller;
 
-            switch (action) {
-                case CHECK:
-                case CALL:
-                case RAISE:
-                    player.set_state(new Played());
-                    break;
-
-                case FOLD:
-                    player.set_state(new Folded());
-                    break;
-
-                default:
-                    throw new IllegalArgumentException("Unexpected action");
-            }
+        ControllerFixture(
+            Player player,
+            RecordingBettingManager bettingManager,
+            GameController controller
+        ) {
+            this.player = player;
+            this.bettingManager = bettingManager;
+            this.controller = controller;
         }
     }
 }
