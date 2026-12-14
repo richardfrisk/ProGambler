@@ -13,7 +13,7 @@ import io.github.OOprojektG10.model.Player;
 import io.github.OOprojektG10.model.gamemodelHelper.BettingManager;
 import io.github.OOprojektG10.view.Assets;
 
-public class GameController implements GameObserver {
+public class GameController implements IController {
 
     private final GameModel model;
     private final BettingManager bettingManager;
@@ -196,7 +196,7 @@ public class GameController implements GameObserver {
 
         bettingManager.act(player, action, 0);
 
-        onGameUpdated(GameEvent.PLAYER_CALLED);
+        //onGameUpdated(GameEvent.PLAYER_CALLED);
     }
 
     public void playerRaises(int amount) {
@@ -214,7 +214,7 @@ public class GameController implements GameObserver {
         bettingManager.act(player, Move.RAISE, amount);
 
 
-        onGameUpdated(GameEvent.PLAYER_RAISED);
+        //onGameUpdated(GameEvent.PLAYER_RAISED);
     }
 
     public void playerAllIn(){
@@ -227,7 +227,7 @@ public class GameController implements GameObserver {
             return;}
 
         bettingManager.act(player, Move.ALLIN, 0);
-        onGameUpdated(GameEvent.PLAYER_ALLIN);
+        //onGameUpdated(GameEvent.PLAYER_ALLIN);
     }
 
     public void playerFolds() {
@@ -240,10 +240,10 @@ public class GameController implements GameObserver {
             return;}
         bettingManager.act(player, Move.FOLD, 0);
 
-        onGameUpdated(GameEvent.PLAYER_FOLDED);
+        //onGameUpdated(GameEvent.PLAYER_FOLDED);
     }
 
-
+/*
     @Override      // DENNA SWITCH SATSEN SKA UPPDATERA GAMEVIEW SENARE ÄR TANKEN
     public void onGameUpdated(GameEvent event) {
         switch (event){
@@ -274,6 +274,8 @@ public class GameController implements GameObserver {
 
     }
 
+ */
+    @Override
     public void addButtonsTo(Stage stage) {
         stage.addActor(raiseButton);
         stage.addActor(callButton);
@@ -282,5 +284,11 @@ public class GameController implements GameObserver {
         stage.addActor(allInButton);
         stage.addActor(cheatSheetButton);
         stage.addActor(cheatSheetImage);
+    }
+
+    @Override
+    public void update(Batch batch){
+        updateSlider();
+        drawRaiseAmount(batch);
     }
 }

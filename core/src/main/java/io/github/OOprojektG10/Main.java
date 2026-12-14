@@ -35,6 +35,10 @@ public class Main extends ApplicationAdapter {
         draw.create();
     }
 
+    public void startGame() {
+
+    }
+
     public void resize(int width, int height) {
         draw.resize(width, height);
     }

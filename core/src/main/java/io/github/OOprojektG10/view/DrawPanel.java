@@ -6,26 +6,23 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import io.github.OOprojektG10.controller.GameController;
+import io.github.OOprojektG10.controller.IController;
+import io.github.OOprojektG10.controller.MainMenuController;
 import io.github.OOprojektG10.model.GameModel;
-import io.github.OOprojektG10.view.screens.DrawEndScreen;
-import io.github.OOprojektG10.view.screens.DrawGameScreen;
 import io.github.OOprojektG10.view.screens.DrawMainMenu;
 
 public class DrawPanel {
     private Assets assets;
 
     private IScreen screen;
+    private IController controller;
 
     private SpriteBatch spritebatch;
     private Stage stage;
     private GameModel dealer;
-    private GameController controller;
+    //private GameController gameController;
 
-    private ViewFloats viewFloats;
-
-    private
-
-    FitViewport viewport;
+    private FitViewport viewport;
 
 
     public DrawPanel(GameModel model, GameController controller) {
@@ -35,9 +32,9 @@ public class DrawPanel {
     }
     public void create() {
         spritebatch = new SpriteBatch();
-        viewport = new FitViewport(320f, 180f);
+        viewport = new FitViewport(ViewFloats.screenWidth, ViewFloats.screenHeight);
         stage = new Stage(viewport);
-        controller.addButtonsTo(stage);
+        changeScreenButtonsTo(new MainMenuController());
         Gdx.input.setInputProcessor(stage);
         assets = new Assets();
         assets.load();
@@ -60,7 +57,7 @@ public class DrawPanel {
 
         spritebatch.begin();
 
-        tempController();
+        controller.update(spritebatch);
 
         screen.drawEverything(spritebatch);
         //mainMenu.drawEverything(spritebatch);
@@ -72,10 +69,10 @@ public class DrawPanel {
 
     }
 
-    private void tempController() {
-
-        controller.updateSlider();
-        controller.drawRaiseAmount(spritebatch);
+    public void changeScreenButtonsTo(IController controller){
+        this.controller = controller;
+        stage.clear();
+        controller.addButtonsTo(stage);
     }
 
     private void setScreen(IScreen screen) {
