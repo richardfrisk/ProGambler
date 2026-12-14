@@ -1,5 +1,6 @@
 package io.github.OOprojektG10.view.screens;
 
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.*;
 import io.github.OOprojektG10.model.Card;
 import io.github.OOprojektG10.model.GameModel;
@@ -7,6 +8,7 @@ import io.github.OOprojektG10.model.Player;
 import io.github.OOprojektG10.view.Assets;
 import io.github.OOprojektG10.view.DrawActions;
 import io.github.OOprojektG10.view.IScreen;
+import io.github.OOprojektG10.view.ViewFloats;
 
 import java.util.ArrayList;
 
@@ -44,9 +46,16 @@ public class DrawGameScreen implements IScreen {
         drawBlinds(spritebatch, dealer);
         drawDebug(spritebatch, dealer);
         drawCurrPlayer(spritebatch, dealer);
+        drawEndScreen(spritebatch);
+
 
     }
 
+    public void drawEndScreen(SpriteBatch batch){
+        if (dealer.isGameOver()){
+            batch.draw(assets.getEndGameScreen(), 80, 50);
+        }
+    }
     public void drawRiver(SpriteBatch batch, ArrayList<Card> cards) {
 
         float startX = 100f;

@@ -14,6 +14,7 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
     private int contributions; //den mängd chips som läggs till i poten i slutet av rundan.
     private int currentBet;
     private int bigBlind;
+    private boolean gameOver;
 
     // Helpers
     private PayoutService payoutService;
@@ -30,6 +31,8 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
         setChipsOnTableToZero();
         this.bigBlind = initialBlind;
          // För att fixa bugg med index som tex -2
+
+        this.gameOver = false;
 
         this.deck = deck;
         this.players.add(new Human(1000));
@@ -150,9 +153,31 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
         botRunner.playBots();
     }
 
+    public boolean isGameOver(){
+        return gameOver;
+    }
+
+    private boolean checkGameOver(){
+
+        if (getPlayers().get(0).get_chipCount() == 0){
+            return true;
+        }
+        int playersWithChips = 0;
+        for (Player p: getPlayers()){
+            if (p.get_chipCount() > 0){
+                playersWithChips ++;
+            }
+        }
+        return playersWithChips <= 1;
+    }
+
     private void EndGame(){
         //give pot the winning player. The only player left without the state "Fold" or "Busted" or with best hand
         payoutService.payOut();
+        gameOver = checkGameOver();
+        if (gameOver){
+            return;
+        }
 
         setChipsOnTableToZero();
         river.clear();

@@ -13,9 +13,10 @@ public class DrawMainMenu implements IScreen {
 
     public DrawMainMenu() {
         this.assets = assets;
-    }
 
+    }
     public void drawEverything(SpriteBatch spriteBatch){
+
         drawBackground();
     }
 
