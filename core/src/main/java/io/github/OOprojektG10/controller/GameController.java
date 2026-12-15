@@ -115,6 +115,9 @@ public class GameController implements IController {
         allInButton.addListener(new ClickListener() {
             @Override
                 public void clicked(InputEvent event, float x, float y){
+                if (allInButton.isDisabled()){
+                    return;
+                }
                 playerAllIn();
             }
         });
@@ -155,6 +158,7 @@ public class GameController implements IController {
         }
         raiseAmountSlider.setDisabled(!canUserRaise);
         raiseButton.setDisabled(!canUserRaise);
+        allInButton.setDisabled(!canUserRaise);
     }
 
     public void drawRaiseAmount(Batch batch) {
