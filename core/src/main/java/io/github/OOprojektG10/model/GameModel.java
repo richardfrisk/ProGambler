@@ -30,14 +30,13 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
     public GameModel(int Starting_Chips, Deck deck,ArrayList<Difficulty> difficulties , int initialBlind){
         setChipsOnTableToZero();
         this.bigBlind = initialBlind;
-         // För att fixa bugg med index som tex -2
 
         this.gameOver = false;
 
         this.deck = deck;
         this.players.add(new Human(1000));
-        for (int i = 0; i < difficulties.size(); i++) {
-            Bot bot = BotFactory.createBot(1000, difficulties.get(i));
+        for (Difficulty difficulty : difficulties) {
+            Bot bot = BotFactory.createBot(1000, difficulty);
             this.players.add(bot);
         }
 

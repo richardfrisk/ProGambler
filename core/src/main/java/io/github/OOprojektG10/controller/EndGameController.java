@@ -16,6 +16,7 @@ public class EndGameController implements IController{
 
     Runnable onStart;
 
+    String difficulty;
 
     public EndGameController(Runnable onStart) {
         this.onStart = onStart;
@@ -50,6 +51,18 @@ public class EndGameController implements IController{
     public void update(Batch batch){
 
     }
+
+    @Override
+    public String getDifficulty() {
+        return difficulty;
+    }
+
+    @Override
+    public void setDifficulty(String difficulty) {
+        this.difficulty = difficulty;
+    }
+
+
 }
 
 

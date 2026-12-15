@@ -17,6 +17,7 @@ import java.util.List;
 /** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
 public class Main extends ApplicationAdapter {
     DrawPanel draw = new DrawPanel(this::startGame);
+    ArrayList<Difficulty> dif;
 
     @Override
     public void create() {
@@ -24,10 +25,7 @@ public class Main extends ApplicationAdapter {
     }
 
     public void startGame() {
-        ArrayList<Difficulty> dif = new ArrayList<>(List.of(
-            Difficulty.Easy, Difficulty.Easy, Difficulty.Medium, Difficulty.Medium, Difficulty.Hard, Difficulty.Expert
-        ));
-
+        createBotList();
         GameModel model = new GameModel(1000, new Deck(), dif, 10);
         BettingManager bMan = new BettingManager(model);
         draw.startGame(model);
@@ -43,4 +41,23 @@ public class Main extends ApplicationAdapter {
     @Override
     public void dispose() {draw.dispose();}
 
+    private void createBotList() {
+        switch (draw.getDifficulty()) {
+            case "Easy" -> {
+                dif = new ArrayList<>(List.of(
+                    Difficulty.Easy, Difficulty.Easy, Difficulty.Easy, Difficulty.Easy, Difficulty.Easy, Difficulty.Easy
+                ));
+            }
+            case "Medium" -> {
+                dif = new ArrayList<>(List.of(
+                    Difficulty.Easy, Difficulty.Easy, Difficulty.Medium, Difficulty.Medium, Difficulty.Hard, Difficulty.Hard
+                ));
+            }
+            case "Hard" -> {
+                dif = new ArrayList<>(List.of(
+                    Difficulty.Medium, Difficulty.Hard, Difficulty.Hard, Difficulty.Hard, Difficulty.Expert, Difficulty.Expert
+                ));
+            }
+        }
+    }
 }

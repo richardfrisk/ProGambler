@@ -17,11 +17,13 @@ public class MainMenuController implements IController{
     ButtonGroup<CheckBox> difficultyButtons;
 
     Runnable onStart;
+    String difficulty;
 
 
     public MainMenuController(Runnable onStart) {
         this.onStart = onStart;
         create();
+        setDifficulty(getDifficulty());
     }
 
     public void create() {
@@ -50,7 +52,7 @@ public class MainMenuController implements IController{
         initializeRadioButtons();
         difficultyButtons.setMaxCheckCount(1);
         difficultyButtons.setMinCheckCount(1); // Keep one option selected
-        //difficultyButtons.setChecked(medium.getName());
+        difficultyButtons.setChecked(difficultyButtons.getButtons().get(1).getName());
     }
 
     private void initializeRadioButtons(){
@@ -65,6 +67,10 @@ public class MainMenuController implements IController{
         easy.setScale(0.4f);
         medium.setScale(0.4f);
         hard.setScale(0.4f);
+
+        easy.setName("Easy");
+        medium.setName("Medium");
+        hard.setName("Hard");
 
         float x = (ViewFloats.screenWidth - medium.getWidth() * medium.getScaleX()) / 2;
         float y = ViewFloats.screenHeight - 80;
@@ -81,6 +87,16 @@ public class MainMenuController implements IController{
         for (CheckBox b : difficultyButtons.getButtons()) {
             stage.addActor(b);
         }
+    }
+
+    @Override
+    public String getDifficulty() {
+        return difficultyButtons.getChecked().getName();
+    }
+
+    @Override
+    public void setDifficulty(String string) {
+        this.difficulty = string;
     }
 
     @Override

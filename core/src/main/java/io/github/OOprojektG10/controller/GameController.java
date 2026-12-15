@@ -29,6 +29,7 @@ public class GameController implements IController {
 
     Slider raiseAmountSlider;
 
+    private String difficulty;
 
     public GameController(GameModel model, BettingManager bettingManager) {
         this.model = model;
@@ -195,8 +196,6 @@ public class GameController implements IController {
             : Move.CALL;
 
         bettingManager.act(player, action, 0);
-
-        //onGameUpdated(GameEvent.PLAYER_CALLED);
     }
 
     public void playerRaises(int amount) {
@@ -212,9 +211,6 @@ public class GameController implements IController {
         }
 
         bettingManager.act(player, Move.RAISE, amount);
-
-
-        //onGameUpdated(GameEvent.PLAYER_RAISED);
     }
 
     public void playerAllIn(){
@@ -227,7 +223,6 @@ public class GameController implements IController {
             return;}
 
         bettingManager.act(player, Move.ALLIN, 0);
-        //onGameUpdated(GameEvent.PLAYER_ALLIN);
     }
 
     public void playerFolds() {
@@ -239,42 +234,8 @@ public class GameController implements IController {
         if (model.getPlayers().get(0) != getCurrentPlayer()){
             return;}
         bettingManager.act(player, Move.FOLD, 0);
-
-        //onGameUpdated(GameEvent.PLAYER_FOLDED);
     }
 
-/*
-    @Override      // DENNA SWITCH SATSEN SKA UPPDATERA GAMEVIEW SENARE ÄR TANKEN
-    public void onGameUpdated(GameEvent event) {
-        switch (event){
-            case PLAYER_RAISED:
-                System.out.println("Spelare raisar");
-                break;
-
-            case PLAYER_CALLED:
-                System.out.println("Spelare callar");
-                break;
-
-            case PLAYER_FOLDED:
-                System.out.println("Spelare foldar");
-                break;
-
-            case PLAYER_ALLIN:
-                System.out.println("Spelare gick ALLIN");
-                break;
-
-            case GAME_ENDED:
-                System.out.println("Spelet är över");
-                break;
-
-            case ROUND_CHANGED:
-                System.out.println("Ny runda");
-                break;
-        }
-
-    }
-
- */
     @Override
     public void addButtonsTo(Stage stage) {
         stage.addActor(raiseButton);
@@ -290,5 +251,15 @@ public class GameController implements IController {
     public void update(Batch batch){
         updateSlider();
         drawRaiseAmount(batch);
+    }
+
+    @Override
+    public String getDifficulty(){
+        return difficulty;
+    }
+
+    @Override
+    public void setDifficulty(String difficulty) {
+        this.difficulty = difficulty;
     }
 }

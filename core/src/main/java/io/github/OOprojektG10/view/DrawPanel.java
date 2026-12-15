@@ -28,6 +28,8 @@ public class DrawPanel {
 
     private FitViewport viewport;
 
+    private String difficulty;
+
 
     public DrawPanel(Runnable onStart) {
         this.onStart = onStart;
@@ -69,6 +71,10 @@ public class DrawPanel {
         screen.drawEverything(spritebatch);
         //mainMenu.drawEverything(spritebatch);
 
+        if (controller instanceof GameController) {
+            drawDebug();
+        }
+
         spritebatch.end();
 
         stage.act(Gdx.graphics.getDeltaTime());
@@ -95,12 +101,21 @@ public class DrawPanel {
 
     }
 
+    public void drawDebug(){
+        assets.smallFont.draw(spritebatch, getDifficulty(), 0, 40);
+    }
+
     public void startGame(GameModel gm) {
         this.dealer = gm;
         GameController gameController = new GameController(dealer, new BettingManager(dealer));
         gameController.create();
+        gameController.setDifficulty(getDifficulty());
 
         setScreen(new DrawGameScreen(assets, dealer));
         changeScreenButtonsTo(gameController);
+    }
+
+    public String getDifficulty() {
+        return controller.getDifficulty();
     }
 }
