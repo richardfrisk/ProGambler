@@ -65,6 +65,9 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
         this.deck.shuffle();
         dealer.dealCards();
         setChipsOnTableToZero();
+        for (Player player : getPlayers()) {
+            player.contribution = 0;
+        }
         payBlinds();
         tPositions.setCurrentPlayer((getBlindCoinPos() + 1) % getPlayers().size());
         PlayRound();

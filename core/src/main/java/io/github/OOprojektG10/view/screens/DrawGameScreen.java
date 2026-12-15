@@ -170,5 +170,4 @@ public class DrawGameScreen implements IScreen {
         }
     }
 
-
 }
