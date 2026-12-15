@@ -1,6 +1,7 @@
 package io.github.OOprojektG10.model;
 
 import io.github.OOprojektG10.model.gamemodelHelper.*;
+import io.github.OOprojektG10.model.playerstates.Out;
 import io.github.OOprojektG10.model.playerstates.Unplayed;
 
 import java.util.*;
@@ -174,13 +175,17 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
     }
 
     private void EndGame(){
-        //give pot the winning player. The only player left without the state "Fold" or "Busted" or with best hand
         payoutService.payOut();
+
+        for (Player player : this.getPlayers()){
+            if (player.get_chipCount() < bigBlind){
+                player.set_state(new Out());
+            }
+        }
         gameOver = checkGameOver();
         if (gameOver){
             return;
         }
-
         setChipsOnTableToZero();
         river.clear();
         for (Player player : this.getPlayers()) {
@@ -197,6 +202,7 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
 
     public void moveBlindCoin() {
         tPositions.setBlindCoinPos((tPositions.getBlindCoinPos() + 1) % getPlayers().size());
+        if (getPlayers().get(tPositions.getBlindCoinPos()).get_stateString().equals("OUT")){ moveBlindCoin(); }
     }
 
     public void increaseBlind(int chips){

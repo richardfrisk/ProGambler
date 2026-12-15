@@ -33,7 +33,7 @@ public class PayoutService {
     }
 
     public void payOut() {
-        if(gm.activePlayersCount((gm.getPlayers()))== 1){
+        if(gm.activePlayersCount((gm.getPlayers())) == 1){
             ArrayList<Player> active = gm.getActivePlayers();
             active.get(0).add_chips(gm.getPot());
         }
