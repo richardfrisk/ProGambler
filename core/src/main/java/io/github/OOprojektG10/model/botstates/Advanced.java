@@ -15,7 +15,10 @@ public class Advanced implements BotState {
     public BotAction decide(GameModel model, Bot bot){
         BotAction action;
         int toCall = model.getCurrentBet();
-        int potOds = toCall / (model.getPot()+ model.getContributions() + toCall);
+        int potOds = toCall;
+        if((model.getPot()+ model.getContributions() + toCall) != 0){
+            potOds = toCall/ (model.getPot()+ model.getContributions() + toCall);
+        }
         double equity = EquityCalculator.estimate(bot.get_hand(), model.getRiver(), model.getActivePlayers().size()-1,simulations );
         double fairShare = 1.0 / (model.getActivePlayers().size());
         if(equity> fairShare*aggression && bot.get_chipCount()>= 2*toCall){
