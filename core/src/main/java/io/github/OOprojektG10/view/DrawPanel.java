@@ -68,10 +68,8 @@ public class DrawPanel {
 
         spritebatch.begin();
 
-        controller.update(spritebatch);
-
         screen.drawEverything(spritebatch);
-        //mainMenu.drawEverything(spritebatch);
+        controller.update(spritebatch);
 
         if (controller instanceof GameController) {
             drawDebug();

@@ -158,8 +158,8 @@ public class GameController implements IController {
     }
 
     public void drawRaiseAmount(Batch batch) {
-        String text = "Raise amount: \n" + Math.round(raiseAmountSlider.getValue());
-        assets.smallFont.draw(batch, text, 200f, 45f);
+        String text = "" + Math.round(raiseAmountSlider.getValue());
+        assets.smallFont.draw(batch, text, raiseAmountSlider.getX(), raiseAmountSlider.getY() + 16);
     }
 
     private Player getCurrentPlayer() {
