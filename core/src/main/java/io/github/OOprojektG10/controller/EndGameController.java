@@ -8,17 +8,19 @@ import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import io.github.OOprojektG10.view.Assets;
 import io.github.OOprojektG10.view.ViewFloats;
 
+import java.util.function.IntConsumer;
+
 public class EndGameController implements IController{
 
     private Assets assets;
 
     TextButton endGameButton;
 
-    Runnable onStart;
+    IntConsumer onStart;
 
     String difficulty;
 
-    public EndGameController(Runnable onStart) {
+    public EndGameController(IntConsumer onStart) {
         this.onStart = onStart;
         create();
     }
@@ -37,7 +39,7 @@ public class EndGameController implements IController{
         endGameButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-                onStart.run();
+                onStart.accept(6);
             }
         });
 

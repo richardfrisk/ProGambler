@@ -14,12 +14,14 @@ import io.github.OOprojektG10.model.gamemodelHelper.BettingManager;
 import io.github.OOprojektG10.view.screens.DrawGameScreen;
 import io.github.OOprojektG10.view.screens.DrawMainMenu;
 
+import java.util.function.IntConsumer;
+
 public class DrawPanel {
     private Assets assets;
 
     private IScreen screen;
     private IController controller;
-    Runnable onStart;
+    IntConsumer onStart;
 
     private SpriteBatch spritebatch;
     private Stage stage;
@@ -31,7 +33,7 @@ public class DrawPanel {
     private String difficulty;
 
 
-    public DrawPanel(Runnable onStart) {
+    public DrawPanel(IntConsumer onStart) {
         this.onStart = onStart;
         //dealer.testView();
     }
@@ -45,7 +47,7 @@ public class DrawPanel {
         assets.load();
 
         //gameScreen = new DrawGameScreen(assets, dealer);
-        screen = new DrawMainMenu();
+        screen = new DrawMainMenu(assets);
     }
 
     public void resize(int width, int height) {

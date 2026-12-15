@@ -12,20 +12,21 @@ import io.github.OOprojektG10.view.DrawPanel;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 
 /** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
 public class Main extends ApplicationAdapter {
     DrawPanel draw = new DrawPanel(this::startGame);
-    ArrayList<Difficulty> dif;
+    ArrayList<Difficulty> dif = new ArrayList<>();
 
     @Override
     public void create() {
         draw.create();
     }
 
-    public void startGame() {
-        createBotList();
+    public void startGame(int playerCount) {
+        createBotList(playerCount);
         GameModel model = new GameModel(1000, new Deck(), dif, 10);
         BettingManager bMan = new BettingManager(model);
         draw.startGame(model);
@@ -41,22 +42,35 @@ public class Main extends ApplicationAdapter {
     @Override
     public void dispose() {draw.dispose();}
 
-    private void createBotList() {
+    private void createBotList(int playerCount) {
+        ArrayList<Difficulty> easyDif = new ArrayList<>(List.of(
+            Difficulty.Easy, Difficulty.Easy, Difficulty.Easy, Difficulty.Easy, Difficulty.Easy, Difficulty.Easy
+        ));;
+        ArrayList<Difficulty> mediumDif = new ArrayList<>(List.of(
+            Difficulty.Easy, Difficulty.Easy, Difficulty.Medium, Difficulty.Medium, Difficulty.Hard, Difficulty.Hard
+        ));;
+        ArrayList<Difficulty> hardDif = new ArrayList<>(List.of(
+            Difficulty.Medium, Difficulty.Hard, Difficulty.Hard, Difficulty.Hard, Difficulty.Expert, Difficulty.Expert
+        ));;
+
         switch (draw.getDifficulty()) {
             case "Easy" -> {
-                dif = new ArrayList<>(List.of(
-                    Difficulty.Easy, Difficulty.Easy, Difficulty.Easy, Difficulty.Easy, Difficulty.Easy, Difficulty.Easy
-                ));
+                for (int i = 0; i < playerCount; i++) {
+                    int rand = new Random().nextInt(0, easyDif.size());
+                    dif.add(easyDif.get(rand));
+                }
             }
             case "Medium" -> {
-                dif = new ArrayList<>(List.of(
-                    Difficulty.Easy, Difficulty.Easy, Difficulty.Medium, Difficulty.Medium, Difficulty.Hard, Difficulty.Hard
-                ));
+                for (int i = 0; i < playerCount; i++) {
+                    int rand = new Random().nextInt(0, mediumDif.size());
+                    dif.add(mediumDif.get(rand));
+                }
             }
             case "Hard" -> {
-                dif = new ArrayList<>(List.of(
-                    Difficulty.Medium, Difficulty.Hard, Difficulty.Hard, Difficulty.Hard, Difficulty.Expert, Difficulty.Expert
-                ));
+                for (int i = 0; i < playerCount; i++) {
+                    int rand = new Random().nextInt(0, hardDif.size());
+                    dif.add(hardDif.get(rand));
+                }
             }
         }
     }
