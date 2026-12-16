@@ -162,7 +162,7 @@ public class GameController implements IController {
     }
 
     public void drawRaiseAmount(Batch batch) {
-        String text = "" + Math.round(raiseAmountSlider.getValue() - model.getPlayers().get(0).contribution);
+        String text = "" + Math.round(raiseAmountSlider.getValue());// - model.getPlayers().get(0).contribution);
         assets.smallFont.draw(batch, text, raiseAmountSlider.getX(), raiseAmountSlider.getY() + 16);
     }
 
