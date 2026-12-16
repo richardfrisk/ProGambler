@@ -43,6 +43,7 @@ public class Main extends ApplicationAdapter {
     public void dispose() {draw.dispose();}
 
     private void createBotList(int playerCount) {
+        dif.clear(); //då nytt spel startas så tar man bort settings för bottar så man kan byta
         ArrayList<Difficulty> easyDif = new ArrayList<>(List.of(
             Difficulty.Easy, Difficulty.Easy, Difficulty.Easy, Difficulty.Easy, Difficulty.Easy, Difficulty.Easy
         ));;

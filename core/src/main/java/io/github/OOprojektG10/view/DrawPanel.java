@@ -26,28 +26,24 @@ public class DrawPanel {
     private SpriteBatch spritebatch;
     private Stage stage;
     private GameModel dealer;
-    //private GameController gameController;
 
     private FitViewport viewport;
 
     private String difficulty;
 
-
     public DrawPanel(IntConsumer onStart) {
         this.onStart = onStart;
-        //dealer.testView();
     }
+
     public void create() {
         spritebatch = new SpriteBatch();
         viewport = new FitViewport(ViewFloats.screenWidth, ViewFloats.screenHeight);
         stage = new Stage(viewport);
-        changeScreenButtonsTo(new MainMenuController(onStart));
         Gdx.input.setInputProcessor(stage);
         assets = new Assets();
         assets.load();
-
+        setMainMenu();
         //gameScreen = new DrawGameScreen(assets, dealer);
-        screen = new DrawMainMenu(assets);
     }
 
     public void resize(int width, int height) {
@@ -56,14 +52,13 @@ public class DrawPanel {
 
     }
 
-
     public void render() {
         ScreenUtils.clear(0, 0, 0, 1);
         viewport.apply();
         spritebatch.setProjectionMatrix(viewport.getCamera().combined);
 
         if (dealer != null && dealer.isGameOver() && !(controller instanceof EndGameController)){
-            changeScreenButtonsTo(new EndGameController(onStart));
+            changeScreenButtonsTo(new EndGameController(this::setMainMenu));
         }
 
         spritebatch.begin();
@@ -117,5 +112,11 @@ public class DrawPanel {
 
     public String getDifficulty() {
         return controller.getDifficulty();
+    }
+
+    public void setMainMenu(){
+        screen = new DrawMainMenu(assets);
+        changeScreenButtonsTo(new MainMenuController(onStart));
+        dealer = null;
     }
 }

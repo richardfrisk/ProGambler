@@ -76,12 +76,8 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
     }
 
     private void payBlinds() {
-        int smallBlindCoin = (getBlindCoinPos() -1);
-        if (smallBlindCoin < 0){
-            smallBlindCoin = getPlayers().size() - 1;
-        }
         contributions = getContributions() + getPlayers().get(getBlindCoinPos()).pay_chips(getBigBlind());
-        contributions = getContributions() + getPlayers().get(smallBlindCoin).pay_chips(getBigBlind() /2);
+        contributions = getContributions() + getPlayers().get(getSmallBlindPos()).pay_chips(getBigBlind() /2);
         currentBet = getBigBlind();
     }
 
@@ -162,16 +158,15 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
 
     private boolean checkGameOver(){
 
-        if (getPlayers().get(0).get_chipCount() == 0){
+        if (getPlayers().get(0).get_stateString().equals("OUT")){
             return true;
         }
-        int playersWithChips = 0;
-        for (Player p: getPlayers()){
-            if (p.get_chipCount() > 0){
-                playersWithChips ++;
-            }
+        int outCount = 0;
+        for(Player player : getPlayers()){
+            if (player.get_stateString().equals("OUT")){
+                outCount ++;}
         }
-        return playersWithChips <= 1;
+        return outCount >= getPlayers().size() - 1;
     }
 
     private void EndGame(){
@@ -254,6 +249,15 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
 
     public int getBigBlind() {
         return bigBlind;
+    }
+    public int getSmallBlindPos(){
+        int tableSize = getPlayers().size();
+
+        int smallBlindCoin = (getBlindCoinPos() -1 + tableSize) % tableSize;
+        while (getPlayers().get(smallBlindCoin).get_stateString().equals("OUT")){
+            smallBlindCoin = (smallBlindCoin - 1 + tableSize) % tableSize;
+        }
+        return smallBlindCoin;
     }
 
     public ArrayList<Player> getPlayers() {

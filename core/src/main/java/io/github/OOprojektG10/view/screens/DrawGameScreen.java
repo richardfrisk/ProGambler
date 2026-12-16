@@ -122,8 +122,7 @@ public class DrawGameScreen implements IScreen {
     // Rita ut blind coins (Erik)
     public void drawBlinds(Batch batch, GameModel gm){
         int BigBlindPos = gm.getBlindCoinPos();
-        int smallBlindPos = (BigBlindPos - 1 + gm.getPlayers().size())
-                % gm.getPlayers().size(); // undivker negativt index om bigblind är player 0 tex
+        int smallBlindPos = gm.getSmallBlindPos();
         float[] bigPos = positions.get(BigBlindPos);
         float[] smallPos = positions.get(smallBlindPos);
 
