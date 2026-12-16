@@ -28,7 +28,7 @@ public class BettingManager {
             case FOLD -> PlayerFold(p);
             case CHECK -> PlayerCheck(caller, raiseTo, amountToCall, p);
             case CALL -> PlayerCall(caller, raiseTo, amountToCall, p);
-            case RAISE -> PlayerRaise(raiseTo, p);
+            case RAISE -> PlayerRaise(caller, raiseTo, p);
             case ALLIN -> PlayerAllIn(p);
             default -> throw new RuntimeException("Invalid action, in act()");
         }
@@ -42,7 +42,7 @@ public class BettingManager {
 
     private void PlayerAllIn(Player p){
 
-       PlayerRaise(p.get_chipCount() + p.contribution, p);
+       PlayerRaise(p, p.get_chipCount() + p.contribution, p);
     }
 
     private void PlayerCheck(Player caller, int raiseTo, int amountToCall, Player p) {
@@ -62,7 +62,8 @@ public class BettingManager {
         }
     }
 
-    private void PlayerRaise(int raiseTo, Player p) {
+    private void PlayerRaise(Player caller, int raiseTo, Player p) {
+        if (raiseTo == 0){ act(caller, Move.CHECK, raiseTo); return;}
         if (raiseTo > gm.getCurrentBet()) {
             gm.playedPlayersToUnplayed();
             gm.setContributions(gm.getContributions() + p.raiseBy(raiseTo - p.contribution));

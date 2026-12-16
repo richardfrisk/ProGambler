@@ -31,7 +31,7 @@ public class Bot extends Player{
     public void makeMove(GameModel gm){
         MOVE_SCHEDULER.schedule(
             () -> Gdx.app.postRunnable(() -> makeMoveAfterDelay(gm)),
-            1000,
+            1500,
             TimeUnit.MILLISECONDS
         );
     }
