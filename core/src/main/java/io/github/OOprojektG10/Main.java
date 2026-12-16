@@ -28,7 +28,6 @@ public class Main extends ApplicationAdapter {
     public void startGame(int playerCount) {
         createBotList(playerCount);
         GameModel model = new GameModel(1000, new Deck(), dif, 10);
-        BettingManager bMan = new BettingManager(model);
         draw.startGame(model);
     }
 

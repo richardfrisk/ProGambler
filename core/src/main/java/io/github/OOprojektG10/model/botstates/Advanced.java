@@ -39,4 +39,8 @@ public class Advanced implements BotState {
 
         return action;
     }
+
+    public int getSimulations(){
+        return simulations;
+    }
 }

@@ -18,6 +18,7 @@ public class DrawGameScreen implements IScreen {
 
     private Assets assets;
     private GameModel dealer;
+    private boolean debug = false;
 
     public DrawGameScreen(Assets assets, GameModel gameModel){
         positions.add(new float[]{125f, 15f});
@@ -44,8 +45,12 @@ public class DrawGameScreen implements IScreen {
         drawActions(spritebatch, dealer);
 
         drawBlinds(spritebatch, dealer);
-        drawDebug(spritebatch, dealer);
         drawCurrPlayer(spritebatch, dealer);
+
+        if (debug){
+            drawDebug(spritebatch, dealer);
+        }
+
         drawEndScreen(spritebatch);
 
 
@@ -149,7 +154,7 @@ public class DrawGameScreen implements IScreen {
 
             float x = positions.get(i)[0];
             float centeredX = x + layout.width / 2f;
-            assets.smallFont.draw(batch, text, centeredX, positions.get(i)[1]);
+            assets.smallFont.draw(batch, text, centeredX, positions.get(i)[1] + 10);
         }
     }
 
@@ -157,16 +162,19 @@ public class DrawGameScreen implements IScreen {
         DrawActions actions = new DrawActions(batch, assets.smallFont);
 
         for (int i = 1; i < gm.getPlayers().size(); i++) {
-            actions.draw(gm.getPlayers().get(i), positions.get(i)[0] + 30, positions.get(i)[1] - 10);
+            actions.draw(gm.getPlayers().get(i), positions.get(i)[0] + 30, positions.get(i)[1]);
         }
     }
 
     public void drawDebug(Batch batch, GameModel gm) {
-        for (int i = 0; i < gm.getPlayers().size(); i++) {
+        for (int i = 1; i < gm.getPlayers().size(); i++) {
             Player p = gm.getPlayers().get(i);
-            String text = p.get_stateString();
-            assets.smallFont.draw(batch, text, positions.get(i)[0] + 10, positions.get(i)[1] + 10);
+            String text = "Difficulty: " + p.getDifficulty() + "\nState: " + p.get_stateString();
+            assets.smallFont.draw(batch, text, positions.get(i)[0] + 10, positions.get(i)[1] - 10);
         }
     }
 
+    public void toggleDebug() {
+        debug = !debug;
+    }
 }

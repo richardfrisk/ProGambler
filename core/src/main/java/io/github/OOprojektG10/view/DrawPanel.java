@@ -1,6 +1,7 @@
 package io.github.OOprojektG10.view;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.ScreenUtils;
@@ -63,11 +64,18 @@ public class DrawPanel {
 
         spritebatch.begin();
 
+
+        if (controller instanceof GameController
+            && Gdx.input.isKeyJustPressed(Input.Keys.F10)
+            && screen instanceof DrawGameScreen gameScreen) {
+            gameScreen.toggleDebug();
+        }
+
         screen.drawEverything(spritebatch);
         controller.update(spritebatch);
 
         if (controller instanceof GameController) {
-            drawDebug();
+            drawDifficulty();
         }
 
         spritebatch.end();
@@ -96,7 +104,7 @@ public class DrawPanel {
 
     }
 
-    public void drawDebug(){
+    public void drawDifficulty(){
         assets.smallFont.draw(spritebatch, getDifficulty(), 0, 40);
     }
 
