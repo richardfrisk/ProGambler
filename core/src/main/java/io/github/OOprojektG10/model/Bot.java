@@ -4,7 +4,6 @@ import com.badlogic.gdx.Gdx;
 import io.github.OOprojektG10.model.botstates.Advanced;
 import io.github.OOprojektG10.model.botstates.Easy;
 import io.github.OOprojektG10.model.gamemodelHelper.BettingManager;
-import io.github.OOprojektG10.model.gamemodelHelper.Score;
 //import io.github.OOprojektG10.model.botstates.Hard;
 
 import java.util.concurrent.Executors;
@@ -20,7 +19,6 @@ public class Bot extends Player{
             return thread;
         });
 
-    Score handScore;
     public Bot(int _chip_count, BotState strategy) {
         super(_chip_count);
         this.strategy = strategy;

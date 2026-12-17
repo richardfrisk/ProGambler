@@ -7,13 +7,14 @@ import io.github.OOprojektG10.model.Player;
 import java.util.ArrayList;
 
 public class PayoutService {
-    private HandEvaluator handEval = new HandEvaluator();
-    private GameModel gm;
+    private final HandEvaluator handEval = new HandEvaluator();
+    private final GameModel gm;
 
     public PayoutService(GameModel gm) {
         this.gm = gm;
     }
 
+    // May be useful in the future
     private Score getHandValue(Card[] hand){
         return(handEval.getHandValue(hand, gm.getRiver()));
     }

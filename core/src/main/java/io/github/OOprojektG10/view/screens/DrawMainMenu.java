@@ -2,7 +2,6 @@ package io.github.OOprojektG10.view.screens;
 
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.ScreenUtils;
 import io.github.OOprojektG10.view.Assets;
 import io.github.OOprojektG10.view.IScreen;
@@ -10,8 +9,6 @@ import io.github.OOprojektG10.view.ViewFloats;
 
 public class DrawMainMenu implements IScreen {
     Assets assets;
-
-    ShapeRenderer shapeRenderer = new ShapeRenderer();
 
     public DrawMainMenu(Assets assets) {
         this.assets = assets;

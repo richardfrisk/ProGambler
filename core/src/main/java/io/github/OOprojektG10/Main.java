@@ -1,13 +1,7 @@
 package io.github.OOprojektG10;
 
-import io.github.OOprojektG10.controller.GameController;
-import io.github.OOprojektG10.controller.IController;
-import io.github.OOprojektG10.controller.MainMenuController;
 import io.github.OOprojektG10.model.*;
 import com.badlogic.gdx.ApplicationAdapter;
-import io.github.OOprojektG10.model.botstates.Advanced;import io.github.OOprojektG10.model.gamemodelHelper.BettingManager;
-import io.github.OOprojektG10.model.botstates.Easy;
-import io.github.OOprojektG10.model.botstates.Advanced;
 import io.github.OOprojektG10.view.DrawPanel;
 
 import java.util.ArrayList;
@@ -45,13 +39,13 @@ public class Main extends ApplicationAdapter {
         dif.clear(); //då nytt spel startas så tar man bort settings för bottar så man kan byta
         ArrayList<Difficulty> easyDif = new ArrayList<>(List.of(
             Difficulty.Easy, Difficulty.Easy, Difficulty.Easy, Difficulty.Easy, Difficulty.Easy, Difficulty.Easy
-        ));;
+        ));
         ArrayList<Difficulty> mediumDif = new ArrayList<>(List.of(
             Difficulty.Easy, Difficulty.Easy, Difficulty.Medium, Difficulty.Medium, Difficulty.Hard, Difficulty.Hard
-        ));;
+        ));
         ArrayList<Difficulty> hardDif = new ArrayList<>(List.of(
             Difficulty.Medium, Difficulty.Hard, Difficulty.Hard, Difficulty.Hard, Difficulty.Expert, Difficulty.Expert
-        ));;
+        ));
 
         switch (draw.getDifficulty()) {
             case "Easy" -> {

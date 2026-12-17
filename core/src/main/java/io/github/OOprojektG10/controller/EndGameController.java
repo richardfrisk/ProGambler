@@ -11,8 +11,6 @@ import io.github.OOprojektG10.view.ViewFloats;
 
 public class EndGameController implements IController{
 
-    private Assets assets;
-
     TextButton endGameButton;
 
     Runnable onBackToMenu;
@@ -25,7 +23,7 @@ public class EndGameController implements IController{
     }
 
     public void create() {
-        assets = new Assets();
+        Assets assets = new Assets();
         assets.load();
 
         this.endGameButton = new TextButton("Main Menu", assets.skin);

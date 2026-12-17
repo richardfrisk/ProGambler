@@ -5,7 +5,7 @@ import io.github.OOprojektG10.model.Move;
 import io.github.OOprojektG10.model.Player;
 
 public class BettingManager {
-   private GameModel gm;
+   private final GameModel gm;
 
    public BettingManager(GameModel gm){
        this.gm = gm;

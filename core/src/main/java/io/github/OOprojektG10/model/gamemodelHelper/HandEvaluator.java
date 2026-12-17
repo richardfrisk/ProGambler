@@ -6,10 +6,6 @@ import java.util.*;
 
 public class HandEvaluator {
 
-    public void HandEvaluator(){
-
-    }
-
     public Score getHandValue(Card[] hand, ArrayList<Card> river){
         ArrayList<Card> hand7 = new ArrayList<>(river);
         hand7.addAll(Arrays.asList(hand));

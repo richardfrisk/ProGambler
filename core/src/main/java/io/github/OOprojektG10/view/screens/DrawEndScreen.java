@@ -10,9 +10,6 @@ public class DrawEndScreen implements IScreen {
 
     ShapeRenderer shapeRenderer = new ShapeRenderer();
 
-    public void drawEndScreen(){
-    }
-
     public void drawEverything(SpriteBatch batch) {
 
 

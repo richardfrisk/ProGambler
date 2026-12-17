@@ -1,6 +1,5 @@
 package io.github.OOprojektG10.view.screens;
 
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.*;
 import io.github.OOprojektG10.model.Card;
 import io.github.OOprojektG10.model.GameModel;
@@ -17,25 +16,19 @@ public class DrawGameScreen implements IScreen {
 
     ArrayList<float[]> positions = new ArrayList<>();
 
-    private Assets assets;
-    private GameModel dealer;
+    private final Assets assets;
+    private final GameModel dealer;
     private boolean debug = false;
 
     public DrawGameScreen(Assets assets, GameModel gameModel){
-        positions.add(new float[]{125f, 15f});
-        positions.add(new float[]{-10f, 85f});
-        positions.add(new float[]{15f, 125f});
-        positions.add(new float[]{85f, 130f});
-        positions.add(new float[]{165f, 130f});
-        positions.add(new float[]{230f, 125f});
-        positions.add(new float[]{250f, 85f});
+        this.positions = ViewFloats.playerPositions;
         this.assets = assets;
         this.dealer = gameModel;
     }
 
     public void drawEverything(SpriteBatch spritebatch){
 
-        drawBackground(spritebatch, dealer);
+        drawBackground(spritebatch);
         drawRiver(spritebatch, dealer.getRiver());
         drawHand(spritebatch, dealer);
         drawPlayers(spritebatch, dealer);
@@ -101,7 +94,7 @@ public class DrawGameScreen implements IScreen {
         batch.draw(c2Texture, startX + cardWidth + gap, 20f, cardWidth, cardHeight);
     }
 
-    public void drawBackground(SpriteBatch batch, GameModel model) {
+    public void drawBackground(SpriteBatch batch) {
 
         batch.draw(assets.getBackground(), 0, 0, 320f, 180f);
 

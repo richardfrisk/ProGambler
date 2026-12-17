@@ -5,7 +5,6 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
-import io.github.OOprojektG10.model.Player;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -16,8 +15,6 @@ public class Assets {
 
     private static final int cardRow = 4, cardColon = 4;
     private static final int playerRow = 1, playerColon = 6;
-    private Texture cardSheet;
-    private Texture playerSheet;
     private Texture background;
     private Texture BigBlindCoin;
     private Texture SmallBlindCoin;
@@ -63,7 +60,7 @@ public class Assets {
     }
 
     public void loadCardSheet(String suit, String filename) {
-        cardSheet = new Texture(filename);
+        Texture cardSheet = new Texture(filename);
         //cardSheet.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
 
         textureList.add(cardSheet);
@@ -80,7 +77,7 @@ public class Assets {
     }
 
     public void loadPLayerSheet(String filename) {
-        playerSheet = new Texture(filename);
+        Texture playerSheet = new Texture(filename);
         playerSheet.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
         textureList.add(playerSheet);
         TextureRegion[][] playerGrid = TextureRegion.split(playerSheet,
