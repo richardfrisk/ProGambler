@@ -15,12 +15,11 @@ public class ViewFloats {
         new float[]{250f, 85f}
         ));
 
-
-
     public final static float screenWidth = 320f;
     public final static float screenHeight = 180f;
 
-
-
-
+    //RiverFloats
+    public final static float riverPosX = 100f;
+    public final static float riverPosY = 77f;
+    public final static float cardHeight = 28f;
 }
