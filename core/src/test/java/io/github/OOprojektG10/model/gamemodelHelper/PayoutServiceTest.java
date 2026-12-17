@@ -100,7 +100,55 @@ class PayoutServiceTest {
             card("4", "Clubs")
         ));
         return model;
+    }@Test
+    void returnsBothPlayersWhenHandsAreTied() {
+        GameModel model = createModel();
+
+        model.getRiver().clear();
+        model.getRiver().addAll(List.of(
+            card("10", "Hearts"),
+            card("J", "Hearts"),
+            card("Q", "Hearts"),
+            card("K", "Hearts"),
+            card("A", "Hearts")
+        ));
+
+        Player human = model.getPlayers().get(0);
+        Player bot = model.getPlayers().get(1);
+
+        human.set_hand(card("2", "Clubs"), card("3", "Clubs"));
+        bot.set_hand(card("4", "Diamonds"), card("5", "Diamonds"));
+
+        ArrayList<Player> winners =
+            new PayoutService(model).getWinner(model.getPlayers());
+
+        assertEquals(2, winners.size());
+        assertTrue(winners.contains(human));
+        assertTrue(winners.contains(bot));
     }
+
+    @Test
+    void doesNotIncludeFoldedPlayerAmongWinners() {
+        GameModel model = createModel();
+
+        Player human = model.getPlayers().get(0);
+        Player bot = model.getPlayers().get(1);
+
+        human.set_hand(card("5", "Spades"), card("6", "Spades"));
+        bot.set_hand(card("A", "Clubs"), card("A", "Diamonds"));
+
+        bot.set_state(new Folded());
+
+        ArrayList<Player> activePlayers = model.getActivePlayers();
+
+        ArrayList<Player> winners =
+            new PayoutService(model).getWinner(activePlayers);
+
+        assertEquals(1, winners.size());
+        assertTrue(winners.contains(human));
+        assertTrue(!winners.contains(bot));
+    }
+
 
     private Card card(String rank, String suit) {
         return new Card(rank, suit);

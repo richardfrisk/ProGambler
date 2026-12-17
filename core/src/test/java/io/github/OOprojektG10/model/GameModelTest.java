@@ -1,0 +1,106 @@
+package io.github.OOprojektG10.model ;
+
+import io.github.OOprojektG10.model.Deck;
+import io.github.OOprojektG10.model.Bot;
+import io.github.OOprojektG10.model.Difficulty;
+import io.github.OOprojektG10.model.GameModel;
+import io.github.OOprojektG10.model.Human;
+import io.github.OOprojektG10.model.Move;
+import io.github.OOprojektG10.model.Player;
+import org.junit.jupiter.api.Test;
+import io.github.OOprojektG10.model.playerstates.Out;
+import io.github.OOprojektG10.model.playerstates.Played;
+import io.github.OOprojektG10.model.playerstates.Unplayed;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertNull;
+
+class GameModelTest {
+
+    @Test
+    void createsHumanAndConfiguredBotPlayers() {
+        GameModel model = new GameModel(
+            1000,
+            new Deck(),
+            new ArrayList<>(List.of(Difficulty.Easy)),
+            100
+        );
+
+        assertEquals(2, model.getPlayers().size());
+        assertInstanceOf(Human.class, model.getPlayers().get(0));
+        assertInstanceOf(Bot.class, model.getPlayers().get(1));
+    }
+
+    @Test
+    void resetLastActionsClearsMoveAndAmountForEveryPlayer() {
+        GameModel model = new GameModel(
+            1000,
+            new Deck(),
+            new ArrayList<>(List.of(Difficulty.Easy)),
+            100
+        );
+        Player player = model.getPlayers().get(0);
+        player.call(75);
+
+        model.resetLastActions();
+
+        assertNull(player.get_lastmove());
+        assertEquals(0, player.getLastActionAmount());
+    }@Test
+    void advancePlayerMovesToNextPlayer() {
+        GameModel model = createModel();
+
+        model.getPlayers().get(0).set_state(new Unplayed());
+        model.getPlayers().get(1).set_state(new Unplayed());
+
+        model.getTablePostitions().setCurrentPlayer(0);
+
+        model.advancePlayer();
+
+        assertEquals(1, model.getCurrentPlayer());
+    }
+
+    @Test
+    void advancePlayerWrapsAroundAtEndOfTable() {
+        GameModel model = createModel();
+
+        model.getPlayers().get(0).set_state(new Unplayed());
+        model.getPlayers().get(1).set_state(new Unplayed());
+
+        model.getTablePostitions().setCurrentPlayer(1);
+
+        model.advancePlayer();
+
+        assertEquals(0, model.getCurrentPlayer());
+    }
+
+    @Test
+    void advancePlayerSkipsOutPlayer() {
+        GameModel model = createModel();
+
+        model.getPlayers().get(0).set_state(new Played());
+        model.getPlayers().get(1).set_state(new Out());
+
+        model.getTablePostitions().setCurrentPlayer(0);
+
+        model.advancePlayer();
+
+        assertEquals(0, model.getCurrentPlayer());
+    }
+
+    private GameModel createModel() {
+        return new GameModel(
+            1000,
+            new Deck(),
+            new ArrayList<>(List.of(Difficulty.Easy)),
+            100
+        );
+    }
+
+
+}
+

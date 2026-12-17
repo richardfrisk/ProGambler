@@ -37,7 +37,7 @@ class BettingManagerTest {
     }
 
     @Test
-    void checkWithNoOutstandingBetDoesNotSpendChips() { // att de inte drar vid check
+    void checkWithNoOutstandingBetDoesNotSpendChips() {
         TestGameModel model = createModel();
         Player player = currentPlayer(model);
         model.setCurrentBet(0);
@@ -51,7 +51,7 @@ class BettingManagerTest {
     }
 
     @Test
-    void checkFacingBetIsHandledAsCall() { // att det blir bbet vid check om det finns currentbet
+    void checkFacingBetIsHandledAsCall() {
         TestGameModel model = createModel();
         Player player = currentPlayer(model);
         model.setCurrentBet(40);
@@ -160,6 +160,59 @@ class BettingManagerTest {
 
         assertEquals(chipsBefore, player.get_chipCount());
         assertNull(player.get_lastmove());
+        assertEquals("Played", player.get_stateString());
+    }
+
+    @Test
+    void allInWithExistingContribution() {
+        TestGameModel model = createModel();
+        Player player = currentPlayer(model);
+
+        player.contribution = 20;
+        model.setCurrentBet(50);
+
+        int chipsBefore = player.get_chipCount();
+
+        new BettingManager(model).act(player, Move.ALLIN, 0);
+
+        assertEquals(Move.RAISE, player.get_lastmove());
+        assertEquals(chipsBefore, player.getLastActionAmount());
+        assertEquals(chipsBefore + 20, player.contribution);
+        assertEquals(chipsBefore + 20, model.getCurrentBet());
+        assertEquals(0, player.get_chipCount());
+    }
+
+    @Test
+    void raiseResetsPlayedPlayers() {
+        TestGameModel model = createModel();
+        Player player = currentPlayer(model);
+        Player bot = model.getPlayers().get(1);
+
+        bot.set_state(new Played());
+
+        model.setCurrentBet(50);
+        player.contribution = 50;
+
+        new BettingManager(model).act(player, Move.RAISE, 100);
+
+        assertEquals("Unplayed", bot.get_stateString());
+    }
+
+    @Test
+    void callAdvancesToNextPlayer() {
+        TestGameModel model = createModel();
+        Player player = currentPlayer(model);
+        Player bot = model.getPlayers().get(1);
+
+        player.set_state(new Unplayed());
+        bot.set_state(new Unplayed());
+
+        model.setCurrentBet(50);
+        player.contribution = 0;
+
+        new BettingManager(model).act(player, Move.CALL, 0);
+
+        assertEquals(1, model.getCurrentPlayer());
         assertEquals("Played", player.get_stateString());
     }
 

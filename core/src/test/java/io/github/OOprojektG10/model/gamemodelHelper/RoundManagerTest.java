@@ -85,7 +85,27 @@ class RoundManagerTest {
         assertEquals("Unplayed", model.getPlayers().get(0).get_stateString());
         assertEquals("Folded", model.getPlayers().get(1).get_stateString());
         assertEquals(0, model.getCurrentPlayer());
+    }@Test
+    void startNewStreetSkipsOutPlayer() {
+        GameModel model = createModel(new Deck());
+
+        Player human = model.getPlayers().get(0);
+        Player bot = model.getPlayers().get(1);
+
+        model.getTablePostitions().setDealerPos(1);
+        model.getTablePostitions().setCurrentPlayer(0);
+
+        human.set_state(new Out());
+        bot.set_state(new Played());
+
+        new RoundManager(model).startNewStreet();
+
+        assertEquals(1, model.getCurrentPlayer());
+        assertEquals("OUT", human.get_stateString());
+        assertEquals("Unplayed", bot.get_stateString());
     }
+
+
 
     private GameModel createModel(Deck deck) {
         return new GameModel(
