@@ -55,29 +55,28 @@ public class GameController implements IController {
         updateSlider();
 
 
-        raiseButton.setPosition(200f, 10f);
+        raiseButton.setPosition(ControllerFloats.raiseButtonX, ControllerFloats.raiseButtonY);
         raiseButton.setTransform(true);
-        raiseButton.setScale(0.3f);
+        raiseButton.setScale(ControllerFloats.gameButtonScale);
 
-        callButton.setPosition(242f + raiseButton.getMaxWidth(), 10f);
+        callButton.setPosition(ControllerFloats.callButtonX + raiseButton.getMaxWidth(), ControllerFloats.callButtonY);
         callButton.setTransform(true);
-        callButton.setScale(0.3f);
+        callButton.setScale(ControllerFloats.gameButtonScale);
 
-        foldButton.setPosition(273f, 10f);
+        foldButton.setPosition(ControllerFloats.foldButtonX, ControllerFloats.foldButtonY);
         foldButton.setTransform(true);
-        foldButton.setScale(0.3f);
+        foldButton.setScale(ControllerFloats.gameButtonScale);
 
-        allInButton.setPosition(242f, 25f);
+        allInButton.setPosition(ControllerFloats.allInButtonX, ControllerFloats.allInButtonY);
         allInButton.setTransform(true);
-        allInButton.setScale(0.3f);
+        allInButton.setScale(ControllerFloats.gameButtonScale);
 
-        cheatSheetButton.setPosition(242f, 165);
+        cheatSheetButton.setPosition(ControllerFloats.cheatSheetButtonX, ControllerFloats.cheatSheetButtonY);
         cheatSheetButton.setTransform(true);
-        cheatSheetButton.setScale(0.3f);
+        cheatSheetButton.setScale(ControllerFloats.gameButtonScale);
 
-        cheatSheetImage.setPosition(260f, 90);
-        //bredd blir höjd x 0.869 (jag rita inte bilden så lite skumma förhållanden)
-        cheatSheetImage.setSize(58.223f, 70);
+        cheatSheetImage.setPosition(ControllerFloats.cheatSheetImageX, ControllerFloats.cheatSheetImageY);
+        cheatSheetImage.setSize(ControllerFloats.cheatSheetWidth, ControllerFloats.cheatSheetHeight);
         cheatSheetImage.setVisible(false);
 
         Slider.SliderStyle style = new Slider.SliderStyle(raiseAmountSlider.getStyle());
@@ -86,8 +85,8 @@ public class GameController implements IController {
         style.knob.setMinSize(10f, 10f);
 
         raiseAmountSlider.setStyle(style);
-        raiseAmountSlider.setSize(32f, 10f);
-        raiseAmountSlider.setPosition(206f, 20f);
+        raiseAmountSlider.setSize(ControllerFloats.raiseSliderWidth, ControllerFloats.raiseSliderHeight);
+        raiseAmountSlider.setPosition(ControllerFloats.raiseSliderX, ControllerFloats.raiseSliderY);
 
 
         raiseButton.addListener(new ClickListener() {
@@ -137,13 +136,12 @@ public class GameController implements IController {
 
 
     public void updateSlider(){
-        Player currUser = model.getPlayers().get(0);
+        Player currUser = model.getPlayers().getFirst();
         boolean currTurn = currUser == getCurrentPlayer();
 
         int minBet = Math.max(model.getBigBlind() * 2, model.getCurrentBet() * 2);
         int maxBet = currUser.get_chipCount() + currUser.contribution;
 
-        //om du ej har råd att höja och
         if (maxBet < minBet && maxBet > model.getCurrentBet()){
             minBet = maxBet;
         }
@@ -192,7 +190,7 @@ public class GameController implements IController {
         if (player == null) {
             return;
         }
-        if (model.getPlayers().get(0) != getCurrentPlayer()){
+        if (model.getPlayers().getFirst() != getCurrentPlayer()){
             return;}
         // Om spelaren inte behöver betala något ska den checka.
         Move action = player.contribution == model.getCurrentBet()
@@ -208,7 +206,7 @@ public class GameController implements IController {
         if (player == null) {
             return;
         }
-        if (model.getPlayers().get(0) != getCurrentPlayer()){
+        if (model.getPlayers().getFirst() != getCurrentPlayer()){
             return;}
         if (amount <= model.getCurrentBet()) {
             return;
@@ -223,7 +221,7 @@ public class GameController implements IController {
         if (player == null) {
             return;
         }
-        if (model.getPlayers().get(0) != getCurrentPlayer()){
+        if (model.getPlayers().getFirst() != getCurrentPlayer()){
             return;}
 
         bettingManager.act(player, Move.ALLIN, 0);
@@ -235,7 +233,7 @@ public class GameController implements IController {
         if (player == null) {
             return;
         }
-        if (model.getPlayers().get(0) != getCurrentPlayer()){
+        if (model.getPlayers().getFirst() != getCurrentPlayer()){
             return;}
         bettingManager.act(player, Move.FOLD, 0);
     }

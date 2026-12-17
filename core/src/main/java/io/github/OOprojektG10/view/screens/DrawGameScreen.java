@@ -47,21 +47,20 @@ public class DrawGameScreen implements IScreen {
 
         drawEndScreen(spritebatch);
 
-
     }
 
     public void drawEndScreen(SpriteBatch batch){
         if (dealer.isGameOver()){
-            batch.draw(assets.getEndGameScreen(), 80, 50);
+            batch.draw(assets.getEndGameScreen(), ViewFloats.endScreenFloatX, ViewFloats.endScreenFloatY);
         }
     }
     public void drawRiver(SpriteBatch batch, ArrayList<Card> cards) {
 
-        float startX = ViewFloats.riverPosX;
-        float y = ViewFloats.riverPosY;
-        float cardHeight = ViewFloats.cardHeight;
-        float cardWidth = cardHeight * ViewFloats.cardResolution;
-        float spacing = ViewFloats.cardSpacing;
+        final float startX = ViewFloats.riverPosX;
+        final float y = ViewFloats.riverPosY;
+        final float cardHeight = ViewFloats.cardHeight;
+        final float cardWidth = cardHeight * ViewFloats.cardResolution;
+        final float spacing = ViewFloats.cardSpacing;
 
         for (int i = 0; i < cards.size(); i++) {
             Card card = cards.get(i);
@@ -85,19 +84,17 @@ public class DrawGameScreen implements IScreen {
         TextureRegion c1Texture = assets.getCard(c1.getSuit(), c1.translateRankToInt());
         TextureRegion c2Texture = assets.getCard(c2.getSuit(), c2.translateRankToInt());
 
-        float cardWidth = 31f;
-        float cardHeight = 42f;
-        float gap = 5f;
-        float startX = (320f - (2f * cardWidth + gap)) / 2f;
+        final float cardWidth = ViewFloats.usercardWidth;
+        final float cardHeight = ViewFloats.usercardHeight;
+        final float cardY = ViewFloats.usercardY;
 
-        batch.draw(c1Texture, startX, 20f, cardWidth, cardHeight);
-        batch.draw(c2Texture, startX + cardWidth + gap, 20f, cardWidth, cardHeight);
+        batch.draw(c1Texture, ViewFloats.screenWidth / 2 - cardWidth + ViewFloats.cardSpacing, cardY, cardWidth, cardHeight);
+        batch.draw(c2Texture, ViewFloats.screenWidth / 2 + ViewFloats.cardSpacing, cardY, cardWidth, cardHeight);
     }
 
     public void drawBackground(SpriteBatch batch) {
 
-        batch.draw(assets.getBackground(), 0, 0, 320f, 180f);
-
+        batch.draw(assets.getBackground(), 0, 0, ViewFloats.screenWidth, ViewFloats.screenHeight);
     }
 
     public void drawPlayers(SpriteBatch batch, GameModel model) {
@@ -111,12 +108,12 @@ public class DrawGameScreen implements IScreen {
     public void drawCurrPlayer(Batch batch, GameModel gm){
 
         batch.draw(assets.getTurnCoin(), positions.get(gm.getCurrentPlayer())[0] + 30,
-            positions.get(gm.getCurrentPlayer())[1], 28, 20);
+            positions.get(gm.getCurrentPlayer())[1], ViewFloats.turnCoinWidth, ViewFloats.turnCoinHeight);
 
     }
     public void drawPot(Batch batch, GameModel gm) {
         String text = "Pot: " + gm.getPot();
-        assets.bigFont.draw(batch, text, 0f, 30f);
+        assets.bigFont.draw(batch, text, ViewFloats.potX, ViewFloats.potY);
     }
     // Rita ut blind coins (Erik)
     public void drawBlinds(Batch batch, GameModel gm){
@@ -126,15 +123,15 @@ public class DrawGameScreen implements IScreen {
         float[] smallPos = positions.get(smallBlindPos);
 
         batch.draw(assets.getBigBlindCoin(),
-            bigPos[0], bigPos[1], 16f, 16f);    //fick ändra size, var inte samma scale
+            bigPos[0], bigPos[1], ViewFloats.bigBlindCoinWidth, ViewFloats.bigBlindCoinHeight);
 
         batch.draw(assets.getSmallBlindCoin(),
-            smallPos[0], smallPos[1], 30f, 30f);
+            smallPos[0], smallPos[1], ViewFloats.smallBlindCoinWidth, ViewFloats.smallBlindCoinHeight);
     }
 
     public void drawCurrentBet(Batch batch, GameModel gm) {
         String text = "Current bet: " + gm.getCurrentBet();
-        assets.bigFont.draw(batch, text, 0f, 15f);
+        assets.bigFont.draw(batch, text, ViewFloats.currBetX, ViewFloats.currBetY);
     }
 
     public void drawBalance(Batch batch, GameModel gm) {
