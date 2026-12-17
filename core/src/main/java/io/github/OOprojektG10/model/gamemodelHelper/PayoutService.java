@@ -5,6 +5,7 @@ import io.github.OOprojektG10.model.GameModel;
 import io.github.OOprojektG10.model.Player;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class PayoutService {
     private final HandEvaluator handEval = new HandEvaluator();
@@ -19,7 +20,7 @@ public class PayoutService {
         return(handEval.getHandValue(hand, gm.getRiver()));
     }
 
-    public ArrayList<Player> getWinner(ArrayList<Player> players){
+    public ArrayList<Player> getWinner(List<Player> players){
         ArrayList<Integer> winningPlayers;
         ArrayList<Player> winningPlayer = new ArrayList<>();
         ArrayList<Score> hands = new ArrayList<>();

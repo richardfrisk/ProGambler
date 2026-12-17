@@ -230,7 +230,7 @@ class BettingManagerTest {
 
     private static class TestGameModel extends GameModel {
         TestGameModel() {
-            super(1000, new Deck(), new ArrayList<>(List.of(Difficulty.Easy)), 100);
+            super(new Deck(), new ArrayList<>(List.of(Difficulty.Easy)), 100);
         }
 
         @Override
