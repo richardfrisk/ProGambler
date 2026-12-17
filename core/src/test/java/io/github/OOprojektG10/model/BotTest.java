@@ -2,6 +2,7 @@ package io.github.OOprojektG10.model;
 
 import com.badlogic.gdx.Application;
 import com.badlogic.gdx.Gdx;
+import io.github.OOprojektG10.model.botstates.Advanced;
 import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.Proxy;
@@ -14,6 +15,17 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class BotTest {
+
+    @Test
+    void reportsDifficultyFromItsStrategy() {
+        assertEquals("Easy", BotFactory.createBot(1000, Difficulty.Easy).getDifficulty());
+        assertEquals("Medium", BotFactory.createBot(1000, Difficulty.Medium).getDifficulty());
+        assertEquals("Hard", BotFactory.createBot(1000, Difficulty.Hard).getDifficulty());
+        assertEquals("Expert", BotFactory.createBot(1000, Difficulty.Expert).getDifficulty());
+        assertEquals("default :/", new Bot(1000, new Advanced(1, 1, 0)).getDifficulty());
+        assertEquals("default :/", new Bot(1000, (game, player) ->
+            new BotAction(Move.CHECK, 0)).getDifficulty());
+    }
 
     @Test
     void makeMoveRunsStrategyAndAppliesItsActionAfterDelay() throws Exception {
