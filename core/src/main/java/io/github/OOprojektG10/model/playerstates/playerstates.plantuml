@@ -62,10 +62,10 @@ title __PLAYERSTATES's Class Diagram__\n
   }
   
 
-  io.github.OOprojektG10.model.playerstates.Folded .up.|> io.github.OOprojektG10.model.playerState
-  io.github.OOprojektG10.model.playerstates.Out .up.|> io.github.OOprojektG10.model.playerState
-  io.github.OOprojektG10.model.playerstates.Played .up.|> io.github.OOprojektG10.model.playerState
-  io.github.OOprojektG10.model.playerstates.Unplayed .up.|> io.github.OOprojektG10.model.playerState
+  io.github.OOprojektG10.model.playerstates.Folded .up.|> io.github.OOprojektG10.model.PlayerState
+  io.github.OOprojektG10.model.playerstates.Out .up.|> io.github.OOprojektG10.model.PlayerState
+  io.github.OOprojektG10.model.playerstates.Played .up.|> io.github.OOprojektG10.model.PlayerState
+  io.github.OOprojektG10.model.playerstates.Unplayed .up.|> io.github.OOprojektG10.model.PlayerState
 
 
 right footer

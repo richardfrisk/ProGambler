@@ -4,19 +4,75 @@ title __CONTROLLER's Class Diagram__\n
 
   namespace io.github.OOprojektG10 {
     namespace controller {
+      class io.github.OOprojektG10.controller.ControllerFloats {
+          {static} + allInButtonX : float
+          {static} + allInButtonY : float
+          {static} + callButtonX : float
+          {static} + callButtonY : float
+          {static} + cheatSheetButtonX : float
+          {static} + cheatSheetButtonY : float
+          {static} + cheatSheetHeight : float
+          {static} + cheatSheetImageX : float
+          {static} + cheatSheetImageY : float
+          {static} + cheatSheetWidth : float
+          {static} + foldButtonX : float
+          {static} + foldButtonY : float
+          {static} + gameButtonScale : float
+          {static} + menuButtonScale : float
+          {static} + playerSliderHeight : float
+          {static} + playerSliderWidth : float
+          {static} + raiseButtonX : float
+          {static} + raiseButtonY : float
+          {static} + raiseSliderHeight : float
+          {static} + raiseSliderWidth : float
+          {static} + raiseSliderX : float
+          {static} + raiseSliderY : float
+      }
+    }
+  }
+  
+
+  namespace io.github.OOprojektG10 {
+    namespace controller {
+      class io.github.OOprojektG10.controller.EndGameController {
+          ~ difficulty : String
+          ~ endGameButton : TextButton
+          ~ onBackToMenu : Runnable
+          + EndGameController()
+          + addButtonsTo()
+          + create()
+          + getDifficulty()
+          + setDifficulty()
+          + update()
+      }
+    }
+  }
+  
+
+  namespace io.github.OOprojektG10 {
+    namespace controller {
       class io.github.OOprojektG10.controller.GameController {
+          ~ allInButton : TextButton
           ~ callButton : TextButton
+          ~ cheatSheetButton : TextButton
+          ~ cheatSheetImage : Image
           ~ foldButton : TextButton
           ~ raiseAmountSlider : Slider
           ~ raiseButton : TextButton
+          - difficulty : String
           + GameController()
           + addButtonsTo()
+          + cheatSheetMenu()
           + create()
           + drawRaiseAmount()
-          + onGameUpdated()
+          + getDifficulty()
+          + playerAllIn()
           + playerCalls()
           + playerFolds()
           + playerRaises()
+          + setDifficulty()
+          + update()
+          + updateSlider()
           - getCurrentPlayer()
       }
     }
@@ -27,6 +83,7 @@ title __CONTROLLER's Class Diagram__\n
     namespace controller {
       enum GameEvent {
         GAME_ENDED
+        PLAYER_ALLIN
         PLAYER_CALLED
         PLAYER_FOLDED
         PLAYER_RAISED
@@ -38,16 +95,46 @@ title __CONTROLLER's Class Diagram__\n
 
   namespace io.github.OOprojektG10 {
     namespace controller {
-      interface io.github.OOprojektG10.controller.GameObserver {
-          {abstract} + onGameUpdated()
+      interface io.github.OOprojektG10.controller.IController {
+          {static} + difficulty : String
+          {abstract} + addButtonsTo()
+          {abstract} + create()
+          {abstract} + getDifficulty()
+          {abstract} + setDifficulty()
+          {abstract} + update()
       }
     }
   }
   
 
-  io.github.OOprojektG10.controller.GameController .up.|> io.github.OOprojektG10.controller.GameObserver
+  namespace io.github.OOprojektG10 {
+    namespace controller {
+      class io.github.OOprojektG10.controller.MainMenuController {
+          ~ difficulty : String
+          ~ difficultyButtons : ButtonGroup<CheckBox>
+          ~ onStart : IntConsumer
+          ~ playerCount : Slider
+          ~ quitButton : TextButton
+          ~ startGameButton : TextButton
+          + MainMenuController()
+          + addButtonsTo()
+          + create()
+          + getDifficulty()
+          + setDifficulty()
+          + update()
+          - initializeRadioButtons()
+      }
+    }
+  }
+  
+
+  io.github.OOprojektG10.controller.EndGameController .up.|> io.github.OOprojektG10.controller.IController
+  io.github.OOprojektG10.controller.GameController .up.|> io.github.OOprojektG10.controller.IController
   io.github.OOprojektG10.controller.GameController o-- io.github.OOprojektG10.view.Assets : assets
+  io.github.OOprojektG10.controller.GameController o-- io.github.OOprojektG10.model.gamemodelHelper.BettingManager : bettingManager
   io.github.OOprojektG10.controller.GameController o-- io.github.OOprojektG10.model.GameModel : model
+  io.github.OOprojektG10.controller.MainMenuController .up.|> io.github.OOprojektG10.controller.IController
+  io.github.OOprojektG10.controller.MainMenuController o-- io.github.OOprojektG10.view.Assets : assets
 
 
 right footer

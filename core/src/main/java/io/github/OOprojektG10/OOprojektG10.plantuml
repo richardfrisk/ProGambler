@@ -1,291 +1,308 @@
-plantuml
-@startuml ProGambler-classes
-title ProGambler – Klassdiagram
+@startuml ProGambler
+title ProGambler – klassdiagram
 skinparam classAttributeIconSize 0
 skinparam packageStyle rectangle
 hide empty members
+left to right direction
 
-class ApplicationAdapter <<libGDX>>
-
-package "io.github.OOprojektG10.lwjgl3" {
+package lwjgl3 {
   class Lwjgl3Launcher {
-    + {static} main(args : String[]) : void
+    + {static} main(args : String[])
   }
+  class StartupHelper
 }
 
 package "io.github.OOprojektG10" {
-  class Main {
-    ~ players : ArrayList<Player>
-    ~ model : GameModel
-    ~ controller : GameController
-    ~ draw : DrawPanel
-    + create() : void
-    + resize(width : int, height : int) : void
-    + render() : void
-    + dispose() : void
+  class Main extends ApplicationAdapter {
+    - draw : DrawPanel
+    + create()
+    + startGame(playerCount : int)
+    + render()
+    + resize(w : int, h : int)
+    + dispose()
   }
 }
 
-package "io.github.OOprojektG10.controller" {
-  interface GameObserver {
-    + onGameUpdated(event : GameEvent) : void
+package controller {
+  interface IController {
+    + addButtonsTo(stage : Stage)
+    + update(batch : Batch)
+    + getDifficulty() : String
+    + setDifficulty(d : String)
   }
+  class MainMenuController {
+    - startGameButton : TextButton
+    - quitButton : TextButton
+    - difficultyButtons : ButtonGroup<CheckBox>
+    - playerCount : Slider
+    - onStart : IntConsumer
+    + create()
+  }
+  class GameController {
+    - model : GameModel
+    - bettingManager : BettingManager
+    - raiseButton, callButton, foldButton, allInButton, cheatSheetButton : TextButton
+    - raiseAmountSlider : Slider
+    + create()
+    + playerCalls()
+    + playerRaises(amount : int)
+    + playerAllIn()
+    + playerFolds()
+    + updateSlider()
+  }
+  class EndGameController {
+    - endGameButton : TextButton
+    - onBackToMenu : Runnable
+    + create()
+  }
+  class ControllerFloats <<constants>>
   enum GameEvent {
     PLAYER_FOLDED
     PLAYER_CALLED
     PLAYER_RAISED
+    PLAYER_ALLIN
     ROUND_CHANGED
-    GAME_ENDED
   }
-  class "GameController" as CGameController {
-    - model : GameModel
-    - assets : Assets
-    ~ raiseButton : TextButton
-    ~ callButton : TextButton
-    ~ foldButton : TextButton
-    ~ raiseAmountSlider : Slider
-    + GameController(model : GameModel)
-    + create() : void
-    + drawRaiseAmount(batch : Batch) : void
-    + playerCalls() : void
-    + playerRaises(amount : int) : void
-    + playerFolds() : void
-    + onGameUpdated(event : GameEvent) : void
-    + addButtonsTo(stage : Stage) : void
-  }
+  IController <|.. MainMenuController
+  IController <|.. GameController
+  IController <|.. EndGameController
 }
 
-package "io.github.OOprojektG10.model" {
+package view {
+  class DrawPanel {
+    - screen : IScreen
+    - controller : IController
+    - dealer : GameModel
+    - assets : Assets
+    - viewport : FitViewport
+    - stage : Stage
+    + create()
+    + render()
+    + startGame(gm : GameModel)
+    + setMainMenu()
+    + changeScreenButtonsTo(c : IController)
+  }
+  interface IScreen {
+    + drawEverything(batch : SpriteBatch)
+  }
+  class Assets {
+    + bigFont, smallFont : BitmapFont
+    + skin : Skin
+    + load()
+    + getCard(suit : String, rank : int) : TextureRegion
+    + getplayers(i : int) : TextureRegion
+    + dispose()
+  }
+  class DrawActions {
+    + draw(p : Player, centerX : float, baselineY : float)
+  }
+  class ViewFloats <<constants>>
+  package screens {
+    class DrawMainMenu
+    class DrawGameScreen {
+      - dealer : GameModel
+      + drawRiver(), drawHand(), drawPlayers()
+      + drawBlinds(), drawPot(), drawActions()
+      + toggleDebug()
+    }
+  }
+  IScreen <|.. DrawMainMenu
+  IScreen <|.. DrawGameScreen
+}
+
+package model {
   class GameModel {
     - pot : int
-    - contributions : int
     - currentBet : int
-    - blindCoinPos : int
     - bigBlind : int
-    - currentPlayer : int
-    - dealerPos : int
-    - botsRunning : boolean
-    - handEval : HandEvaluator
-    - river : ArrayList<Card>
-    - deck : Deck
+    - gameOver : boolean
     - players : ArrayList<Player>
-    + GameModel(startingChips : int, deck : Deck, players : ArrayList<Player>, initialBlind : int)
-    + act(caller : Player, action : Move, raiseTo : int) : void
-    + getWinner(players : ArrayList<Player>) : ArrayList<Player>
+    - river : ArrayList<Card>
+    + GameModel(deck : Deck, difficulties : ArrayList<Difficulty>, initialBlind : int)
+    + getPlayers() : List<Player>
     + getActivePlayers() : ArrayList<Player>
-    + activePlayersCount(players : ArrayList<Player>) : int
-    + setChipsOnTableToZero() : void
     + getRiver() : ArrayList<Card>
-    + getPot() : int
-    + getContributions() : int
-    + getCurrentBet() : int
-    + getBlindCoinPos() : int
-    + getBigBlind() : int
-    + getCurrentPlayer() : int
-    + getDealerPos() : int
-    + getPlayers() : ArrayList<Player>
+    + handleActed()
+    + advancePlayer()
+    + isGameOver() : boolean
   }
-  class Player {
+  abstract class Player {
     - chip_count : int
     + contribution : int
     - hand : Card[]
     - last_move : Move
-    - lastActionAmount : int
-    - state : playerState
-    + Player(chipCount : int)
-    + set_hand(c1 : Card, c2 : Card) : void
-    + set_state(state : playerState) : void
-    + get_stateString() : String
-    + set_last_move(move : Move) : void
-    + get_hand() : Card[]
-    + get_lastmove() : Move
-    + isActive() : boolean
-    + get_chipCount() : int
-    + getLastActionAmount() : int
-    + resetLastActionAmount() : void
-    + fold() : void
+    + fold()
     + call(bet : int) : int
-    + check() : void
+    + check()
     + raiseBy(bet : int) : int
-    + add_chips(chips : int) : void
-    + pay_chips(chips : int) : int
+    + set_state(s : PlayerState)
+    + getDifficulty() : String
   }
+  class Human
   class Bot {
-    ~ handScore : Score
-    + Bot(chipCount : int)
-    + makeMove(model : GameModel) : void
+    - strategy : BotState
+    + makeMove(gm : GameModel)
+  }
+  class BotFactory {
+    + {static} createBot(chips : int, d : Difficulty) : Bot
+  }
+  interface BotState {
+    + decide(model : GameModel, bot : Bot) : BotAction
+  }
+  class BotAction {
+    - move : Move
+    - amount : int
   }
   class Card {
     - rank : String
     - suit : String
-    - rankValueMap : HashMap<String, Integer>
-    + Card(rank : String, suit : String)
-    + getRank() : String
-    + getSuit() : String
     + translateRankToInt() : int
   }
   class Deck {
     - cards : List<Card>
-    + Deck()
-    + shuffle() : void
+    + shuffle()
     + drawCard() : Card
-    + getCardsRemaining() : int
   }
-  class HandEvaluator {
-    + getHandValue(hand : Card[], river : ArrayList<Card>) : Score
-    + determineWiningHand(hands : ArrayList<Score>) : ArrayList<Integer>
-  }
-  class Score {
-    - weight : int
-    - name : String
-    - value : int
-    + getWeight() : int
-    + getName() : String
-    + getValue() : int
+  class EquityCalculator {
+    + {static} estimate(hand, board, opponents, sims) : double
   }
   enum Move {
     FOLD
     CALL
     RAISE
     CHECK
+    ALLIN
     OUT
   }
-  interface playerState {
-    + get_stateString(player : Player) : String
-    + fold(player : Player) : void
-    + call(player : Player, bet : int) : int
-    + check(player : Player) : void
-    + raise(player : Player, bet : int) : int
+  enum Difficulty {
+    Easy
+    Medium
+    Hard
+    Expert
   }
-  class "GameController" as MGameController {
-    - model : GameModel
-    + playerCalls() : void
-    + playerRaises(amount : int) : void
-    + playerFolds() : void
-    + onGameUpdated(event : GameEvent) : void
+  interface PlayerState {
+    + get_stateString(p : Player) : String
+    + fold(p : Player)
+    + call(p : Player, bet : int) : int
+    + check(p : Player)
+    + raise(p : Player, bet : int) : int
   }
-  note bottom of MGameController
-    Dubblett av controller.GameController
-    utan UI-delar (används i testerna).
-  end note
+
+  package botstates {
+    class Easy
+    class Advanced {
+      - simulations : int
+      - aggression : double
+      - callBuffer : double
+    }
+  }
+  package playerstates {
+    class Unplayed
+    class Played
+    class Folded
+    class Out
+  }
+  package gamemodelHelper {
+    class BettingManager {
+      + act(caller : Player, action : Move, raiseTo : int)
+    }
+    class BotRunner {
+      + playBots()
+    }
+    class RoundManager {
+      + startNewStreet()
+      + dealCards()
+    }
+    class TablePositions {
+      - dealerPos : int
+      - blindCoinPos : int
+      - currentPlayer : int
+    }
+    class PayoutService {
+      + payOut()
+      + getWinner(players) : ArrayList<Player>
+    }
+    class HandEvaluator {
+      + getHandValue(hand, river) : Score
+      + determineWiningHand(hands) : ArrayList<Integer>
+    }
+    class Score {
+      - name : String
+      - weight : int
+      - value : int
+    }
+  }
+
+  Player <|-- Human
+  Player <|-- Bot
+  BotState <|.. Easy
+  BotState <|.. Advanced
+  PlayerState <|.. Unplayed
+  PlayerState <|.. Played
+  PlayerState <|.. Folded
+  PlayerState <|.. Out
 }
 
-package "io.github.OOprojektG10.model.playerstates" {
-  class Unplayed
-  class Played
-  class Folded
-  class Out
-}
-
-package "io.github.OOprojektG10.view" {
-  class DrawPanel {
-    - assets : Assets
-    - screen : DrawScreen
-    - spritebatch : SpriteBatch
-    - stage : Stage
-    - dealer : GameModel
-    - controller : GameController
-    - viewFloats : ViewFloats
-    ~ viewport : FitViewport
-    + create() : void
-    + resize(width : int, height : int) : void
-    + render() : void
-    + dispose() : void
-  }
-  class DrawScreen {
-    ~ positions : ArrayList<float[]>
-    - assets : Assets
-    + drawRiver(batch : SpriteBatch, cards : ArrayList<Card>) : void
-    + drawHand(batch : Batch, gm : GameModel) : void
-    + drawBackground(batch : SpriteBatch, model : GameModel) : void
-    + drawPlayers(batch : SpriteBatch, model : GameModel) : void
-    + drawCurrPlayer(batch : Batch, gm : GameModel) : void
-    + drawPot(batch : Batch, gm : GameModel) : void
-    + drawBlinds(batch : Batch, gm : GameModel) : void
-    + drawCurrentBet(batch : Batch, gm : GameModel) : void
-    + drawBalance(batch : Batch, gm : GameModel) : void
-    + drawActions(batch : SpriteBatch, gm : GameModel) : void
-    + drawDebug(batch : Batch, gm : GameModel) : void
-  }
-  class DrawActions {
-    - batch : SpriteBatch
-    - font : BitmapFont
-    - layout : GlyphLayout
-    + draw(player : Player, centerX : float, baselineY : float) : void
-  }
-  class Assets {
-    - background : Texture
-    - BigBlindCoin : Texture
-    - SmallBlindCoin : Texture
-    - suits : Map<String, TextureRegion[]>
-    - playerSprites : TextureRegion[]
-    + bigFont : BitmapFont
-    + smallFont : BitmapFont
-    + skin : Skin
-    + turnCoin : Texture
-    + load() : void
-    + loadTexture(filename : String) : Texture
-    + loadCardSheet(suit : String, filename : String) : void
-    + loadPLayerSheet(filename : String) : void
-    + getplayers(player : int) : TextureRegion
-    + getTurnCoin() : Texture
-    + getBackground() : Texture
-    + getBigBlindCoin() : Texture
-    + getSmallBlindCoin() : Texture
-    + getCard(suit : String, rank : int) : TextureRegion
-    + dispose() : void
-  }
-  class ViewFloats {
-    ~ positions : ArrayList<float[]>
-    ~ playerPositions : ArrayList<float[]>
-    + {static} screenWidth : float
-    + {static} screenHeight : float
-  }
-}
-
-Main --|> ApplicationAdapter
-Bot --|> Player
-CGameController ..|> GameObserver
-MGameController ..|> GameObserver
-Unplayed ..|> playerState
-Played ..|> playerState
-Folded ..|> playerState
-Out ..|> playerState
-
+' --- Relationer ---
 Lwjgl3Launcher ..> Main : skapar
-Main *-- GameModel
-Main *-- CGameController
 Main *-- DrawPanel
-Main o-- "1..*" Player
+Main ..> GameModel : skapar
+Main ..> Difficulty
 
-GameModel o-- "1..*" Player : players
-GameModel *-- Deck
-GameModel *-- HandEvaluator
-GameModel o-- "0..5" Card : river
-Deck *-- "0..52" Card
-Player --> playerState : state
-Player --> "0..2" Card : hand
-Player --> Move : last_move
-Bot --> Score
-Bot ..> GameModel : act()
-HandEvaluator ..> Score
-HandEvaluator ..> Card
-Unplayed ..> Move
-
-CGameController --> GameModel
-CGameController *-- Assets
-CGameController ..> GameEvent
-CGameController ..> Move
-MGameController --> GameModel
-MGameController ..> GameEvent
-
-DrawPanel --> GameModel : dealer
-DrawPanel --> CGameController
-DrawPanel *-- DrawScreen
 DrawPanel *-- Assets
-DrawPanel --> ViewFloats
-DrawScreen --> Assets
-DrawScreen ..> DrawActions : skapar
+DrawPanel o-- "1" IScreen
+DrawPanel o-- "1" IController
+DrawPanel --> GameModel
+DrawPanel ..> GameController : skapar
+DrawPanel ..> MainMenuController : skapar
+DrawPanel ..> EndGameController : skapar
+DrawPanel ..> DrawGameScreen : skapar
+DrawPanel ..> DrawMainMenu : skapar
+
+DrawGameScreen --> GameModel
+DrawGameScreen --> Assets
+DrawGameScreen ..> DrawActions
+DrawGameScreen ..> ViewFloats
+DrawMainMenu --> Assets
 DrawActions ..> Player
-DrawActions ..> Move
+
+GameController --> GameModel
+GameController --> BettingManager
+GameController --> Assets
+MainMenuController --> Assets
+EndGameController --> Assets
+GameController ..> ControllerFloats
+MainMenuController ..> ControllerFloats
+
+GameModel *-- "1..*" Player
+GameModel *-- "0..5" Card : river
+GameModel --> Deck
+GameModel *-- TablePositions
+GameModel *-- PayoutService
+GameModel *-- BotRunner
+GameModel *-- RoundManager
+GameModel ..> BotFactory
+
+BotFactory ..> Bot : skapar
+Bot --> BotState : strategy
+Bot ..> BettingManager
+BotState ..> BotAction
+BotAction --> Move
+Advanced ..> EquityCalculator
+
+Player --> PlayerState : state
+Player o-- "0..2" Card : hand
+Player --> Move : last_move
+Deck *-- "52" Card
+
+BettingManager --> GameModel
+BotRunner --> GameModel
+RoundManager --> GameModel
+RoundManager --> TablePositions
+TablePositions --> GameModel
+PayoutService --> GameModel
+PayoutService *-- HandEvaluator
+HandEvaluator ..> Score : skapar
+EquityCalculator ..> HandEvaluator
+EquityCalculator ..> Deck
 @enduml

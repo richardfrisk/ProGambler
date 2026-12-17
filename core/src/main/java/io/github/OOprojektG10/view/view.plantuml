@@ -6,6 +6,8 @@ title __VIEW's Class Diagram__\n
     namespace view {
       class io.github.OOprojektG10.view.Assets {
           + bigFont : BitmapFont
+          + cheatSheet : Texture
+          + endGameScreen : Texture
           + skin : Skin
           + smallFont : BitmapFont
           + turnCoin : Texture
@@ -15,16 +17,16 @@ title __VIEW's Class Diagram__\n
           - background : Texture
           {static} - cardColon : int
           {static} - cardRow : int
-          - cardSheet : Texture
           {static} - playerColon : int
           {static} - playerRow : int
-          - playerSheet : Texture
           - playerSprites : TextureRegion[]
           - suits : Map<String, TextureRegion[]>
           + dispose()
           + getBackground()
           + getBigBlindCoin()
           + getCard()
+          + getCheatSheet()
+          + getEndGameScreen()
           + getSmallBlindCoin()
           + getTurnCoin()
           + getplayers()
@@ -54,14 +56,22 @@ title __VIEW's Class Diagram__\n
   namespace io.github.OOprojektG10 {
     namespace view {
       class io.github.OOprojektG10.view.DrawPanel {
-          ~ viewport : FitViewport
+          ~ onStart : IntConsumer
+          - difficulty : String
           - spritebatch : SpriteBatch
           - stage : Stage
+          - viewport : FitViewport
           + DrawPanel()
+          + changeScreenButtonsTo()
           + create()
           + dispose()
+          + drawDifficulty()
+          + getDifficulty()
           + render()
           + resize()
+          + setMainMenu()
+          + startGame()
+          - setScreen()
       }
     }
   }
@@ -69,20 +79,8 @@ title __VIEW's Class Diagram__\n
 
   namespace io.github.OOprojektG10 {
     namespace view {
-      class io.github.OOprojektG10.view.DrawScreen {
-          ~ positions : ArrayList<float[]>
-          + DrawScreen()
-          + drawActions()
-          + drawBackground()
-          + drawBalance()
-          + drawBlinds()
-          + drawCurrPlayer()
-          + drawCurrentBet()
-          + drawDebug()
-          + drawHand()
-          + drawPlayers()
-          + drawPot()
-          + drawRiver()
+      interface io.github.OOprojektG10.view.IScreen {
+          {abstract} + drawEverything()
       }
     }
   }
@@ -91,21 +89,41 @@ title __VIEW's Class Diagram__\n
   namespace io.github.OOprojektG10 {
     namespace view {
       class io.github.OOprojektG10.view.ViewFloats {
+          {static} + bigBlindCoinHeight : float
+          {static} + bigBlindCoinWidth : float
+          {static} + cardHeight : float
+          {static} + cardResolution : float
+          {static} + cardSpacing : float
+          {static} + currBetX : float
+          {static} + currBetY : float
+          {static} + difficultyX : float
+          {static} + difficultyY : float
+          {static} + endScreenFloatX : float
+          {static} + endScreenFloatY : float
+          {static} + playerPositions : ArrayList<float[]>
+          {static} + potX : float
+          {static} + potY : float
+          {static} + riverPosX : float
+          {static} + riverPosY : float
           {static} + screenHeight : float
           {static} + screenWidth : float
-          ~ playerPositions : ArrayList<float[]>
-          ~ positions : ArrayList<float[]>
+          {static} + smallBlindCoinHeight : float
+          {static} + smallBlindCoinWidth : float
+          {static} + smallFontScale : float
+          {static} + turnCoinHeight : float
+          {static} + turnCoinWidth : float
+          {static} + usercardHeight : float
+          {static} + usercardWidth : float
+          {static} + usercardY : float
       }
     }
   }
   
 
   io.github.OOprojektG10.view.DrawPanel o-- io.github.OOprojektG10.view.Assets : assets
-  io.github.OOprojektG10.view.DrawPanel o-- io.github.OOprojektG10.controller.GameController : controller
+  io.github.OOprojektG10.view.DrawPanel o-- io.github.OOprojektG10.controller.IController : controller
   io.github.OOprojektG10.view.DrawPanel o-- io.github.OOprojektG10.model.GameModel : dealer
-  io.github.OOprojektG10.view.DrawPanel o-- io.github.OOprojektG10.view.DrawScreen : screen
-  io.github.OOprojektG10.view.DrawPanel o-- io.github.OOprojektG10.view.ViewFloats : viewFloats
-  io.github.OOprojektG10.view.DrawScreen o-- io.github.OOprojektG10.view.Assets : assets
+  io.github.OOprojektG10.view.DrawPanel o-- io.github.OOprojektG10.view.IScreen : screen
 
 
 right footer
