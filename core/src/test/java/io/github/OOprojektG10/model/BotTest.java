@@ -59,7 +59,7 @@ class BotTest {
                 strategyInvoked.set(true);
                 return new BotAction(Move.FOLD, 0);
             });
-            model.getPlayers().set(1, bot);
+            model.replacePlayer(1, bot);
             model.setCurrentPlayer(1);
 
             bot.makeMove(model);
@@ -72,11 +72,11 @@ class BotTest {
         }
     }
 
-    private static class StableGameModel extends GameModel {
+    private static class StableGameModel extends TestGameModel {
         private int currentPlayer;
 
         StableGameModel() {
-            super(1000, new Deck(), new ArrayList<>(List.of(Difficulty.Easy)), 100);
+            super(new Deck(), new ArrayList<>(List.of(Difficulty.Easy)), 100);
         }
 
         @Override

@@ -73,7 +73,6 @@ class GameControllerTest {
 
     private ControllerFixture createFixture(int currentBet) {
         GameModel model = new GameModel(
-            1000,
             new Deck(),
             new ArrayList<>(List.of(Difficulty.Easy)),
             100

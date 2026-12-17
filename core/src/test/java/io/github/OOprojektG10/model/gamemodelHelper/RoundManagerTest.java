@@ -109,7 +109,6 @@ class RoundManagerTest {
 
     private GameModel createModel(Deck deck) {
         return new GameModel(
-            1000,
             deck,
             new ArrayList<>(List.of(Difficulty.Easy)),
             100

@@ -22,7 +22,6 @@ class GameModelTest {
     @Test
     void createsHumanAndConfiguredBotPlayers() {
         GameModel model = new GameModel(
-            1000,
             new Deck(),
             new ArrayList<>(List.of(Difficulty.Easy)),
             100
@@ -36,7 +35,6 @@ class GameModelTest {
     @Test
     void resetLastActionsClearsMoveAndAmountForEveryPlayer() {
         GameModel model = new GameModel(
-            1000,
             new Deck(),
             new ArrayList<>(List.of(Difficulty.Easy)),
             100
@@ -94,7 +92,6 @@ class GameModelTest {
     void drawCardConsumesOneCardFromDeck() {
         Deck deck = new Deck();
         GameModel model = new GameModel(
-            1000,
             deck,
             new ArrayList<>(List.of(Difficulty.Easy)),
             100
@@ -147,7 +144,7 @@ class GameModelTest {
         model.getPlayers().get(0).set_state(new Played());
         model.getPlayers().get(1).set_state(new Out());
 
-        assertEquals(1, model.activePlayersCount(model.getPlayers()));
+        assertEquals(1, model.activePlayersCount());
     }
 
     @Test
@@ -221,9 +218,16 @@ class GameModelTest {
         assertEquals(4, model.getRiver().size());
     }
 
+    @Test
+    void getPlayersReturnsAnUnmodifiableList() {
+        GameModel model = createModel();
+
+        assertThrows(UnsupportedOperationException.class,
+            () -> model.getPlayers().set(0, new Human(1000)));
+    }
+
     private GameModel createModel() {
         return new GameModel(
-            1000,
             new Deck(),
             new ArrayList<>(List.of(Difficulty.Easy)),
             100
