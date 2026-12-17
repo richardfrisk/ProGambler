@@ -28,7 +28,6 @@ public class Main extends ApplicationAdapter {
     public void startGame(int playerCount) {
         createBotList(playerCount);
         GameModel model = new GameModel(1000, new Deck(), dif, 10);
-        BettingManager bMan = new BettingManager(model);
         draw.startGame(model);
     }
 
@@ -43,6 +42,7 @@ public class Main extends ApplicationAdapter {
     public void dispose() {draw.dispose();}
 
     private void createBotList(int playerCount) {
+        dif.clear(); //då nytt spel startas så tar man bort settings för bottar så man kan byta
         ArrayList<Difficulty> easyDif = new ArrayList<>(List.of(
             Difficulty.Easy, Difficulty.Easy, Difficulty.Easy, Difficulty.Easy, Difficulty.Easy, Difficulty.Easy
         ));;

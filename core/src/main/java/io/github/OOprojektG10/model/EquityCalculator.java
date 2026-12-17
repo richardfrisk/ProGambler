@@ -12,6 +12,11 @@ public class EquityCalculator {
     private EquityCalculator(){}
 
     public static double estimate(Card[] hand, ArrayList<Card> board, int nrOfOpponentes, int simulations){
+
+        if (simulations <= 0) {
+            throw new IllegalArgumentException("Number of simulations must be greater than zero");
+        }
+
         HandEvaluator evaluator = new HandEvaluator();
         List<Card> deck = new ArrayList<>(new Deck().getCards());
         deck.removeAll(Arrays.stream(hand).toList());
@@ -40,10 +45,10 @@ public class EquityCalculator {
             ArrayList<Integer> winers = evaluator.determineWiningHand(hands);
             if(winers.contains(0)){
                 if (winers.size()>1){
-                    wins =+ 0.5;
+                    wins += 1.0 / winers.size();
                 }
                 else{
-                    wins =+ 1;
+                    wins += 1;
                 }
             }
         }

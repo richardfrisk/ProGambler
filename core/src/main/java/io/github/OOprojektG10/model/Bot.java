@@ -1,6 +1,8 @@
 package io.github.OOprojektG10.model;
 
 import com.badlogic.gdx.Gdx;
+import io.github.OOprojektG10.model.botstates.Advanced;
+import io.github.OOprojektG10.model.botstates.Easy;
 import io.github.OOprojektG10.model.gamemodelHelper.BettingManager;
 import io.github.OOprojektG10.model.gamemodelHelper.Score;
 //import io.github.OOprojektG10.model.botstates.Hard;
@@ -29,7 +31,7 @@ public class Bot extends Player{
     public void makeMove(GameModel gm){
         MOVE_SCHEDULER.schedule(
             () -> Gdx.app.postRunnable(() -> makeMoveAfterDelay(gm)),
-            1000,
+            1500,
             TimeUnit.MILLISECONDS
         );
     }
@@ -40,5 +42,19 @@ public class Bot extends Player{
         bm.act(this, action.getMove(), action.getAmount());
     }
 
+    public String getDifficulty(){
+        if (strategy instanceof Easy) {
+            return "Easy";
+        } else if (strategy instanceof Advanced) {
+            if (((Advanced) strategy).getSimulations() == 100) {
+                return "Medium";
+            } else if (((Advanced) strategy).getSimulations() == 500) {
+                return "Hard";
+            } else if (((Advanced) strategy).getSimulations() == 2000) {
+                return "Expert";
+            }
+        }
+        return "default :/";
+    }
 }
 

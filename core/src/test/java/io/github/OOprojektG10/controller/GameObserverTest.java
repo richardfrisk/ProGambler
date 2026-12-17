@@ -1,4 +1,4 @@
-package io.github.OOprojektG10;
+package io.github.OOprojektG10.controller;
 
 import io.github.OOprojektG10.controller.GameEvent;
 import io.github.OOprojektG10.controller.GameObserver;

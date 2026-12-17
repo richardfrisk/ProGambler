@@ -1,4 +1,4 @@
-package io.github.OOprojektG10;
+package io.github.OOprojektG10.controller;
 
 import io.github.OOprojektG10.controller.GameController;
 import io.github.OOprojektG10.model.Difficulty;

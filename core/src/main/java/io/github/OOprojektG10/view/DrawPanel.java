@@ -1,6 +1,7 @@
 package io.github.OOprojektG10.view;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.ScreenUtils;
@@ -26,28 +27,24 @@ public class DrawPanel {
     private SpriteBatch spritebatch;
     private Stage stage;
     private GameModel dealer;
-    //private GameController gameController;
 
     private FitViewport viewport;
 
     private String difficulty;
 
-
     public DrawPanel(IntConsumer onStart) {
         this.onStart = onStart;
-        //dealer.testView();
     }
+
     public void create() {
         spritebatch = new SpriteBatch();
         viewport = new FitViewport(ViewFloats.screenWidth, ViewFloats.screenHeight);
         stage = new Stage(viewport);
-        changeScreenButtonsTo(new MainMenuController(onStart));
         Gdx.input.setInputProcessor(stage);
         assets = new Assets();
         assets.load();
-
+        setMainMenu();
         //gameScreen = new DrawGameScreen(assets, dealer);
-        screen = new DrawMainMenu(assets);
     }
 
     public void resize(int width, int height) {
@@ -56,23 +53,29 @@ public class DrawPanel {
 
     }
 
-
     public void render() {
         ScreenUtils.clear(0, 0, 0, 1);
         viewport.apply();
         spritebatch.setProjectionMatrix(viewport.getCamera().combined);
 
         if (dealer != null && dealer.isGameOver() && !(controller instanceof EndGameController)){
-            changeScreenButtonsTo(new EndGameController(onStart));
+            changeScreenButtonsTo(new EndGameController(this::setMainMenu));
         }
 
         spritebatch.begin();
+
+
+        if (controller instanceof GameController
+            && Gdx.input.isKeyJustPressed(Input.Keys.F10)
+            && screen instanceof DrawGameScreen gameScreen) {
+            gameScreen.toggleDebug();
+        }
 
         screen.drawEverything(spritebatch);
         controller.update(spritebatch);
 
         if (controller instanceof GameController) {
-            drawDebug();
+            drawDifficulty();
         }
 
         spritebatch.end();
@@ -101,7 +104,7 @@ public class DrawPanel {
 
     }
 
-    public void drawDebug(){
+    public void drawDifficulty(){
         assets.smallFont.draw(spritebatch, getDifficulty(), 0, 40);
     }
 
@@ -117,5 +120,11 @@ public class DrawPanel {
 
     public String getDifficulty() {
         return controller.getDifficulty();
+    }
+
+    public void setMainMenu(){
+        screen = new DrawMainMenu(assets);
+        changeScreenButtonsTo(new MainMenuController(onStart));
+        dealer = null;
     }
 }
