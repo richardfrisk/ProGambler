@@ -92,6 +92,85 @@ class GameModelTest {
         assertEquals(0, model.getCurrentPlayer());
     }
 
+    @Test
+    void drawCardConsumesOneCardFromDeck() {
+        Deck deck = new Deck();
+        GameModel model = new GameModel(
+            1000,
+            deck,
+            new ArrayList<>(List.of(Difficulty.Easy)),
+            100
+        );
+
+        int cardsBefore = deck.getCardsRemaining();
+
+        model.drawCard();
+
+        assertEquals(cardsBefore - 1, deck.getCardsRemaining());
+    }
+
+    @Test
+    void setChipsOnTableToZeroResetsContributionsAndCurrentBet() {
+        GameModel model = createModel();
+
+        model.setContributions(200);
+        model.setCurrentBet(100);
+
+        model.setChipsOnTableToZero();
+
+        assertEquals(0, model.getContributions());
+        assertEquals(0, model.getCurrentBet());
+        assertEquals(0, model.getPot());
+    }
+
+    @Test
+    void getPlayerStateStringReturnsCorrectState() {
+        GameModel model = createModel();
+
+        model.getPlayers().get(0).set_state(new Out());
+
+        assertEquals("OUT", model.getPlayerStateString(0));
+    }
+
+    @Test
+    void getActivePlayersExcludesOutPlayers() {
+        GameModel model = createModel();
+
+        model.getPlayers().get(0).set_state(new Unplayed());
+        model.getPlayers().get(1).set_state(new Out());
+
+        assertEquals(1, model.getActivePlayers().size());
+    }
+
+    @Test
+    void activePlayersCountOnlyCountsPlayedAndUnplayedPlayers() {
+        GameModel model = createModel();
+
+        model.getPlayers().get(0).set_state(new Played());
+        model.getPlayers().get(1).set_state(new Out());
+
+        assertEquals(1, model.activePlayersCount(model.getPlayers()));
+    }
+
+    @Test
+    void getSmallBlindPosReturnsPreviousPlayer() {
+        GameModel model = createModel();
+
+        model.getTablePostitions().setBlindCoinPos(0);
+
+        assertEquals(1, model.getSmallBlindPos());
+    }
+
+    @Test
+    void getSmallBlindPosSkipsOutPlayers() {
+        GameModel model = createModel();
+
+        model.getTablePostitions().setBlindCoinPos(0);
+        model.getPlayers().get(1).set_state(new Out());
+
+        assertEquals(0, model.getSmallBlindPos());
+    }
+
     private GameModel createModel() {
         return new GameModel(
             1000,
