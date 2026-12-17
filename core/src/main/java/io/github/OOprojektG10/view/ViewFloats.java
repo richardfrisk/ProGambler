@@ -13,7 +13,7 @@ public class ViewFloats {
         new float[]{165f, 130f},
         new float[]{230f, 125f},
         new float[]{250f, 85f}
-        ));
+    ));
 
     public final static float screenWidth = 320f;
     public final static float screenHeight = 180f;
@@ -22,7 +22,7 @@ public class ViewFloats {
     public final static float riverPosX = 100f;
     public final static float riverPosY = 77f;
     public final static float cardHeight = 28f;
-    public final static float cardResolution = 20f / 28f ;
+    public final static float cardResolution = 20f / 28f;
     public final static float cardSpacing = 5f;
 
 
@@ -37,9 +37,13 @@ public class ViewFloats {
     public final static float smallBlindCoinWidth = 30f;
     public final static float smallBlindCoinHeight = 30f;
 
+    //TurnCoinFloats
+    public final static float turnCoinWidth = 28f;
+    public final static float turnCoinHeight = 20f;
+
     //currBetFloats
     public final static float currBetX = 0f;
-    public final static float getCurrBetY = 15f;
+    public final static float currBetY = 15f;
 
     //PotFloats
     public final static float potX = 0f;
@@ -47,32 +51,12 @@ public class ViewFloats {
 
     //EndScreenFloats
     public final static float endScreenFloatX = 0f;
-    public final static float endScreenfloatY = 30f;
+    public final static float endScreenFloatY = 30f;
 
+    //smallFontScale
+    public final static float smallFontScale = 0.5f;
 
-    //GameButtonFloats
-    public final static float raiseButtonX = 200f;
-    public final static float raiseButtonY = 10f;
-
-    public final static float callButtonX = 242f;
-    public final static float callButtonY = 10f;
-
-    public final static float foldButtonX = 273f;
-    public final static float foldButtonY = 10f;
-
-    public final static float allInButtonX = 242f;
-    public final static float allInButtonY = 25f;
-
-    public final static float cheatSheetButtonX = 242f;
-    public final static float cheatSheetButtonY = 165f;
-
-    public final static float cheatSheetImageX = 260f;
-    public final static float cheatSheetImageY = 90f;
-
-    public final static float raiseSliderX = 206f;
-    public final static float raiseSliderY = 20f;
-
-    public final static float setScale = 0.3f;
-
-
+    //difficultyFloats
+    public final static float difficultyX = 0f;
+    public final static float difficultyY = 40f;
 }

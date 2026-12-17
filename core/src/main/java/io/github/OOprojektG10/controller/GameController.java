@@ -12,7 +12,6 @@ import io.github.OOprojektG10.model.Move;
 import io.github.OOprojektG10.model.Player;
 import io.github.OOprojektG10.model.gamemodelHelper.BettingManager;
 import io.github.OOprojektG10.view.Assets;
-import io.github.OOprojektG10.view.ViewFloats;
 
 public class GameController implements IController {
 
@@ -56,28 +55,28 @@ public class GameController implements IController {
         updateSlider();
 
 
-        raiseButton.setPosition(ViewFloats.raiseButtonX, ViewFloats.raiseButtonY);
+        raiseButton.setPosition(ControllerFloats.raiseButtonX, ControllerFloats.raiseButtonY);
         raiseButton.setTransform(true);
-        raiseButton.setScale(ViewFloats.setScale);
+        raiseButton.setScale(ControllerFloats.gameButtonScale);
 
-        callButton.setPosition(ViewFloats.callButtonX + raiseButton.getMaxWidth(), ViewFloats.callButtonY);
+        callButton.setPosition(ControllerFloats.callButtonX + raiseButton.getMaxWidth(), ControllerFloats.callButtonY);
         callButton.setTransform(true);
-        callButton.setScale(ViewFloats.setScale);
+        callButton.setScale(ControllerFloats.gameButtonScale);
 
-        foldButton.setPosition(ViewFloats.foldButtonX, ViewFloats.foldButtonY);
+        foldButton.setPosition(ControllerFloats.foldButtonX, ControllerFloats.foldButtonY);
         foldButton.setTransform(true);
-        foldButton.setScale(ViewFloats.setScale);
+        foldButton.setScale(ControllerFloats.gameButtonScale);
 
-        allInButton.setPosition(ViewFloats.allInButtonX, ViewFloats.allInButtonY);
+        allInButton.setPosition(ControllerFloats.allInButtonX, ControllerFloats.allInButtonY);
         allInButton.setTransform(true);
-        allInButton.setScale(ViewFloats.setScale);
+        allInButton.setScale(ControllerFloats.gameButtonScale);
 
-        cheatSheetButton.setPosition(ViewFloats.cheatSheetButtonX, ViewFloats.cheatSheetButtonY);
+        cheatSheetButton.setPosition(ControllerFloats.cheatSheetButtonX, ControllerFloats.cheatSheetButtonY);
         cheatSheetButton.setTransform(true);
-        cheatSheetButton.setScale(ViewFloats.setScale);
+        cheatSheetButton.setScale(ControllerFloats.gameButtonScale);
 
-        cheatSheetImage.setPosition(ViewFloats.cheatSheetImageX, ViewFloats.cheatSheetImageY);
-        cheatSheetImage.setSize(58.223f, 70);
+        cheatSheetImage.setPosition(ControllerFloats.cheatSheetImageX, ControllerFloats.cheatSheetImageY);
+        cheatSheetImage.setSize(ControllerFloats.cheatSheetWidth, ControllerFloats.cheatSheetHeight);
         cheatSheetImage.setVisible(false);
 
         Slider.SliderStyle style = new Slider.SliderStyle(raiseAmountSlider.getStyle());
@@ -86,8 +85,8 @@ public class GameController implements IController {
         style.knob.setMinSize(10f, 10f);
 
         raiseAmountSlider.setStyle(style);
-        raiseAmountSlider.setSize(32f, 10f);
-        raiseAmountSlider.setPosition(ViewFloats.raiseSliderX, ViewFloats.raiseSliderY);
+        raiseAmountSlider.setSize(ControllerFloats.raiseSliderWidth, ControllerFloats.raiseSliderHeight);
+        raiseAmountSlider.setPosition(ControllerFloats.raiseSliderX, ControllerFloats.raiseSliderY);
 
 
         raiseButton.addListener(new ClickListener() {

@@ -1,6 +1,5 @@
 package io.github.OOprojektG10.controller;
 
-import com.badlogic.gdx.ApplicationListener;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
@@ -36,7 +35,7 @@ public class MainMenuController implements IController{
         this.startGameButton = new TextButton("Start Game", assets.skin);
 
         startGameButton.setTransform(true);
-        startGameButton.setScale(0.4f);
+        startGameButton.setScale(ControllerFloats.menuButtonScale);
         startGameButton.setPosition(
             (ViewFloats.screenWidth - startGameButton.getWidth() * startGameButton.getScaleX()) / 2,
             ViewFloats.screenHeight - 60);
@@ -56,7 +55,7 @@ public class MainMenuController implements IController{
         style.knob.setMinSize(10f, 9f);
 
         playerCount.setStyle(style);
-        playerCount.setSize(100f, 3f);
+        playerCount.setSize(ControllerFloats.playerSliderWidth, ControllerFloats.playerSliderHeight);
         playerCount.setPosition((ViewFloats.screenWidth - playerCount.getWidth() * playerCount.getScaleX()) / 2,
             ViewFloats.screenHeight - 120);
 
@@ -70,7 +69,7 @@ public class MainMenuController implements IController{
         this.quitButton = new TextButton("Exit", assets.skin);
 
         quitButton.setTransform(true);
-        quitButton.setScale(0.4f);
+        quitButton.setScale(ControllerFloats.menuButtonScale);
         quitButton.setPosition(
             (ViewFloats.screenWidth - quitButton.getWidth() * quitButton.getScaleX()) / 2,
             playerCount.getY() - 40);
@@ -92,9 +91,9 @@ public class MainMenuController implements IController{
         medium.setTransform(true);
         hard.setTransform(true);
 
-        easy.setScale(0.4f);
-        medium.setScale(0.4f);
-        hard.setScale(0.4f);
+        easy.setScale(ControllerFloats.menuButtonScale);
+        medium.setScale(ControllerFloats.menuButtonScale);
+        hard.setScale(ControllerFloats.menuButtonScale);
 
         easy.setName("Easy");
         medium.setName("Medium");

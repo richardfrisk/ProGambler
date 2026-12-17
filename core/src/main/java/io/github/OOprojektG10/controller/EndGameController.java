@@ -28,7 +28,7 @@ public class EndGameController implements IController{
 
         this.endGameButton = new TextButton("Main Menu", assets.skin);
         endGameButton.setTransform(true);
-        endGameButton.setScale(0.4f);
+        endGameButton.setScale(ControllerFloats.menuButtonScale);
         endGameButton.setPosition(
             (ViewFloats.screenWidth - endGameButton.getWidth() * endGameButton.getScaleX()) / 2,
             ViewFloats.screenHeight - 120);

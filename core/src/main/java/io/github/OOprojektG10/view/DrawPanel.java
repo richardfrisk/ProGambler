@@ -105,7 +105,7 @@ public class DrawPanel {
     }
 
     public void drawDifficulty(){
-        assets.smallFont.draw(spritebatch, getDifficulty(), 0, 40);
+        assets.smallFont.draw(spritebatch, getDifficulty(), ViewFloats.difficultyX, ViewFloats.difficultyY);
     }
 
     public void startGame(GameModel gm) {

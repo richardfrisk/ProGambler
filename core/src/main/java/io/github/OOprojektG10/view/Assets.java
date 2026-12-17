@@ -42,7 +42,7 @@ public class Assets {
         bigFont.getRegion().getTexture().setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
         smallFont.getRegion().getTexture().setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
 
-        smallFont.getData().setScale(0.5f);
+        smallFont.getData().setScale(ViewFloats.smallFontScale);
         loadPLayerSheet("Sprites/players_sheet.png");
         loadCardSheet("Clubs", "Sprites/Clubs.png");
         loadCardSheet("Diamonds", "Sprites/Diamonds.png");

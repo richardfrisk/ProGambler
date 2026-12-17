@@ -51,7 +51,7 @@ public class DrawGameScreen implements IScreen {
 
     public void drawEndScreen(SpriteBatch batch){
         if (dealer.isGameOver()){
-            batch.draw(assets.getEndGameScreen(), ViewFloats.endScreenFloatX, ViewFloats.endScreenfloatY);
+            batch.draw(assets.getEndGameScreen(), ViewFloats.endScreenFloatX, ViewFloats.endScreenFloatY);
         }
     }
     public void drawRiver(SpriteBatch batch, ArrayList<Card> cards) {
@@ -108,7 +108,7 @@ public class DrawGameScreen implements IScreen {
     public void drawCurrPlayer(Batch batch, GameModel gm){
 
         batch.draw(assets.getTurnCoin(), positions.get(gm.getCurrentPlayer())[0] + 30,
-            positions.get(gm.getCurrentPlayer())[1], 28, 20);
+            positions.get(gm.getCurrentPlayer())[1], ViewFloats.turnCoinWidth, ViewFloats.turnCoinHeight);
 
     }
     public void drawPot(Batch batch, GameModel gm) {
@@ -131,7 +131,7 @@ public class DrawGameScreen implements IScreen {
 
     public void drawCurrentBet(Batch batch, GameModel gm) {
         String text = "Current bet: " + gm.getCurrentBet();
-        assets.bigFont.draw(batch, text, ViewFloats.currBetX, ViewFloats.getCurrBetY);
+        assets.bigFont.draw(batch, text, ViewFloats.currBetX, ViewFloats.currBetY);
     }
 
     public void drawBalance(Batch batch, GameModel gm) {
