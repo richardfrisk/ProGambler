@@ -22,4 +22,13 @@ public class ViewFloats {
     public final static float riverPosX = 100f;
     public final static float riverPosY = 77f;
     public final static float cardHeight = 28f;
+    public final static float cardResolution = 20f / 28f ;
+    public final static float cardSpacing = 5f;
+
+
+
+
+
+
+
 }

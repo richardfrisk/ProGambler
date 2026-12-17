@@ -59,9 +59,9 @@ public class DrawGameScreen implements IScreen {
 
         float startX = ViewFloats.riverPosX;
         float y = ViewFloats.riverPosY;
-        float cardHeight = 28f;
-        float cardWidth = cardHeight * 20f / 28f;
-        float spacing = 5f;
+        float cardHeight = ViewFloats.cardHeight;
+        float cardWidth = cardHeight * ViewFloats.cardResolution;
+        float spacing = ViewFloats.cardSpacing;
 
         for (int i = 0; i < cards.size(); i++) {
             Card card = cards.get(i);
