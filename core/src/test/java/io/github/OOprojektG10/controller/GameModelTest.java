@@ -21,6 +21,7 @@ class GameModelTest {
     @Test
     void createsHumanAndConfiguredBotPlayers() {
         GameModel model = new GameModel(
+            1000,
             new Deck(),
             new ArrayList<>(List.of(Difficulty.Easy)),
             100
@@ -34,6 +35,7 @@ class GameModelTest {
     @Test
     void resetLastActionsClearsMoveAndAmountForEveryPlayer() {
         GameModel model = new GameModel(
+            1000,
             new Deck(),
             new ArrayList<>(List.of(Difficulty.Easy)),
             100

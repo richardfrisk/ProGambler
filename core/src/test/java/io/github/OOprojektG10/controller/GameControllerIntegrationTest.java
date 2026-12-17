@@ -79,7 +79,7 @@ class GameControllerIntegrationTest {
 
     private static class StableGameModel extends GameModel {
         StableGameModel() {
-            super(new Deck(), new ArrayList<>(List.of(Difficulty.Easy)), 100);
+            super(1000, new Deck(), new ArrayList<>(List.of(Difficulty.Easy)), 100);
             getTablePostitions().setCurrentPlayer(0);
         }
 
