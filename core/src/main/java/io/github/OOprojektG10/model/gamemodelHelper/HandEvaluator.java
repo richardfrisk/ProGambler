@@ -3,22 +3,27 @@ package io.github.OOprojektG10.model.gamemodelHelper;
 import io.github.OOprojektG10.model.Card;
 
 import java.util.*;
+
 public class HandEvaluator {
 
     public void HandEvaluator(){
 
     }
+
     public Score getHandValue(Card[] hand, ArrayList<Card> river){
         ArrayList<Card> hand7 = new ArrayList<>(river);
         hand7.addAll(Arrays.asList(hand));
         Score bestHand = new Score("", 0, 0);
         ArrayList<Card> hand5 = new ArrayList<>();
+
         if(hand7.size() == 5){
             return handEval(hand7);
         }
+
         if( hand7.size() == 6) {
             for (int i = 0; i < hand7.size(); i++) {
 
+                hand5.clear();
 
                 for (int k = 0; k < hand7.size(); k++) {
                     if (k != i) {
@@ -28,15 +33,18 @@ public class HandEvaluator {
 
                 Score handValue = handEval(hand5);
 
-                if (handValue.getWeight() > bestHand.getWeight()) {
-                    bestHand = handValue;
-                } else if (handValue.getValue() > bestHand.getValue()) {
+                if (handValue.getWeight() > bestHand.getWeight()
+                    || (handValue.getWeight() == bestHand.getWeight()
+                    && handValue.getValue() > bestHand.getValue())) {
                     bestHand = handValue;
                 }
             }
         }
+
         for (int i = 0; i < hand7.size(); i++) {
             for (int j = i + 1; j < hand7.size(); j++) {
+
+                hand5.clear();
 
                 for (int k = 0; k < hand7.size(); k++) {
                     if (k != i && k != j) {
@@ -46,16 +54,15 @@ public class HandEvaluator {
 
                 Score handValue = handEval(hand5);
 
-                if (handValue.getWeight() > bestHand.getWeight()){
-                    bestHand = handValue;
-                } else if (handValue.getValue() > bestHand.getValue()) {
+                if (handValue.getWeight() > bestHand.getWeight()
+                    || (handValue.getWeight() == bestHand.getWeight()
+                    && handValue.getValue() > bestHand.getValue())) {
                     bestHand = handValue;
                 }
             }
         }
+
         return bestHand;
-
-
     }
 
     private Score handEval(ArrayList<Card> hand) {
@@ -119,6 +126,7 @@ public class HandEvaluator {
         ArrayList<Score> bestHands = new ArrayList<Score>();
         ArrayList<Integer> winingPlayers = new ArrayList<>();
         bestHands.add(new Score("", 0, 0));
+
         for (int i = 0; i < hands.size(); i++) {
             if (hands.get(i).getWeight()> bestHands.get(0).getWeight()){
                 bestHands.clear();
@@ -126,19 +134,18 @@ public class HandEvaluator {
                 winingPlayers.clear();
                 winingPlayers.add(i);
             } else if (hands.get(i).getWeight() == bestHands.get(0).getWeight()) {
-                    if (bestHands.get(0).getValue()< hands.get(i).getValue()){
-                        bestHands.clear();
-                        bestHands.add(hands.get(i));
-                        winingPlayers.clear();
-                        winingPlayers.add(i);
-                    }
-                    if (bestHands.get(0).getValue()== hands.get(i).getValue()){
-                        bestHands.add(hands.get(i));
-                        winingPlayers.add(i);
-                    }
+                if (bestHands.get(0).getValue()< hands.get(i).getValue()){
+                    bestHands.clear();
+                    bestHands.add(hands.get(i));
+                    winingPlayers.clear();
+                    winingPlayers.add(i);
+                } else if (bestHands.get(0).getValue()== hands.get(i).getValue()){
+                    bestHands.add(hands.get(i));
+                    winingPlayers.add(i);
+                }
             }
         }
+
         return winingPlayers;
     }
-
 }

@@ -1,6 +1,7 @@
 package io.github.OOprojektG10.controller;
 
 import io.github.OOprojektG10.model.Card;
+import io.github.OOprojektG10.model.Human;
 import io.github.OOprojektG10.model.Move;
 import io.github.OOprojektG10.model.Player;
 import org.junit.jupiter.api.BeforeEach;
@@ -16,7 +17,7 @@ class PlayerTest {
 
     @BeforeEach
     void setUp() {
-        player = new Player(3000);
+        player = player = new Human(3000);
     }
 
     @Test
