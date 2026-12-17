@@ -15,9 +15,7 @@ import io.github.OOprojektG10.model.playerstates.Unplayed;
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertInstanceOf;
-import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.*;
 
 class GameModelTest {
 
@@ -169,6 +167,58 @@ class GameModelTest {
         model.getPlayers().get(1).set_state(new Out());
 
         assertEquals(0, model.getSmallBlindPos());
+    }
+
+    @Test
+    void handleActedEndsGameWhenOnlyOnePlayerIsActive() {
+        GameModel model = createModel();
+
+        model.getPlayers().get(0).set_state(new Played());
+        model.getPlayers().get(1).set_state(new Out());
+        model.getTablePostitions().setCurrentPlayer(0);
+
+        model.handleActed();
+
+        assertTrue(model.isGameOver());
+    }
+
+    @Test
+    void handleActedDealsFlopWhenRiverIsEmpty() {
+        GameModel model = createModel();
+
+        model.getRiver().clear();
+
+        model.getPlayers().get(0).set_state(new Played());
+        model.getPlayers().get(1).set_state(new Played());
+
+        model.getTablePostitions().setDealerPos(1);
+        model.getTablePostitions().setCurrentPlayer(0);
+
+        model.handleActed();
+
+        assertEquals(3, model.getRiver().size());
+        assertEquals(0, model.getContributions());
+    }
+
+    @Test
+    void handleActedDealsTurnWhenRiverHasThreeCards() {
+        GameModel model = createModel();
+
+        model.getRiver().clear();
+
+        for (int i = 0; i < 3; i++) {
+            model.getRiver().add(model.drawCard());
+        }
+
+        model.getPlayers().get(0).set_state(new Played());
+        model.getPlayers().get(1).set_state(new Played());
+
+        model.getTablePostitions().setDealerPos(1);
+        model.getTablePostitions().setCurrentPlayer(0);
+
+        model.handleActed();
+
+        assertEquals(4, model.getRiver().size());
     }
 
     private GameModel createModel() {
