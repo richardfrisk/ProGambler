@@ -77,7 +77,7 @@ public abstract class Player {
         return state.raise(this, bet);
     }
 
-    // check so that you have enough chips for the bet and handles if you dont
+    // check so that you have enough chips for the bet and handles if you don't
     private void change_chip_count(int bet, boolean add) {
         if (!add) {
             if (chip_count - bet >= 0) {

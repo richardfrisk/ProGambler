@@ -11,6 +11,7 @@ import io.github.OOprojektG10.view.IScreen;
 import io.github.OOprojektG10.view.ViewFloats;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class DrawGameScreen implements IScreen {
 
@@ -144,7 +145,7 @@ public class DrawGameScreen implements IScreen {
     }
 
     public void drawBalance(Batch batch, GameModel gm) {
-        ArrayList<Player> players = gm.getPlayers();
+        List<Player> players = gm.getPlayers();
 
         GlyphLayout layout = new GlyphLayout();
 

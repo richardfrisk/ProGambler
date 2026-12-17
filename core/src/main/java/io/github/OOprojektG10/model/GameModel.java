@@ -18,17 +18,17 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
     private boolean gameOver;
 
     // Helpers
-    private PayoutService payoutService;
-    private BotRunner botRunner;
-    private RoundManager dealer;
-    private TablePositions tPositions;
+    private final PayoutService payoutService;
+    private final BotRunner botRunner;
+    private final RoundManager dealer;
+    private final TablePositions tPositions;
 
-    private ArrayList<Card> river = new ArrayList<>();
+    private final ArrayList<Card> river = new ArrayList<>();
     private Deck deck;
 
-    private ArrayList<Player> players = new ArrayList<Player>();
+    private final ArrayList<Player> players = new ArrayList<>();
 
-    public GameModel(int Starting_Chips, Deck deck,ArrayList<Difficulty> difficulties , int initialBlind){
+    public GameModel(Deck deck,ArrayList<Difficulty> difficulties , int initialBlind){
         setChipsOnTableToZero();
         this.bigBlind = initialBlind;
 
@@ -106,20 +106,13 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
     }
 
     private void PlayRound(){
-        /*
-        if (river.isEmpty()) {
-            payBlinds();
-            playedPlayersToUnplayed();
-        } */
-
-        if (activePlayersCount(this.getPlayers()) == 1) {
+        if (activePlayersCount() == 1) {
             pot = getPot() + getContributions();
             contributions = 0;
             if (!getPlayers().get(getCurrentPlayer()).get_stateString().equals("Unplayed") &&
                 !getPlayers().get(getCurrentPlayer()).get_stateString().equals("Played")){
                 advancePlayer();
             }
-           // getPlayers().get(getCurrentPlayer()).add_chips(getPot());
             EndGame();
             return;
         }
@@ -200,6 +193,7 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
         if (getPlayers().get(tPositions.getBlindCoinPos()).get_stateString().equals("OUT")){ moveBlindCoin(); }
     }
 
+    // For future features
     public void increaseBlind(int chips){
         setBigBlind(getBigBlind() + chips);
     }
@@ -260,8 +254,8 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
         return smallBlindCoin;
     }
 
-    public ArrayList<Player> getPlayers() {
-        return players;
+    public List<Player> getPlayers() {
+        return Collections.unmodifiableList(players);
     }
 
     public void setBigBlind(int i) {
@@ -286,7 +280,7 @@ spellogik: dvs spelets gång, vem som vinner, när man går bust*/
         return this.river;
     }
 
-    public int activePlayersCount(ArrayList<Player> players){
+    public int activePlayersCount(){
         int count = 0;
         for (Player p : players){
             if (p.get_stateString().equals("Played") || p.get_stateString().equals("Unplayed")){

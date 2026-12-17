@@ -33,11 +33,11 @@ public class PayoutService {
     }
 
     public void payOut() {
-        if(gm.activePlayersCount((gm.getPlayers())) == 1){
+        if(gm.activePlayersCount() == 1){
             ArrayList<Player> active = gm.getActivePlayers();
             active.get(0).add_chips(gm.getPot());
         }
-        else if (gm.activePlayersCount(gm.getPlayers()) > 1) {
+        else if (gm.activePlayersCount() > 1) {
             ArrayList<Player> winners = getWinner(gm.getActivePlayers());
             for (int i = 0; i < winners.size(); i++) {
                 winners.get(i).add_chips(gm.getPot()/winners.size());
