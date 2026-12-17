@@ -78,7 +78,6 @@ class EasyTest {
 
     private GameModel createModel() {
         GameModel model = new GameModel(
-            1000,
             new Deck(),
             new ArrayList<>(List.of(Difficulty.Easy)),
             50

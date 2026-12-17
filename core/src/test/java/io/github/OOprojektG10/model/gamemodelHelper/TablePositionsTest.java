@@ -51,7 +51,6 @@ class TablePositionsTest {
 
     private GameModel createModel() {
         return new GameModel(
-            1000,
             new Deck(),
             new ArrayList<>(List.of(Difficulty.Easy)),
             100
