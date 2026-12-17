@@ -26,6 +26,28 @@ public class ViewFloats {
     public final static float cardSpacing = 5f;
 
 
+    //UserHandFloats
+    public final static float usercardWidth = 31f;
+    public final static float usercardHeight = 42f;
+    public final static float usercardY = 25f;
+
+    //BlindCoinFloats
+    public final static float bigBlindCoinWidth = 16f;
+    public final static float bigBlindCoinHeight = 16f;
+    public final static float smallBlindCoinWidth = 30f;
+    public final static float smallBlindCoinHeight = 30f;
+
+    //currBetFloats
+    public final static float currBetX = 0f;
+    public final static float getCurrBetY = 15f;
+
+    //PotFloats
+    public final static float potX = 0f;
+    public final static float potY = 30f;
+
+    //EndScreenFloats
+    public final static float endScreenFloatX = 0f;
+    public final static float endScreenfloatY = 30f;
 
 
 
