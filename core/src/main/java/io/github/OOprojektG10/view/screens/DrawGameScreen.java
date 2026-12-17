@@ -17,9 +17,12 @@ public class DrawGameScreen implements IScreen {
 
     ArrayList<float[]> positions = new ArrayList<>();
 
+    private ViewFloats floats;
     private Assets assets;
     private GameModel dealer;
     private boolean debug = false;
+
+
 
     public DrawGameScreen(Assets assets, GameModel gameModel){
         positions.add(new float[]{125f, 15f});
@@ -29,6 +32,7 @@ public class DrawGameScreen implements IScreen {
         positions.add(new float[]{165f, 130f});
         positions.add(new float[]{230f, 125f});
         positions.add(new float[]{250f, 85f});
+
         this.assets = assets;
         this.dealer = gameModel;
     }
@@ -64,8 +68,8 @@ public class DrawGameScreen implements IScreen {
     }
     public void drawRiver(SpriteBatch batch, ArrayList<Card> cards) {
 
-        float startX = 100f;
-        float y = 77f;
+        float startX = ViewFloats.riverPosX;
+        float y = ViewFloats.riverPosY;
         float cardHeight = 28f;
         float cardWidth = cardHeight * 20f / 28f;
         float spacing = 5f;
