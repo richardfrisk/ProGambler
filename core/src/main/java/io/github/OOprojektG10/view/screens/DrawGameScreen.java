@@ -57,8 +57,8 @@ public class DrawGameScreen implements IScreen {
     }
     public void drawRiver(SpriteBatch batch, ArrayList<Card> cards) {
 
-        float startX = 100f;
-        float y = 77f;
+        float startX = ViewFloats.riverPosX;
+        float y = ViewFloats.riverPosY;
         float cardHeight = 28f;
         float cardWidth = cardHeight * 20f / 28f;
         float spacing = 5f;
