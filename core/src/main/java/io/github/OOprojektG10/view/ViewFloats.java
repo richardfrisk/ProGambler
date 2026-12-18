@@ -50,8 +50,8 @@ public class ViewFloats {
     public final static float potY = 30f;
 
     //EndScreenFloats
-    public final static float endScreenFloatX = 0f;
-    public final static float endScreenFloatY = 30f;
+    public final static float endScreenFloatX = 80f;
+    public final static float endScreenFloatY = 50f;
 
     //smallFontScale
     public final static float smallFontScale = 0.5f;
